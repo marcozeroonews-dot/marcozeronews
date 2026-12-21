@@ -181,3 +181,25 @@ Quando você aprova um dia (Merge), o robô também gera as imagens do carrossel
 Para refazer as imagens de um dia: `python fechamento.py carrossel --data AAAA-MM-DD`.
 Edição especial: no rascunho, um campo `"edicao": {"rotulo": "Edição especial", "titulo": "Retrospectiva 2026"}`
 troca a data da capa por esse título.
+
+## Aprovação com data marcada
+
+Tudo o que sai no site passa por você: o robô (ou eu) abre um pedido no GitHub e você aprova com **Merge**.
+- Rascunho com a data de hoje (ou passada): vai ao ar na hora.
+- Rascunho com data futura: fica guardado e sai sozinho às **08h** (Brasília) do dia dele.
+- Depois de publicado, o rascunho vai para `automacao/rascunhos/publicados/`.
+- Pílula ou editorial com o campo `"revisar"` não sai: apague o campo quando tiver conferido.
+
+## Editorial e resumo do mês
+
+Todo dia 25, às 17h, o robô abre o pedido **"Resumo do mês"**: as 6 a 8 pílulas mais importantes do mês e
+um rascunho de editorial, com data do último dia do mês. O editorial vem marcado com `"revisar"`: reescreva
+com a sua voz, coloque sua assinatura em `"assinatura"`, apague o `"revisar"` e aprove. No site, o editorial
+aparece na página inicial (até 40 dias) e no topo do dia, com botão para enviar no WhatsApp.
+Comando manual: `python fechamento.py resumo-mes --mes AAAA-MM --assinatura "Seu nome"`.
+
+## Trilha (playlist)
+
+Em `data/config.json`, preencha `trilha.spotify` com o link de uma playlist do Spotify
+(ou `trilha.youtube` com o link de uma playlist do YouTube). O tocador aparece na página inicial
+e em Cultura. Ele só carrega quando o leitor aperta **Tocar aqui**, para o site continuar leve.

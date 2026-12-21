@@ -197,6 +197,32 @@ a{color:inherit}button,input{font:inherit}
 </div></section>
 
 <style>
+.edit{background:var(--tint)}
+.edit .wrap{display:grid;grid-template-columns:minmax(0,1fr);gap:14px}.edit .wrap>*{max-width:760px}
+.edit .kick{font-size:13px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--field)}
+.edit h2{font-size:clamp(26px,4vw,38px);margin:0}
+.edit .lead{font-size:18px;margin:0}
+.edcard{background:var(--card);border:1px solid var(--line);border-left:0;border-radius:16px;padding:22px 24px;margin:6px 0 18px;display:grid;gap:10px}
+.edcard .kick{font-size:13px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--field)}
+.edcard h3{font-size:24px;margin:0}.edcard p{margin:0}.edcard .sig{font-size:14px;color:var(--soft)}
+.trilha{background:#14201c;color:#eef5f1}
+.trilha .wrap{display:grid;grid-template-columns:auto minmax(0,1fr);gap:22px;align-items:center}
+.trilha .disco{width:96px;height:96px;border-radius:50%;background:radial-gradient(circle,#ffd23f 0 14%,#14201c 15% 18%,#2b3a35 19% 100%);box-shadow:inset 0 0 0 6px #22302b;animation:gira 6s linear infinite;animation-play-state:paused}
+.trilha.tocando .disco{animation-play-state:running}
+@keyframes gira{to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){.trilha .disco{animation:none}}
+.trilha h2{margin:0 0 4px;font-size:26px}.trilha p{margin:0 0 12px;opacity:.85}
+.trilha .acts{display:flex;gap:10px;flex-wrap:wrap}
+.trilha .btn{border-color:rgba(255,255,255,.3);color:#eef5f1}
+.trilha .btn.play{background:#ffd23f;color:#14201c;border:0}
+.trilha .tocador{grid-column:1/-1}
+.trilha iframe{width:100%;height:352px;border:0;border-radius:14px;display:block}
+@media(max-width:600px){.trilha .disco{width:64px;height:64px}}
+</style>
+<section class="edit band" id="homeEdit" hidden><div class="wrap"></div></section>
+<section class="trilha band" id="trilhaHome" hidden aria-label="Trilha do Marco Zero"></section>
+
+<style>
 .head{display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap;margin-bottom:22px}
 .pills{border-top:2px solid var(--ink)}
 .pill{display:grid;grid-template-columns:minmax(0,8.5em) minmax(0,1fr) auto;gap:16px;align-items:start;padding:18px 0;border-bottom:1px solid var(--line)}
@@ -527,6 +553,7 @@ a{color:inherit}button,input{font:inherit}
 .art.mus{background:#7a2e10}.art.doc{background:#007a5e}.art.fil{background:#1f2937}.art.vid{background:#1d4e89}.art.ent{background:#5b2a6e}
 </style>
 <section class="pagehead pausahead band phill"><div class="wrap"><svg class="headart" viewBox="0 0 210 110" style="width:210px" aria-hidden="true"><use href="#i-vinil" x="0" y="10" width="100" height="100"/><use href="#i-claquete" x="96" y="4" width="100" height="100"/></svg><h1>Cultura</h1><p>Música, filme, documentário, vídeo e entrevista para conhecer o Brasil e o Amapá. Uma dica nova toda semana.</p></div></section>
+<section class="trilha band" id="trilhaCult" hidden aria-label="Trilha do Marco Zero"></section>
 <section class="band"><div class="wrap">
   <div class="filters" id="pfilters" role="group" aria-label="Filtrar por tipo"></div>
   <div class="pgrid" id="pgrid"></div>
@@ -769,8 +796,36 @@ function archive(){
   $('archive').innerHTML=F.map((f,di)=>{const ps=f.pilulas.filter(p=>sel==='Todos'||p.selo===sel);if(!ps.length)return'';store['d'+di]=whole(f);
     return `<div class="day"><div class="head"><div><h2>${esc((f.edicao&&f.edicao.titulo?f.edicao.titulo+' · ':'')+longDate(f.data))}</h2><div class="muted">${f.pilulas.length} pílulas</div></div>
     <div style="display:flex;gap:8px;flex-wrap:wrap"><a class="btn wa" href="${esc(wa(whole(f)))}" target="_blank" rel="noopener">Enviar o dia</a><a class="btn" href="${esc(diaUrl(f.data))}">Página do dia</a><button class="btn" type="button" data-copy="d${di}">Copiar o dia</button>${f.carrossel?`<a class="btn" href="carrossel/${esc(f.data)}.zip" download>Imagens p/ Instagram</a>`:''}</div></div>
-    <div class="pills">${ps.map((p,i)=>pillHTML(p,'a'+di+'-'+i,f.data)).join('')}</div></div>`}).join('');
+    ${f.editorial&&sel==='Todos'?edHTML(f,'e'+di):''}<div class="pills">${ps.map((p,i)=>pillHTML(p,'a'+di+'-'+i,f.data)).join('')}</div></div>`}).join('');
 }
+
+// ---------- editorial do mês ----------
+const paras=t=>String(t||'').split(/\n\s*\n|\n/).filter(x=>x.trim());
+const edText=f=>`*MARCO ZERO · ${f.editorial.rotulo||'Editorial'}*\n*${f.editorial.titulo}*\n\n${paras(f.editorial.texto).join('\n\n')}${f.editorial.assinatura?'\n\n— '+f.editorial.assinatura:''}\n\n${diaUrl(f.data)}`;
+function edHTML(f,key){const e=f.editorial;store[key]=edText(f);
+  return `<article class="edcard" id="ed-${esc(f.data)}"><div class="kick">${esc(e.rotulo||'Editorial')}</div><h3>${esc(e.titulo)}</h3>${paras(e.texto).map(x=>`<p>${esc(x)}</p>`).join('')}${e.assinatura?`<div class="sig">— ${esc(e.assinatura)}</div>`:''}<div style="display:flex;gap:8px;flex-wrap:wrap"><a class="btn wa" href="${esc(wa(edText(f)))}" target="_blank" rel="noopener">Enviar o editorial</a><button class="btn" type="button" data-copy="${key}">Copiar</button></div></article>`}
+function editorialHome(){
+  const f=F.find(x=>x.editorial);const box=$('homeEdit');if(!f||!box)return;
+  const dias=(Date.now()-new Date(f.data+'T12:00:00'))/864e5;if(dias>40)return;
+  const e=f.editorial,ps=paras(e.texto);store.edhome=edText(f);
+  box.querySelector('.wrap').innerHTML=`<div class="kick">${esc(e.rotulo||'Editorial')} · ${esc(longDate(f.data))}</div><h2>${esc(e.titulo)}</h2><p class="lead">${esc(ps[0]||'')}</p><div style="display:flex;gap:10px;flex-wrap:wrap"><a class="btn" href="#compartilhar" data-ed="${esc(f.data)}">Ler o editorial</a><a class="btn wa" href="${esc(wa(edText(f)))}" target="_blank" rel="noopener">Enviar no WhatsApp</a></div>`;
+  box.hidden=false}
+document.addEventListener('click',e=>{const a=e.target.closest('[data-ed]');if(a)setTimeout(()=>{const el=document.getElementById('ed-'+a.dataset.ed);if(el)el.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})},120)});
+// ---------- trilha (playlist) ----------
+function trilhaEmbed(t){
+  const sp=(t.spotify||'').match(/open\.spotify\.com\/(playlist|album|show|episode|track)\/([A-Za-z0-9]+)/);
+  if(sp)return{src:`https://open.spotify.com/embed/${sp[1]}/${sp[2]}?utm_source=generator&theme=0`,abrir:t.spotify,nome:'Abrir no Spotify'};
+  const yt=(t.youtube||'').match(/[?&]list=([A-Za-z0-9_-]+)/);
+  if(yt)return{src:`https://www.youtube-nocookie.com/embed/videoseries?list=${yt[1]}`,abrir:t.youtube,nome:'Abrir no YouTube'};
+  return null}
+function trilha(){
+  const t=CFG.trilha||{};const em=trilhaEmbed(t);if(!em)return;
+  for(const id of ['trilhaHome','trilhaCult']){const box=$(id);if(!box)continue;
+    box.innerHTML=`<div class="wrap"><div class="disco" aria-hidden="true"></div><div><h2>${esc(t.titulo||'Trilha do Marco Zero')}</h2><p>${esc(t.descricao||'Uma playlist para ouvir enquanto lê as notícias. Música brasileira e do Amapá, trocada de vez em quando.')}</p><div class="acts"><button class="btn play" type="button" data-trilha="${id}">▶ Tocar aqui</button><a class="btn" href="${esc(em.abrir)}" target="_blank" rel="noopener">${esc(em.nome)}</a></div></div><div class="tocador"></div></div>`;
+    box.hidden=false}}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-trilha]');if(!b)return;const box=$(b.dataset.trilha);const em=trilhaEmbed(CFG.trilha||{});if(!em)return;
+  box.querySelector('.tocador').innerHTML=`<iframe src="${esc(em.src)}" title="${esc((CFG.trilha&&CFG.trilha.titulo)||'Trilha do Marco Zero')}" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>`;
+  box.classList.add('tocando');b.remove()});
 let tipo='Todos';
 function dicaHTML(d,i){const art=d.youtube_id?`<button class="art play ${ART[d.tipo]||''}" type="button" data-yt="${esc(d.youtube_id)}" aria-label="Tocar vídeo"><em>${esc(d.tipo)}</em>${ico(d.tipo,96)}</button>`:`<div class="art ${ART[d.tipo]||''}"><em>${esc(d.tipo)}</em>${ico(d.tipo,96)}</div>`;
   return `<article class="dica">${art}<div class="body"><h3>${esc(d.titulo)}</h3><div class="by">${esc(d.autor)}</div><p>${esc(d.texto)}</p><a class="btn" href="${esc(d.link)}" target="_blank" rel="noopener">${esc(d.link_nome||'Abrir')}</a></div></article>`}
@@ -909,7 +964,7 @@ function loadAds(c){
     el.querySelector('.wrap').innerHTML=`<ins class="adsbygoogle" style="display:block" data-ad-client="${esc(ad.cliente)}" data-ad-slot="${esc(id)}" data-ad-format="auto" data-full-width-responsive="true"></ins>`;
     try{window.adsbygoogle.push({})}catch(e){}});
 }
-Promise.all([fetch('data/fechamentos.json').then(r=>r.json()),fetch('data/cultura.json').then(r=>r.json()),fetch('data/config.json').then(r=>r.json()).catch(()=>({}))]).then(([a,b,c])=>{CFG=Object.assign(CFG,c);F=a.sort((x,y)=>y.data.localeCompare(x.data));D=b;applyConfig();home();archive();justica();pausa()}).catch(()=>{$('lastPills').innerHTML='<p class="muted">Não foi possível carregar as pílulas.</p>'});
+Promise.all([fetch('data/fechamentos.json').then(r=>r.json()),fetch('data/cultura.json').then(r=>r.json()),fetch('data/config.json').then(r=>r.json()).catch(()=>({}))]).then(([a,b,c])=>{CFG=Object.assign(CFG,c);F=a.sort((x,y)=>y.data.localeCompare(x.data));D=b;applyConfig();home();archive();justica();pausa();editorialHome();trilha()}).catch(()=>{$('lastPills').innerHTML='<p class="muted">Não foi possível carregar as pílulas.</p>'});
 }
 </script>
 <script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>

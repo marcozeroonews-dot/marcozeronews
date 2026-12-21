@@ -78,6 +78,8 @@ MANTER = re.compile(
     re.I,
 )
 
+MESES_NOME = ["janeiro", "fevereiro", "março", "abril", "maio", "junho", "julho", "agosto",
+              "setembro", "outubro", "novembro", "dezembro"]
 SELOS = ["Planalto", "Economia", "Trabalho", "Câmara", "Senado", "STF", "STJ", "Amapá"]
 
 INSTRUCOES_IA = f"""Você escreve as pílulas do Marco Zero, canal de notícias políticas para WhatsApp.
@@ -480,6 +482,13 @@ def pagina_dia(f: dict, anterior: str | None, proximo: str | None, cfg: dict) ->
                    '<script>try{if(localStorage.getItem("mz-consent")==="nao")(adsbygoogle=window.adsbygoogle||[]).requestNonPersonalizedAds=1}catch(e){}(adsbygoogle=window.adsbygoogle||[]).push({});</script>')
     meio = len(cards) // 2 or 1
     corpo = "\n".join(cards[:meio]) + anuncio + "\n".join(cards[meio:])
+    ed = f.get("editorial")
+    if ed:
+        paras = "".join(f"<p>{e(x)}</p>" for x in str(ed.get("texto", "")).split("\n") if x.strip())
+        assin = f'<p style="color:#56605b">— {e(ed["assinatura"])}</p>' if ed.get("assinatura") else ""
+        corpo = (f'<section style="background:#f3f6f4;border-radius:16px;padding:20px 22px;margin:0 0 10px">'
+                 f'<div style="color:#007a5e;font-weight:600;font-size:13px;letter-spacing:.08em;text-transform:uppercase">{e(ed.get("rotulo") or "Editorial")}</div>'
+                 f'<h2>{e(ed.get("titulo", ""))}</h2>{paras}{assin}</section>' + corpo)
     contador = (f'<script data-goatcounter="https://{e(cfg["contador_goatcounter"])}.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>'
                 if cfg.get("contador_goatcounter") else "")
     return f"""<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8">
@@ -506,7 +515,7 @@ nav{{display:flex;gap:16px;flex-wrap:wrap;justify-content:space-between;margin-t
 footer{{background:#007a5e;color:#fff;padding:20px max(5vw,16px);font-size:14px}}footer a{{color:#fff}}
 </style>{contador}</head><body>
 <header><a href="../index.html">{e(cfg.get('nome_do_site', 'Marco Zero'))} <i>0°</i></a></header>
-<main><div style="color:#007a5e;font-weight:600">Pílulas do dia</div><h1>{e(data_longa(d).capitalize())}</h1>
+<main><div style="color:#007a5e;font-weight:600">{e((f.get("edicao") or {}).get("titulo") or "Pílulas do dia")}</div><h1>{e(data_longa(d).capitalize())}</h1>
 {corpo}
 <nav>{nav}</nav></main>
 <footer>Seu site de notícias para compartilhar no WhatsApp · <a href="../index.html#apoie">Apoie</a> · <a href="../index.html#sobre-privacidade">Privacidade</a></footer>
@@ -606,6 +615,8 @@ def cmd_aprovar(a) -> None:
     arq = Path(a.arquivo)
     f = json.loads(arq.read_text(encoding="utf-8"))
     pend = [p["titulo"] for p in f["pilulas"] if p.get("revisar")]
+    if (f.get("editorial") or {}).get("revisar"):
+        pend.append("Editorial: " + f["editorial"].get("titulo", ""))
     if pend:
         sys.exit("Ainda há pílulas marcadas com \"revisar\":\n- " + "\n- ".join(pend))
     f.pop("status", None)
@@ -637,6 +648,67 @@ def cmd_aprovar(a) -> None:
     cmd_paginas()
     class _A: data = f["data"]
     cmd_manha(_A())
+
+
+def cmd_resumo_mes(a) -> None:
+    """Rascunha o resumo do mês: as pílulas mais importantes + um editorial para você reescrever."""
+    import calendar
+    hoje = dt.date.today()
+    mes = a.mes or hoje.strftime("%Y-%m")
+    ano, m = (int(x) for x in mes.split("-"))
+    ultimo = dt.date(ano, m, calendar.monthrange(ano, m)[1])
+    todos = json.loads((SITE_DATA / "fechamentos.json").read_text(encoding="utf-8"))
+    do_mes = [f for f in todos if f["data"].startswith(mes) and not f.get("edicao")]
+    material = [dict(p, data=f["data"]) for f in sorted(do_mes, key=lambda x: x["data"]) for p in f["pilulas"]]
+    if not material:
+        sys.exit(f"Nenhuma pílula publicada em {mes}.")
+    nome_mes = f"{MESES_NOME[m - 1]} de {ano}"
+    escolha, editorial = None, None
+    if os.environ.get("ANTHROPIC_API_KEY") and not a.sem_ia:
+        try:
+            import anthropic
+            cliente = anthropic.Anthropic()
+            ferramenta = {"name": "entregar_resumo", "description": "Entrega o resumo do mês.",
+                          "input_schema": {"type": "object", "properties": {
+                              "indices": {"type": "array", "items": {"type": "integer"}},
+                              "titulo": {"type": "string"}, "texto": {"type": "string"}},
+                              "required": ["indices", "titulo", "texto"]}}
+            lista = "\n".join(f"[{i}] {p['data']} · {p['selo']} · {p['titulo']}: {p['texto']}" for i, p in enumerate(material))
+            resp = cliente.messages.create(
+                model=MODELO_IA, max_tokens=3000, tools=[ferramenta],
+                system=("Você ajuda o editor do Marco Zero a fazer o resumo do mês. Escolha de 6 a 8 pílulas "
+                        "mais importantes (pelos índices), da mais para a menos relevante, cobrindo governo federal, "
+                        "Congresso, STF/STJ e Amapá quando houver. Depois rascunhe um editorial curto (3 ou 4 parágrafos, "
+                        "até 1.200 caracteres), em primeira pessoa do plural, tom sereno e otimista, usando SOMENTE fatos "
+                        "das pílulas listadas. Nada de número, nome ou fato que não esteja nelas. Entregue pela ferramenta."),
+                messages=[{"role": "user", "content": f"Pílulas de {nome_mes}:\n{lista}"}])
+            uso = next((b.input for b in resp.content if getattr(b, "type", "") == "tool_use"), None)
+            if uso:
+                escolha = [i for i in uso["indices"] if 0 <= i < len(material)][:8]
+                editorial = {"titulo": uso["titulo"], "texto": uso["texto"]}
+        except Exception as e:  # noqa: BLE001
+            aviso(f"IA falhou ({e}); usando rascunho simples")
+    if not escolha:
+        vistos, escolha = set(), []
+        for i, p in enumerate(material):  # a primeira pílula de cada dia, até 8
+            if p["data"] not in vistos:
+                vistos.add(p["data"]); escolha.append(i)
+        escolha = escolha[-8:]
+    if not editorial:
+        editorial = {"titulo": f"O que ficou de {MESES_NOME[m - 1]}", "texto": "Escreva aqui o editorial do mês."}
+    editorial.update({"rotulo": "Editorial do mês", "assinatura": a.assinatura or "",
+                      "revisar": "Rascunho: reescreva com a sua voz e apague este campo para aprovar."})
+    pilulas = []
+    for i in escolha:
+        p = {k: v for k, v in material[i].items() if k != "data"}
+        pilulas.append(p)
+    rascunho = {"data": ultimo.isoformat(),
+                "edicao": {"rotulo": "Resumo do mês", "titulo": f"O mês em Brasília · {nome_mes}"},
+                "editorial": editorial, "pilulas": pilulas}
+    RASCUNHOS.mkdir(exist_ok=True)
+    arq = RASCUNHOS / f"resumo-{mes}.json"
+    arq.write_text(json.dumps(rascunho, ensure_ascii=False, indent=2), encoding="utf-8")
+    print(f"Resumo de {nome_mes}: {len(pilulas)} pílulas em {arq} (sai em {ultimo.strftime('%d/%m')} depois de aprovado)")
 
 
 def cmd_carrossel(a) -> None:
@@ -716,6 +788,11 @@ def main() -> None:
     bs = sub.add_parser("bluesky", help="posta os destaques do dia no Bluesky")
     bs.add_argument("--data", help="AAAA-MM-DD (padrão: o último dia publicado)")
     bs.set_defaults(func=cmd_bluesky)
+    rm = sub.add_parser("resumo-mes", help="rascunha o resumo do mês com editorial")
+    rm.add_argument("--mes", help="AAAA-MM (padrão: mês atual)")
+    rm.add_argument("--assinatura", default="")
+    rm.add_argument("--sem-ia", action="store_true")
+    rm.set_defaults(func=cmd_resumo_mes)
     cr = sub.add_parser("carrossel", help="refaz as imagens do Instagram de um dia publicado")
     cr.add_argument("--data", required=True)
     cr.set_defaults(func=cmd_carrossel)
