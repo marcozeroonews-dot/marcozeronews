@@ -103,7 +103,7 @@ def data_longa(iso: str) -> tuple[str, str]:
 
 def host(cfg: dict) -> str:
     u = (cfg.get("site_url") or "").strip()
-    return u.replace("https://", "").replace("http://", "").strip("/") or "marcozeronews.pages.dev"
+    return u.replace("https://", "").replace("http://", "").strip("/") or "marcozeronews.com.br"
 
 
 def balao(d: ImageDraw.ImageDraw, cx: int, cy: int, r: int, cor: str, larg: int = 4):

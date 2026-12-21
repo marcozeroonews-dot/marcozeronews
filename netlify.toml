@@ -6,6 +6,6 @@
 
 [[redirects]]
   from = "/*"
-  to = "https://marcozeronews.pages.dev/:splat"
+  to = "https://marcozeronews.com.br/:splat"
   status = 301
   force = true

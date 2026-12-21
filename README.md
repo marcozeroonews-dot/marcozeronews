@@ -47,7 +47,7 @@ as páginas dos dias, o `sitemap.xml`, o `robots.txt` e o `ads.txt`.
 2. **GitHub**: crie um repositório e suba esta pasta.
 3. **Cloudflare Pages** (grátis): *Workers & Pages › Create › Pages › Import an
    existing Git repository*, escolha o repositório. Sem comando de build e com a
-   pasta de saída vazia. O site fica em `marcozeronews.pages.dev`.
+   pasta de saída vazia. O site fica em `marcozeronews.pages.dev` e no domínio `marcozeronews.com.br`.
 4. **Segredos do robô**: no GitHub, *Settings › Secrets and variables › Actions*,
    crie `ANTHROPIC_API_KEY` e, para o Bluesky, `BLUESKY_HANDLE` e `BLUESKY_SENHA_APP`.
 5. **Newsletter**: crie a conta no Buttondown (veja abaixo).

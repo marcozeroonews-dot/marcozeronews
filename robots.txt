@@ -1,3 +1,3 @@
 User-agent: *
 Allow: /
-Sitemap: https://marcozeronews.pages.dev/sitemap.xml
+Sitemap: https://marcozeronews.com.br/sitemap.xml
