@@ -94,7 +94,7 @@ Regras de cada pílula:
 
 Escolha de 4 a 6 pílulas, das mais relevantes para as menos (as três primeiras vão para a seleção da manhã). Use o selo "STF" ou "STJ" para decisões desses tribunais. Inclua uma pílula com selo "Amapá"
 sempre que houver votos da bancada do Amapá no material. Ignore esporte, clima e variedades.
-Entregue as pílulas pela ferramenta entregar_pilulas."""
+Entregue as pílulas chamando a ferramenta entregar_pilulas (não responda em texto)."""
 
 
 def config() -> dict:
@@ -285,10 +285,13 @@ def rascunho_com_ia(material: list[dict]) -> list[dict]:
         max_tokens=4000,
         system=INSTRUCOES_IA,
         tools=[ferramenta],
-        tool_choice={"type": "tool", "name": "entregar_pilulas"},
         messages=[{"role": "user", "content": "Material do dia:\n" + json.dumps(material, ensure_ascii=False, indent=1)}],
     )
-    pilulas = next(b.input for b in resp.content if getattr(b, "type", "") == "tool_use")["pilulas"]
+    uso = next((b.input for b in resp.content if getattr(b, "type", "") == "tool_use"), None)
+    if uso is None:  # plano B: a IA respondeu em texto
+        texto = "".join(b.text for b in resp.content if getattr(b, "type", "") == "text")
+        uso = json.loads(texto[texto.find("{"): texto.rfind("}") + 1])
+    pilulas = uso["pilulas"]
     for p in pilulas:
         if not p.get("simples"):
             p.pop("simples", None)
