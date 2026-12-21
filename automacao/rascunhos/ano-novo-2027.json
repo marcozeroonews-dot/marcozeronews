@@ -1,0 +1,29 @@
+{
+  "data": "2026-12-31",
+  "edicao": {
+    "rotulo": "Edição de Ano Novo",
+    "titulo": "Feliz 2027"
+  },
+  "editorial": {
+    "rotulo": "Editorial do mês",
+    "titulo": "Em 2027, o Marco Zero vai estar com você todo dia",
+    "texto": "O Marco Zero nasceu em 22 de dezembro com uma ideia simples: explicar em poucas linhas o que acontece em Brasília e mostrar o que isso muda na vida de quem mora no Amapá e no resto do país. Cada pílula tem fonte, para você conferir e compartilhar sem medo.\n2026 foi um ano de decisões que chegam ao bolso e à rotina: o fim da escala 6x1, a isenção do Imposto de Renda para quem ganha até R$ 5 mil, a licença-paternidade maior. O Amapá ganhou uma universidade federal em Oiapoque e entrou de vez na conversa sobre a Margem Equatorial.\nEm 2027, a cobertura será diária. Começa com a posse presidencial, em 5 de janeiro, e segue com o novo Congresso, em fevereiro. Obrigado por ler, compartilhar e nos corrigir quando for preciso. Feliz Ano Novo!",
+    "assinatura": "Equipe Marco Zero"
+  },
+  "pilulas": [
+    {
+      "selo": "Cultura",
+      "titulo": "Feliz 2027, do Marco Zero",
+      "texto": "Obrigado por fazer parte destes primeiros dias. Que 2027 venha com saúde, trabalho e boas notícias de Brasília para o Amapá e para o Brasil.",
+      "fonte_nome": "Marco Zero",
+      "fonte_url": "https://marcozeronews.netlify.app/"
+    },
+    {
+      "selo": "Cultura",
+      "titulo": "Como acompanhar o Marco Zero em 2027",
+      "texto": "Todo dia útil à noite, as pílulas do dia. De manhã, a seleção para mandar no WhatsApp. Às sextas, a newsletter. Entre no canal do WhatsApp e assine a newsletter no site.",
+      "fonte_nome": "Marco Zero",
+      "fonte_url": "https://marcozeronews.netlify.app/"
+    }
+  ]
+}
