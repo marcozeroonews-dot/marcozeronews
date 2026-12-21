@@ -1,0 +1,61 @@
+# Estreia agendada: publica a Retrospectiva 2026 na terça, 22/12/2026, às 08h (Brasília).
+# Junta o rascunho da branch "retrospectiva-2026" na principal, publica no site,
+# gera o carrossel do Instagram e posta no Bluesky. Roda uma vez só: em outra data,
+# ou se a edição já estiver publicada, não faz nada.
+name: Estreia agendada
+
+on:
+  schedule:
+    - cron: "17 10 22 12 *"   # 10h17 UTC = 07h17 em Brasília; o passo abaixo espera até as 08h em ponto
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  estreia:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Só no dia da estreia
+        id: dia
+        run: |
+          if [ "$(TZ=America/Sao_Paulo date +%F)" != "2026-12-22" ] && [ "${{ github.event_name }}" = "schedule" ]; then
+            echo "ok=nao" >> "$GITHUB_OUTPUT"; echo "Hoje não é o dia da estreia."; exit 0
+          fi
+          echo "ok=sim" >> "$GITHUB_OUTPUT"
+      - uses: actions/checkout@v4
+        if: steps.dia.outputs.ok == 'sim'
+        with:
+          ref: main
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        if: steps.dia.outputs.ok == 'sim'
+        with:
+          python-version: "3.12"
+      - name: Esperar até as 08h
+        if: steps.dia.outputs.ok == 'sim' && github.event_name == 'schedule'
+        run: |
+          alvo=$(date -u -d "2026-12-22 11:00:00" +%s)
+          agora=$(date -u +%s)
+          if [ "$agora" -lt "$alvo" ]; then sleep $((alvo - agora)); fi
+      - name: Publicar a Retrospectiva 2026
+        if: steps.dia.outputs.ok == 'sim'
+        env:
+          BLUESKY_HANDLE: ${{ secrets.BLUESKY_HANDLE }}
+          BLUESKY_SENHA_APP: ${{ secrets.BLUESKY_SENHA_APP }}
+          TZ: America/Sao_Paulo
+        run: |
+          git config user.name "robo-marco-zero"
+          git config user.email "robo@users.noreply.github.com"
+          if python -c "import json,sys;sys.exit(0 if any(x['data']=='2026-12-22' and x.get('edicao') for x in json.load(open('data/fechamentos.json'))) else 1)"; then
+            echo "A retrospectiva já está publicada. Nada a fazer."; exit 0
+          fi
+          git merge --no-edit origin/retrospectiva-2026
+          pip install pillow
+          cd automacao
+          python fechamento.py aprovar rascunhos/retrospectiva-2026.json
+          python fechamento.py bluesky --data 2026-12-22 || echo "Bluesky falhou; o site foi publicado mesmo assim"
+          cd ..
+          git add data dia carrossel sitemap.xml robots.txt ads.txt feed.xml automacao/rascunhos 2>/dev/null || true
+          git commit -m "Estreia: Retrospectiva 2026" || echo "Nada novo"
+          git push origin main
