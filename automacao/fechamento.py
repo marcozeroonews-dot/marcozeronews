@@ -449,13 +449,13 @@ def pagina_dia(f: dict, anterior: str | None, proximo: str | None, cfg: dict) ->
     resumo = " · ".join(p["titulo"] for p in f["pilulas"][:3])
     og_img = f"{base}og-image.png" if base else "../og-image.png"
     cards = []
-    for p in f["pilulas"]:
+    for n, p in enumerate(f["pilulas"], 1):
         txt_wa = f"*{p['selo'].upper()}* · {p['titulo']}\n{p['texto']}\nFonte: {p['fonte_url']}"
         curto = f"{p['titulo']}\n\n{url}" if url else p["titulo"]
         q = urllib.parse.quote
         simples = (f'<details><summary>Notícia simplificada</summary><p>{e(p["simples"])}</p></details>'
                    if p.get("simples") else "")
-        cards.append(f"""<article>
+        cards.append(f"""<article id="p{n}">
   <span class="sel" style="color:{CORES.get(p['selo'], '#8a6400')}">{e(p['selo'])}</span>
   <h2>{e(p['titulo'])}</h2><p>{e(p['texto'])}</p>{simples}
   <p class="src">Fonte: <a href="{e(p['fonte_url'])}" rel="noopener">{e(p['fonte_nome'])}</a></p>
