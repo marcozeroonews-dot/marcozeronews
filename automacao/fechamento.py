@@ -94,7 +94,7 @@ Regras de cada pílula:
 
 Escolha de 4 a 6 pílulas, das mais relevantes para as menos (as três primeiras vão para a seleção da manhã). Use o selo "STF" ou "STJ" para decisões desses tribunais. Inclua uma pílula com selo "Amapá"
 sempre que houver votos da bancada do Amapá no material. Ignore esporte, clima e variedades.
-Responda só com JSON no formato: {{"pilulas": [{{"selo": "", "titulo": "", "texto": "", "fonte_nome": "", "fonte_url": "", "simples": ""}}]}}"""
+Entregue as pílulas pela ferramenta entregar_pilulas."""
 
 
 def config() -> dict:
@@ -265,15 +265,33 @@ def rascunho_com_ia(material: list[dict]) -> list[dict]:
     import anthropic  # pip install anthropic
 
     cliente = anthropic.Anthropic()
+    # A resposta vem por uma "ferramenta" com formato fixo: assim o JSON sempre chega válido,
+    # mesmo quando o texto tem aspas.
+    ferramenta = {
+        "name": "entregar_pilulas",
+        "description": "Entrega as pílulas do dia.",
+        "input_schema": {
+            "type": "object",
+            "properties": {"pilulas": {"type": "array", "items": {
+                "type": "object",
+                "properties": {k: {"type": "string"} for k in ("selo", "titulo", "texto", "fonte_nome", "fonte_url", "simples")},
+                "required": ["selo", "titulo", "texto", "fonte_nome", "fonte_url"],
+            }}},
+            "required": ["pilulas"],
+        },
+    }
     resp = cliente.messages.create(
         model=MODELO_IA,
-        max_tokens=2500,
+        max_tokens=4000,
         system=INSTRUCOES_IA,
+        tools=[ferramenta],
+        tool_choice={"type": "tool", "name": "entregar_pilulas"},
         messages=[{"role": "user", "content": "Material do dia:\n" + json.dumps(material, ensure_ascii=False, indent=1)}],
     )
-    texto = "".join(b.text for b in resp.content if getattr(b, "type", "") == "text")
-    texto = texto[texto.find("{"): texto.rfind("}") + 1]
-    pilulas = json.loads(texto)["pilulas"]
+    pilulas = next(b.input for b in resp.content if getattr(b, "type", "") == "tool_use")["pilulas"]
+    for p in pilulas:
+        if not p.get("simples"):
+            p.pop("simples", None)
     urls = {m["fonte_url"] for m in material}
     for p in pilulas:  # trava de segurança: a fonte tem que existir no material
         if p.get("fonte_url") not in urls:
