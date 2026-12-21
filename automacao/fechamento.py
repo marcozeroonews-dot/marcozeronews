@@ -35,6 +35,7 @@ import argparse
 import datetime as dt
 import html
 import json
+import time
 import os
 import re
 import sys
@@ -107,15 +108,16 @@ def base_url(cfg: dict) -> str:
 
 
 # ---------------------------------------------------------------- utilidades
-def baixar(url: str, aceitar: str = "application/json", tentativas: int = 2) -> bytes:
+def baixar(url: str, aceitar: str = "application/json", tentativas: int = 3) -> bytes:
     req = urllib.request.Request(url, headers={"Accept": aceitar, "User-Agent": "marco-zero-robo/1.0"})
     erro = None
-    for _ in range(tentativas):
+    for n in range(tentativas):
         try:
             with urllib.request.urlopen(req, timeout=40) as r:
                 return r.read()
         except Exception as e:  # noqa: BLE001
             erro = e
+            time.sleep(5 * (n + 1))
     raise RuntimeError(f"falha ao baixar {url}: {erro}")
 
 
@@ -542,7 +544,12 @@ def cmd_manha(a) -> None:
 def cmd_coletar(a) -> None:
     dia = dt.date.fromisoformat(a.data) if a.data else dt.date.today()
     print(f"Fechamento de {dia.strftime('%d/%m/%Y')}\n")
-    material = coletar_camara(dia) + coletar_senado(dia) + coletar_rss(dia)
+    material = []
+    for nome, fonte in (("Câmara", coletar_camara), ("Senado", coletar_senado), ("Agência Brasil", coletar_rss)):
+        try:
+            material += fonte(dia)
+        except Exception as e:  # noqa: BLE001  uma fonte fora do ar não derruba as outras
+            aviso(f"{nome} fora do ar hoje ({e}); seguindo sem essa fonte")
     if not material:
         print("\nNada coletado para este dia (sem sessão ou fontes fora do ar).")
         return
