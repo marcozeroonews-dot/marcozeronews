@@ -1,0 +1,23 @@
+{
+  "data": "2026-12-24",
+  "edicao": {
+    "rotulo": "Edição de Natal",
+    "titulo": "Feliz Natal"
+  },
+  "pilulas": [
+    {
+      "selo": "Cultura",
+      "titulo": "Feliz Natal, do Marco Zero",
+      "texto": "Hoje não tem notícia de Brasília. Obrigado por ler e compartilhar o Marco Zero nestes primeiros dias. Aproveite a ceia, descanse e volte no sábado: tem especial sobre as decisões do STF e do STJ que mexem no seu bolso.",
+      "fonte_nome": "Marco Zero",
+      "fonte_url": "https://marcozeronews.netlify.app/"
+    },
+    {
+      "selo": "Cultura",
+      "titulo": "Dica: o Marabaixo, patrimônio do Brasil",
+      "texto": "Reconhecido pelo Iphan como Patrimônio Cultural do Brasil em 2018, o Marabaixo é a dança de roda afro-amapaense das caixas e dos versos cantados, os ladrões. Neste Natal, vale ouvir uma roda e conhecer o coração da cultura do Amapá.",
+      "fonte_nome": "Portal Amazônia",
+      "fonte_url": "https://portalamazonia.com/cultura/marabaixo-plano-de-salvaguarda/"
+    }
+  ]
+}
