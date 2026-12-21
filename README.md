@@ -171,3 +171,13 @@ Entrevista), `titulo`, `autor`, `texto`, `link`, `link_nome`, `youtube_id`
 - **Diário Oficial e agenda do presidente:** por enquanto chegam pelas notícias
   da Agência Brasil. Para outro feed RSS, acrescente em `FEEDS` no `fechamento.py`.
 - **Newsletter:** trocar `{{unsubscribe}}` pela etiqueta de descadastro do serviço escolhido.
+
+## Carrossel do Instagram (automático)
+
+Quando você aprova um dia (Merge), o robô também gera as imagens do carrossel do Instagram
+(1080×1350): capa do dia, uma imagem por pílula e o fechamento. Elas ficam em
+`carrossel/AAAA-MM-DD/` e num arquivo único `carrossel/AAAA-MM-DD.zip`. No site, o botão
+**Imagens p/ Instagram** aparece em cada dia, e a página do dia tem o mesmo link.
+Para refazer as imagens de um dia: `python fechamento.py carrossel --data AAAA-MM-DD`.
+Edição especial: no rascunho, um campo `"edicao": {"rotulo": "Edição especial", "titulo": "Retrospectiva 2026"}`
+troca a data da capa por esse título.

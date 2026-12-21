@@ -442,7 +442,7 @@ def pagina_dia(f: dict, anterior: str | None, proximo: str | None, cfg: dict) ->
     d = dt.date.fromisoformat(f["data"])
     base = base_url(cfg)
     url = f"{base}dia/{f['data']}.html" if base else ""
-    titulo = f"Pílulas do dia · {data_longa(d)} · {cfg.get('nome_do_site', 'Marco Zero')}"
+    titulo = f"{(f.get('edicao') or {}).get('titulo') or 'Pílulas do dia'} · {data_longa(d)} · {cfg.get('nome_do_site', 'Marco Zero')}"
     resumo = " · ".join(p["titulo"] for p in f["pilulas"][:3])
     og_img = f"{base}og-image.png" if base else "../og-image.png"
     cards = []
@@ -465,6 +465,8 @@ def pagina_dia(f: dict, anterior: str | None, proximo: str | None, cfg: dict) ->
     if anterior:
         nav += f'<a href="{anterior}.html">← Dia anterior</a>'
     nav += '<a href="../index.html#compartilhar">Todos os dias</a>'
+    if f.get("carrossel"):
+        nav += f'<a href="../carrossel/{f["data"]}.zip" download>Imagens para o Instagram</a>'
     if proximo:
         nav += f'<a href="{proximo}.html">Dia seguinte →</a>'
     ad = cfg.get("adsense") or {}
@@ -608,6 +610,13 @@ def cmd_aprovar(a) -> None:
     f.pop("status", None)
     destino = SITE_DATA / "fechamentos.json"
     todos = json.loads(destino.read_text(encoding="utf-8")) if destino.exists() else []
+    try:  # imagens do carrossel do Instagram (precisa do Pillow)
+        import carrossel
+        f["carrossel"] = carrossel.gerar(f, config())
+        print(f"Carrossel: {f['carrossel']} imagens em carrossel/{f['data']}/")
+    except Exception as e:  # noqa: BLE001  sem imagens o dia sai mesmo assim
+        aviso(f"carrossel não gerado ({e})")
+        f.pop("carrossel", None)
     todos = [x for x in todos if x["data"] != f["data"]] + [f]
     todos.sort(key=lambda x: x["data"], reverse=True)
     destino.write_text(json.dumps(todos, ensure_ascii=False, indent=2), encoding="utf-8")
@@ -615,6 +624,19 @@ def cmd_aprovar(a) -> None:
     cmd_paginas()
     class _A: data = f["data"]
     cmd_manha(_A())
+
+
+def cmd_carrossel(a) -> None:
+    import carrossel
+    destino = SITE_DATA / "fechamentos.json"
+    todos = json.loads(destino.read_text(encoding="utf-8"))
+    f = next((x for x in todos if x["data"] == a.data), None)
+    if not f:
+        sys.exit(f"Dia {a.data} não está publicado.")
+    f["carrossel"] = carrossel.gerar(f, config())
+    destino.write_text(json.dumps(todos, ensure_ascii=False, indent=2), encoding="utf-8")
+    print(f"{f['carrossel']} imagens em carrossel/{a.data}/")
+    cmd_paginas()
 
 
 def cmd_newsletter(a) -> None:
@@ -681,6 +703,9 @@ def main() -> None:
     bs = sub.add_parser("bluesky", help="posta os destaques do dia no Bluesky")
     bs.add_argument("--data", help="AAAA-MM-DD (padrão: o último dia publicado)")
     bs.set_defaults(func=cmd_bluesky)
+    cr = sub.add_parser("carrossel", help="refaz as imagens do Instagram de um dia publicado")
+    cr.add_argument("--data", required=True)
+    cr.set_defaults(func=cmd_carrossel)
     m = sub.add_parser("manha", help="monta o texto da seleção da manhã")
     m.add_argument("--data", help="AAAA-MM-DD (padrão: o último dia publicado)")
     m.set_defaults(func=cmd_manha)

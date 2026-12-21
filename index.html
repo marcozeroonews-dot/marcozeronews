@@ -746,7 +746,7 @@ function home(){
   $('mList').innerHTML=manhaIdx(f).map(i=>`<li>${esc(f.pilulas[i].titulo)}</li>`).join('');
   $('mDesc').textContent='Os destaques de '+longDate(f.data).toLowerCase()+', para começar o dia compartilhando.';
   $('mWa').href=wa(manhaText(f));store.manha=manhaText(f);
-  $('heroDate').textContent='Pílulas do dia · '+longDate(f.data);
+  $('heroDate').textContent=((f.edicao&&f.edicao.titulo)||'Pílulas do dia')+' · '+longDate(f.data);
   $('heroWa').href=wa(whole(f));$('mbWa').href=wa(whole(f));store.hero=whole(f);
   phone(f);
   $('lastDate').textContent=longDate(f.data)+' · '+f.pilulas.length+' pílulas';
@@ -767,8 +767,8 @@ function archive(){
   const selos=['Todos',...new Set(F.flatMap(f=>f.pilulas.map(p=>p.selo)))];
   $('filters').innerHTML=selos.map(s=>`<button type="button" data-s="${esc(s)}" aria-pressed="${s===sel}">${esc(s)}</button>`).join('');
   $('archive').innerHTML=F.map((f,di)=>{const ps=f.pilulas.filter(p=>sel==='Todos'||p.selo===sel);if(!ps.length)return'';store['d'+di]=whole(f);
-    return `<div class="day"><div class="head"><div><h2>${esc(longDate(f.data))}</h2><div class="muted">${f.pilulas.length} pílulas</div></div>
-    <div style="display:flex;gap:8px;flex-wrap:wrap"><a class="btn wa" href="${esc(wa(whole(f)))}" target="_blank" rel="noopener">Enviar o dia</a><a class="btn" href="${esc(diaUrl(f.data))}">Página do dia</a><button class="btn" type="button" data-copy="d${di}">Copiar o dia</button></div></div>
+    return `<div class="day"><div class="head"><div><h2>${esc((f.edicao&&f.edicao.titulo?f.edicao.titulo+' · ':'')+longDate(f.data))}</h2><div class="muted">${f.pilulas.length} pílulas</div></div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap"><a class="btn wa" href="${esc(wa(whole(f)))}" target="_blank" rel="noopener">Enviar o dia</a><a class="btn" href="${esc(diaUrl(f.data))}">Página do dia</a><button class="btn" type="button" data-copy="d${di}">Copiar o dia</button>${f.carrossel?`<a class="btn" href="carrossel/${esc(f.data)}.zip" download>Imagens p/ Instagram</a>`:''}</div></div>
     <div class="pills">${ps.map((p,i)=>pillHTML(p,'a'+di+'-'+i,f.data)).join('')}</div></div>`}).join('');
 }
 let tipo='Todos';

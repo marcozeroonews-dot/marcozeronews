@@ -30,7 +30,8 @@
         "fonte_nome": "Agência Brasil",
         "fonte_url": "https://agenciabrasil.ebc.com.br/politica/noticia/2026-12/lula-reprova-submissao-lideres-estrangeiros-e-propoe-bloco-regional"
       }
-    ]
+    ],
+    "carrossel": 6
   },
   {
     "data": "2026-12-18",
@@ -43,7 +44,8 @@
         "fonte_url": "https://agenciabrasil.ebc.com.br/justica/noticia/2026-12/fux-homologa-acordo-para-salvar-o-brb-e-manter-banco-publico",
         "simples": "O Banco de Brasília perdeu muito dinheiro e estava em risco. O governo federal e o governo do DF fizeram um acordo para salvar o banco, e o STF deu o aval. O BRB continua sendo do DF, e a Caixa vai emprestar dinheiro para ele se recuperar."
       }
-    ]
+    ],
+    "carrossel": 3
   },
   {
     "data": "2026-12-17",
@@ -62,7 +64,8 @@
         "fonte_nome": "Agência Brasil",
         "fonte_url": "https://agenciabrasil.ebc.com.br/politica/noticia/2026-12/governo-anuncia-marcio-fernando-elias-rosa-para-ministro-da-defesa"
       }
-    ]
+    ],
+    "carrossel": 4
   },
   {
     "data": "2026-12-16",
@@ -133,7 +136,8 @@
         ]
       ],
       "sem_voto": 2
-    }
+    },
+    "carrossel": 6
   },
   {
     "data": "2026-12-15",
@@ -162,6 +166,7 @@
         "fonte_url": "https://sul21.com.br/noticias/politica/2026/12/stf-conclui-julgamento-sobre-escala-5x2-com-flexibilizacao-de-regra/",
         "simples": "Agora a regra é trabalhar cinco dias e folgar dois por semana. Algumas entidades de empresas pediram mais tempo para se adaptar, mas o STF disse que não: a mudança já está valendo."
       }
-    ]
+    ],
+    "carrossel": 5
   }
 ]
