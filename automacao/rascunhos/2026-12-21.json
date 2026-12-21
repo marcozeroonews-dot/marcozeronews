@@ -1,0 +1,88 @@
+{
+  "data": "2026-12-21",
+  "status": "rascunho",
+  "pilulas": [
+    {
+      "selo": "STF",
+      "titulo": "Toffoli homologa acordo que adia a reforma tributária para março",
+      "texto": "O ministro Dias Toffoli homologou o acordo entre governo e confederações que muda o início da cobrança dos novos tributos de 1º de janeiro para 1º de março de 2027. A decisão vale já, mas ainda passa pelo plenário do STF.",
+      "simples": "O governo e as entidades das empresas combinaram dar mais tempo para o novo sistema de impostos sobre consumo começar a valer de verdade. Um ministro do STF aprovou esse acordo e a cobrança passa para março de 2027. Os demais ministros ainda vão analisar a decisão.",
+      "fonte_nome": "Agência Brasil",
+      "fonte_url": "https://agenciabrasil.ebc.com.br/economia/noticia/2026-12/toffoli-homologa-acordo-que-adia-reforma-tributaria-em-dois-meses"
+    },
+    {
+      "selo": "Amapá",
+      "titulo": "Bancada do Amapá vota Sim a novas regras para emendas parlamentares",
+      "texto": "A Câmara aprovou por 385 a 6 o substitutivo ao PLP 226/2025, que altera a lei sobre proposição e execução de emendas ao Orçamento. Os seis deputados do Amapá votaram Sim: Aline Gurgel, Josenildo, Dorinaldo Malafaia, Paulo Lemos, Marcivania e Vinicius Gurgel.",
+      "fonte_nome": "Câmara, dados abertos",
+      "fonte_url": "https://dadosabertos.camara.leg.br/api/v2/votacoes/2579088-28"
+    },
+    {
+      "selo": "Câmara",
+      "titulo": "Câmara aprova projeto contra a obsolescência programada",
+      "texto": "O PL 805/2024 muda o Código de Defesa do Consumidor para coibir a obsolescência programada e regular o direito ao reparo. O projeto foi aprovado no plenário da Câmara.",
+      "fonte_nome": "Câmara, dados abertos",
+      "fonte_url": "https://dadosabertos.camara.leg.br/api/v2/votacoes/2655687-28"
+    },
+    {
+      "selo": "Câmara",
+      "titulo": "Votação da Lei Geral de IA fica para fevereiro de 2027",
+      "texto": "Hugo Motta anunciou, após reunião com líderes e setores empresariais, que o PL 2338/23 só será votado em fevereiro de 2027. A expectativa é que isso ocorra na primeira semana do mês.",
+      "fonte_nome": "Agência Brasil",
+      "fonte_url": "https://agenciabrasil.ebc.com.br/politica/noticia/2026-12/regulamentacao-da-inteligencia-artificial-fica-para-fevereiro"
+    },
+    {
+      "selo": "Economia",
+      "titulo": "Pix bate recorde com 331,3 milhões de transações em um dia",
+      "texto": "Na sexta (18), data limite da segunda parcela do 13º, o Pix superou pela primeira vez 331 milhões de transações em 24 horas. A movimentação chegou a R$ 220,7 bilhões, segundo o Banco Central.",
+      "fonte_nome": "Agência Brasil",
+      "fonte_url": "https://agenciabrasil.ebc.com.br/economia/noticia/2026-12/pix-bate-recorde-e-supera-331-milhoes-de-transacoes-em-um-dia"
+    },
+    {
+      "selo": "STF",
+      "titulo": "Gilmar aprova acordo de R$ 1 bilhão entre União e Rondônia",
+      "texto": "O ministro Gilmar Mendes aprovou o acordo entre a AGU e o governo de Rondônia, que prevê redução da dívida do estado. A ação trata da transferência de servidores do extinto território para os quadros federais.",
+      "simples": "O governo federal e o estado de Rondônia fizeram um acordo para resolver uma disputa sobre servidores do antigo território. Um ministro do STF aprovou o acerto, de R$ 1 bilhão, que reduz a dívida do estado. Assim, o processo termina sem esperar anos na Justiça.",
+      "fonte_nome": "Agência Brasil",
+      "fonte_url": "https://agenciabrasil.ebc.com.br/justica/noticia/2026-12/stf-aprova-acordo-de-r-1-bilhao-entre-uniao-e-rondonia"
+    }
+  ],
+  "bancada": {
+    "materia": "PLP 226/2025",
+    "resultado": "Aprovado por 385 a 6",
+    "fonte_url": "https://dadosabertos.camara.leg.br/api/v2/votacoes/2579088-28/votos",
+    "votos": [
+      [
+        "Aline Gurgel",
+        "UNIÃO",
+        "Sim"
+      ],
+      [
+        "Dorinaldo Malafaia",
+        "PT",
+        "Sim"
+      ],
+      [
+        "Josenildo",
+        "PDT",
+        "Sim"
+      ],
+      [
+        "Paulo Lemos",
+        "PT",
+        "Sim"
+      ],
+      [
+        "Professora Marcivania",
+        "PCdoB",
+        "Sim"
+      ],
+      [
+        "Vinicius Gurgel",
+        "PL",
+        "Sim"
+      ]
+    ],
+    "sem_voto": 2
+  }
+}
