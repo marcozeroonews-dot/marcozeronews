@@ -1,0 +1,41 @@
+{
+  "data": "2026-12-26",
+  "edicao": {
+    "rotulo": "Especial",
+    "titulo": "STF e STJ: decisões que mexem no seu bolso"
+  },
+  "pilulas": [
+    {
+      "selo": "STF",
+      "titulo": "Superendividado tem R$ 600 da renda protegidos",
+      "texto": "O STF manteve em R$ 600 o mínimo existencial, a parte da renda que não pode ir para dívidas numa renegociação, e mandou o valor ser reavaliado todo ano. O consignado passou a entrar nessa conta.",
+      "fonte_nome": "Agência Brasil",
+      "fonte_url": "https://agenciabrasil.ebc.com.br/justica/noticia/2026-04/stf-determina-atualizacao-anual-do-valor-do-minimo-existencial",
+      "simples": "Quem está afogado em dívidas pode renegociar tudo de uma vez. Nessa conversa, R$ 600 por mês ficam garantidos para a pessoa viver. Agora o empréstimo consignado também conta, e esse valor tem que ser revisto todo ano."
+    },
+    {
+      "selo": "STF",
+      "titulo": "Professor temporário tem direito ao piso",
+      "texto": "Por unanimidade, o STF decidiu que o piso nacional do magistério, hoje de R$ 5.130,63 por 40 horas, vale também para os temporários. Onde ainda não é pago, passa a valer em janeiro de 2027, sem retroativo.",
+      "fonte_nome": "STF",
+      "fonte_url": "https://noticias.stf.jus.br/postsnoticias/stf-define-prazo-para-aplicacao-do-piso-nacional-do-magisterio-a-professores-temporarios/",
+      "simples": "Professor contratado por tempo determinado na escola pública não pode ganhar menos que o piso nacional. Onde isso ainda não acontece, o pagamento certo começa em janeiro."
+    },
+    {
+      "selo": "STJ",
+      "titulo": "Prazo para revisar benefício do INSS é de 10 anos",
+      "texto": "O STJ fixou prazo único de 10 anos para o segurado pedir a revisão do benefício (Tema 1.370). A tese saiu no Informativo de Jurisprudência 914.",
+      "fonte_nome": "Informativo STJ 914",
+      "fonte_url": "https://www.stj.jus.br/docs_internet/informativos/PDF/Inf0914.pdf",
+      "simples": "Se você acha que o INSS calculou errado a sua aposentadoria ou outro benefício, pode pedir uma revisão. O STJ definiu que o prazo para isso é de 10 anos. Passado esse tempo, não dá mais para pedir."
+    },
+    {
+      "selo": "STJ",
+      "titulo": "Justiça gratuita vale daqui para a frente",
+      "texto": "Para o STJ, a gratuidade da justiça não alcança custos fixados antes do pedido do benefício (Tema 1.494).",
+      "fonte_nome": "Informativo STJ 914",
+      "fonte_url": "https://www.stj.jus.br/docs_internet/informativos/PDF/Inf0914.pdf",
+      "simples": "Quem não tem como pagar um processo pode pedir a justiça gratuita. O STJ decidiu que ela só vale a partir do pedido: custos que já tinham sido cobrados antes continuam valendo."
+    }
+  ]
+}
