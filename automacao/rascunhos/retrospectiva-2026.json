@@ -1,0 +1,71 @@
+{
+  "data": "2026-12-22",
+  "edicao": {"rotulo": "Edição especial", "titulo": "Retrospectiva 2026"},
+  "manha": [0, 1, 6],
+  "pilulas": [
+    {
+      "selo": "Trabalho",
+      "titulo": "Fim da escala 6x1: duas folgas por semana viraram regra",
+      "texto": "A Câmara aprovou a PEC em maio, por 461 a 19, e o Senado em outubro, por 75 a 1. Promulgada em 16/10, a escala 5x2 vale desde 16/12, com jornada de 42 horas. Em dezembro de 2027 ela cai para 40, sem corte de salário.",
+      "fonte_nome": "Agência Senado",
+      "fonte_url": "https://www12.senado.leg.br/noticias/materias/2026/10/14/senado-aprova-fim-da-escala-6x1-1"
+    },
+    {
+      "selo": "Economia",
+      "titulo": "Quem ganha até R$ 5 mil deixou de pagar Imposto de Renda",
+      "texto": "A isenção vale desde 1º de janeiro e alcança 10 milhões de pessoas. Outros 5 milhões, com renda de até R$ 7.350, passaram a pagar menos. Na declaração, o efeito aparece em 2027.",
+      "fonte_nome": "Agência Gov",
+      "fonte_url": "https://agenciagov.ebc.com.br/noticias/202601/isencao-total-do-ir-passa-a-valer-oficialmente-para-10-milhoes-de-brasileiros-que-ganham-ate-r-5-mil"
+    },
+    {
+      "selo": "Senado",
+      "titulo": "PEC da Segurança vira emenda constitucional",
+      "texto": "Aprovada no Senado por 75 a 0 em novembro, a emenda foi promulgada em 3/12. Põe o Sistema Único de Segurança Pública na Constituição, endurece regras contra facções e abre caminho para o Ministério da Segurança Pública.",
+      "fonte_nome": "Agência Gov",
+      "fonte_url": "https://agenciagov.ebc.com.br/noticias/202611/pec-da-seguranca-publica-e-aprovada-por-unanimidade-no-senado-federal"
+    },
+    {
+      "selo": "Planalto",
+      "titulo": "Licença-paternidade vai subir de 5 para 20 dias",
+      "texto": "Lula sancionou a lei em 31 de março. A licença passa a 10 dias em 2027, 15 em 2028 e 20 em 2029, e o pai ganha o salário-paternidade, pago pela Previdência.",
+      "fonte_nome": "Agência Senado",
+      "fonte_url": "https://www12.senado.leg.br/noticias/materias/2026/04/01/sancionado-o-aumento-gradual-da-licenca-paternidade"
+    },
+    {
+      "selo": "Planalto",
+      "titulo": "Lula é reeleito e começa o quarto mandato em janeiro",
+      "texto": "No segundo turno, em 25 de outubro, Lula teve 51,8% dos votos válidos, contra 48,2% de Flávio Bolsonaro (PL). A posse do novo mandato é em 5 de janeiro de 2027.",
+      "fonte_nome": "Agência Senado",
+      "fonte_url": "https://www12.senado.leg.br/noticias/materias/2026/10/25/lula-e-reeleito-para-quarto-mandato-de-presidente"
+    },
+    {
+      "selo": "STF",
+      "titulo": "STF mantém a escala 5x2 valendo desde 16 de dezembro",
+      "texto": "Por 8 votos a 2, o plenário virtual manteve a entrada em vigor da nova jornada em 16 de dezembro: cinco dias de trabalho e dois de folga.",
+      "fonte_nome": "Agência Brasil, via Sul21",
+      "fonte_url": "https://sul21.com.br/noticias/politica/2026/12/stf-conclui-julgamento-sobre-escala-5x2-com-flexibilizacao-de-regra/",
+      "simples": "Agora a regra é trabalhar cinco dias e folgar dois por semana. Algumas entidades de empresas pediram mais tempo para se adaptar, mas o STF disse que não: a mudança já está valendo."
+    },
+    {
+      "selo": "Amapá",
+      "titulo": "Oiapoque ganha universidade federal",
+      "texto": "A Lei 15.520/2026 cria a Universidade Federal da Fronteira Norte a partir do Campus Binacional da Unifap em Oiapoque, na fronteira com a Guiana Francesa. Uma primeira versão tinha sido vetada em julho; a nova passou em setembro.",
+      "fonte_nome": "Agência Senado",
+      "fonte_url": "https://www12.senado.leg.br/noticias/materias/2026/09/03/senado-aprova-criacao-da-universidade-federal-da-fronteira-norte-no-amapa"
+    },
+    {
+      "selo": "Amapá",
+      "titulo": "Petróleo: três descobertas na costa do Amapá",
+      "texto": "A Petrobras achou petróleo três vezes no poço Morpho, na bacia da Foz do Amazonas, na Margem Equatorial: em agosto, no início de outubro e em 29/10. A perfuração foi concluída, e ainda há etapas pela frente.",
+      "fonte_nome": "Agência Senado",
+      "fonte_url": "https://www12.senado.leg.br/noticias/materias/2026/10/29/davi-celebra-terceira-descoberta-de-petroleo-em-poco-no-litoral-do-amapa"
+    },
+    {
+      "selo": "Amapá",
+      "titulo": "PMs e bombeiros do ex-território têm reajuste de 24,32%",
+      "texto": "A Lei 15.395/2026, sancionada em abril, confirmou o aumento em duas parcelas, pagas em dezembro de 2025 e janeiro de 2026. O relator no Senado foi Randolfe Rodrigues (PT-AP).",
+      "fonte_nome": "Agência Senado",
+      "fonte_url": "https://www12.senado.leg.br/noticias/materias/2026/04/28/sancionada-lei-que-reajusta-salarios-da-seguranca-do-df"
+    }
+  ]
+}
