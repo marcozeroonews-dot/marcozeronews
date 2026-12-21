@@ -722,7 +722,7 @@ const longDate=s=>{const d=dt(s);return `${DIAS[d.getDay()]}, ${d.getDate()} de 
 const shortDate=s=>{const d=dt(s);return `${DIAS[d.getDay()].replace('-feira','')}, ${String(d.getDate()).padStart(2,'0')}/${String(d.getMonth()+1).padStart(2,'0')}`};
 const color=s=>`var(--${SELO[s]||'pl'})`;
 const one=p=>`*${p.selo.toUpperCase()}* · ${p.titulo}\n${p.texto}\nFonte: ${p.fonte_url}`;
-const whole=f=>`*MARCO ZERO · Pílulas do dia*\n${shortDate(f.data)}/${f.data.slice(0,4)}\n\n${f.pilulas.map(one).join('\n\n')}\n\nLeia no site: ${diaUrl(f.data)}`;
+const whole=f=>`*MARCO ZERO · ${(f.edicao&&f.edicao.titulo)||'Pílulas do dia'}*\n${shortDate(f.data)}/${f.data.slice(0,4)}\n\n${f.pilulas.map(one).join('\n\n')}\n\nLeia no site: ${diaUrl(f.data)}`;
 const wa=t=>'https://wa.me/?text='+encodeURIComponent(t);
 // tudo o que você preenche fica em data/config.json
 let CFG={pix:{},redes:{},adsense:{}};

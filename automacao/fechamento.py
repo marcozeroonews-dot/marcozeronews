@@ -356,7 +356,8 @@ def _post(url: str, dados: bytes, tipo: str, token: str | None = None) -> dict:
 
 def texto_bluesky(f: dict, url: str) -> str:
     d = dt.date.fromisoformat(f["data"])
-    texto = f"Pílulas do dia · {d.strftime('%d/%m')}\n"
+    rotulo = (f.get("edicao") or {}).get("titulo") or "Pílulas do dia"
+    texto = f"{rotulo} · {d.strftime('%d/%m')}\n"
     for i in indices_manha(f):
         linha = f"\n• {f['pilulas'][i]['titulo']}"
         if len(texto + linha) + len(url) + 2 > 295:
@@ -389,7 +390,7 @@ def cmd_bluesky(a) -> None:
         rec["facets"] = [{"index": {"byteStart": ini, "byteEnd": ini + len(u)},
                           "features": [{"$type": "app.bsky.richtext.facet#link", "uri": url}]}]
         d = dt.date.fromisoformat(f["data"])
-        ext = {"uri": url, "title": f"Pílulas do dia · {data_longa(d)}",
+        ext = {"uri": url, "title": f"{(f.get('edicao') or {}).get('titulo') or 'Pílulas do dia'} · {data_longa(d)}",
                "description": " · ".join(p["titulo"] for p in f["pilulas"])[:290]}
         img = SITE_DATA.parent / "og-image.png"
         if img.exists():
@@ -617,6 +618,18 @@ def cmd_aprovar(a) -> None:
     except Exception as e:  # noqa: BLE001  sem imagens o dia sai mesmo assim
         aviso(f"carrossel não gerado ({e})")
         f.pop("carrossel", None)
+    antigo = next((x for x in todos if x["data"] == f["data"]), None)
+    if antigo and (antigo.get("edicao") or f.get("edicao")) and not (antigo.get("edicao") and f.get("edicao")):
+        # edição especial e pílulas comuns no mesmo dia: junta as duas, a edição primeiro
+        esp, comum = (f, antigo) if f.get("edicao") else (antigo, f)
+        vistos = {p["titulo"] for p in esp["pilulas"]}
+        esp["pilulas"] = esp["pilulas"] + [p for p in comum["pilulas"] if p["titulo"] not in vistos]
+        f = esp
+        try:
+            import carrossel
+            f["carrossel"] = carrossel.gerar(f, config())
+        except Exception:  # noqa: BLE001
+            pass
     todos = [x for x in todos if x["data"] != f["data"]] + [f]
     todos.sort(key=lambda x: x["data"], reverse=True)
     destino.write_text(json.dumps(todos, ensure_ascii=False, indent=2), encoding="utf-8")

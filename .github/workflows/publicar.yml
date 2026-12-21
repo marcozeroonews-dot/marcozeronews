@@ -35,7 +35,7 @@ jobs:
           ARQS=$(git diff --name-only HEAD~1 HEAD -- 'rascunhos/*.json' | grep -v -- '-material.json' || true)
           for A in $ARQS; do
             python fechamento.py aprovar "../$A"
-            DATA=$(basename "$A" .json)
+            DATA=$(python -c "import json,sys;print(json.load(open(sys.argv[1]))['data'])" "../$A")
             python fechamento.py bluesky --data "$DATA" || echo "Bluesky falhou; o site foi publicado mesmo assim"
           done
       - name: Salvar
