@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<script>try{var t=localStorage.getItem("mz-theme");if(t)document.documentElement.dataset.theme=t;if(localStorage.getItem("mz-leitura")==="1")document.documentElement.classList.add("leitura");var f=localStorage.getItem("mz-lfs");if(f)document.documentElement.style.setProperty("--lfs",f+"px")}catch(e){}</script>
 <title>Marco Zero</title>
 <meta name="claude:search" content="Site do Marco Zero, canal de notícias políticas em pílulas curtas para WhatsApp sobre governo federal, Congresso, STF e o Amapá em Brasília. Tem as pílulas do dia com botões de copiar, enviar e gerar imagem para o Status, uma página de STF e STJ, arquivo de edições, prévia da newsletter de sexta, página do Amapá com votos da bancada, seção Cultura com dicas de música, filme, documentário, vídeo e entrevista, e um gerador de imagem vertical de cada pílula para o Status do WhatsApp, uma seleção da manhã para repassar, uma página de apoio por Pix ("pague um açaí para a redação") e páginas institucionais. Ilustrações do Congresso, do mapa do Amapá com o rio Amazonas, da bandeira do Amapá com uma caixa de marabaixo e atalhos ilustrados para cada seção. Visual de portal de notícias com faixa verde-escura e linha do Equador amarela.">
 <meta name="description" content="Seu site de notícias para compartilhar no WhatsApp: pílulas sobre o governo federal, o Congresso e o Amapá.">
@@ -63,7 +64,23 @@ a{color:inherit}button,input{font:inherit}
 .redes .r-instagram{background:radial-gradient(circle at 30% 110%,#fdc468 0%,#f77737 25%,#e1306c 55%,#833ab4 90%)}
 .redes .r-x{background:#111}.redes .r-bluesky{background:#1185fe}.redes .r-canal_whatsapp{background:#25d366;color:#06301a}.redes .r-tiktok{background:#111}
 .top .redes a{box-shadow:0 0 0 1.5px rgba(255,255,255,.35)}
-@media(max-width:560px){.top .redes{display:none}}
+@media(max-width:1439px){.top .redes{display:none}}
+.tema{width:36px;height:36px;border-radius:50%;border:1.5px solid rgba(255,255,255,.35);background:transparent;color:#fff;display:inline-flex;align-items:center;justify-content:center;cursor:pointer;padding:0}
+.tema svg{width:18px;height:18px}.tema .t-sol{display:none}
+:root[data-theme=dark] .tema .t-sol{display:block}:root[data-theme=dark] .tema .t-lua{display:none}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .tema .t-sol{display:block}:root:not([data-theme=light]) .tema .t-lua{display:none}}
+.lerbar{position:fixed;right:16px;bottom:16px;z-index:15;display:none;gap:6px;align-items:center;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:999px;padding:6px;box-shadow:0 10px 30px rgba(0,0,0,.18)}
+.lerbar button{min-height:36px;min-width:40px;border-radius:999px;border:1px solid var(--line);background:transparent;color:inherit;font-weight:700;cursor:pointer;padding:0 12px}
+.lerbar .sair{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+:root.leitura .lerbar{display:flex}
+:root.leitura{--lfs:19px}
+:root.leitura .pill{grid-template-columns:minmax(0,1fr);max-width:68ch;margin-inline:auto;gap:6px;padding:26px 0}
+:root.leitura .pill h3{font-size:calc(var(--lfs) + 7px);line-height:1.2}
+:root.leitura .pill p{font-size:var(--lfs);line-height:1.75}
+:root.leitura .pill .mini,:root.leitura .segue,:root.leitura .ad,:root.leitura .scene,:root.leitura .how,:root.leitura #hFilters,:root.leitura .mbar{display:none!important}
+:root.leitura .pill .src{font-size:15px}
+:root.leitura [data-leitura]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+
 </style>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
 <symbol id="i-monumento" viewBox="0 0 100 200"><rect x="22" y="188" width="56" height="12" rx="2" fill="#c9d6cf"/><path d="M38 190 44 34h12l6 156Z" fill="#e9efe9"/><path d="M50 34h6l6 156H50Z" fill="#c9d6cf"/><rect x="39" y="8" width="22" height="34" rx="4" fill="#e9efe9"/><circle cx="50" cy="24" r="7" fill="#ffcc33"/></symbol>
@@ -78,6 +95,9 @@ a{color:inherit}button,input{font:inherit}
 <symbol id="i-bandeira" viewBox="0 0 112 84"><rect x="2" y="0" width="4" height="84" rx="2" fill="#d9c7a0"/><g transform="translate(6 4)"><rect width="100" height="70" fill="#1f5fae"/><rect y="24" width="100" height="22" fill="#2a9a4a"/><rect y="24" width="100" height="2.4" fill="#fff"/><rect y="26.4" width="100" height="1.6" fill="#111"/><rect y="42.6" width="100" height="1.6" fill="#111"/><rect y="44.2" width="100" height="2.4" fill="#fff"/><rect y="46.6" width="100" height="23.4" fill="#f5c400"/><path d="M0 0 40 35 0 70Z" fill="#2a9a4a"/><g transform="translate(16 35) rotate(45)"><rect x="-8" y="-8" width="16" height="16" fill="#fff" stroke="#111" stroke-width="1.6"/><rect x="-11" y="-11" width="6" height="6" fill="#111"/><rect x="5" y="-11" width="6" height="6" fill="#111"/><rect x="-11" y="5" width="6" height="6" fill="#111"/><rect x="5" y="5" width="6" height="6" fill="#111"/><rect x="-3" y="-3" width="6" height="6" fill="#111"/></g></g></symbol>
 <symbol id="i-marabaixo" viewBox="0 0 120 130"><ellipse cx="60" cy="112" rx="40" ry="10" fill="rgba(0,0,0,.18)"/><rect x="22" y="34" width="76" height="72" fill="#8a4b22"/><path d="M22 34h76v72H22Z" fill="url(#mbw)"/><ellipse cx="60" cy="106" rx="38" ry="11" fill="#6b3818"/><path d="M24 40 38 98 52 40 66 98 80 40 94 98" fill="none" stroke="#f3e6c8" stroke-width="3" stroke-linejoin="round"/><rect x="22" y="38" width="76" height="6" fill="#e8553b"/><rect x="22" y="96" width="76" height="6" fill="#e8553b"/><ellipse cx="60" cy="34" rx="38" ry="11" fill="#f3e6c8" stroke="#c9b48a" stroke-width="2"/><rect x="62" y="4" width="6" height="44" rx="3" transform="rotate(32 65 26)" fill="#d9c7a0"/><circle cx="76" cy="6" r="5" fill="#d9c7a0" transform="rotate(32 65 26)"/><g transform="translate(18 78)"><circle r="7" fill="#ff7aa8"/><circle r="3" fill="#ffd23f"/></g><g transform="translate(102 66)"><circle r="6" fill="#ffd23f"/><circle r="2.5" fill="#e8553b"/></g><linearGradient id="mbw" x1="0" x2="1"><stop offset="0" stop-color="#6b3818"/><stop offset=".45" stop-color="#a65c2c"/><stop offset="1" stop-color="#6b3818"/></linearGradient></symbol>
 <symbol id="i-mapa-ap" viewBox="640 0 260 250"><path d="M640 189.6H900" stroke="var(--mapline,#fff)" stroke-width="2" stroke-dasharray="6 6" opacity=".6"/><path d="M827.9 29.2 828.1 31.8 832.2 34.0 831.7 53.9 834.3 61.3 834.6 67.8 837.5 77.4 839.1 77.8 841.6 84.0 841.0 90.0 843.1 89.3 844.6 91.7 847.9 102.7 847.1 104.1 854.3 101.3 857.4 101.6 861.1 106.1 865.7 117.5 871.5 117.9 878.3 121.4 880.2 130.4 879.5 141.9 877.4 145.3 877.6 149.8 871.5 158.3 871.5 161.5 862.6 162.5 858.8 164.7 853.0 177.3 848.5 182.2 837.9 186.8 831.8 193.1 826.6 194.3 816.9 210.1 808.1 221.0 807.7 231.0 804.1 235.2 799.7 236.2 798.2 234.9 796.9 236.4 795.8 234.4 795.7 236.3 793.0 236.7 792.4 239.0 790.4 235.4 781.9 234.2 780.9 232.1 778.1 231.6 777.6 227.0 779.1 224.7 777.0 222.8 773.7 223.8 775.3 218.8 774.3 213.1 769.6 213.0 767.1 208.0 767.6 201.7 761.2 195.6 758.1 195.4 754.8 185.8 751.4 181.8 751.5 179.2 748.2 174.3 751.0 162.2 738.8 152.4 736.8 144.5 739.2 143.3 738.2 139.9 733.8 141.1 733.7 136.0 729.2 136.1 729.2 133.3 728.5 134.7 726.8 134.2 726.5 132.3 725.9 134.1 723.1 132.6 721.2 133.9 719.4 131.4 717.8 132.1 718.1 130.8 715.3 130.6 714.9 128.8 711.8 130.1 709.5 124.0 707.9 123.3 707.6 124.6 702.8 119.9 689.5 118.8 685.1 118.0 685.1 110.9 682.7 105.6 684.7 101.5 680.3 92.2 685.5 90.7 687.8 91.7 688.7 96.5 691.2 96.1 697.8 101.2 707.7 102.4 716.2 100.3 717.8 97.7 718.9 98.6 719.8 97.0 722.5 96.9 721.8 95.9 724.5 94.4 726.3 95.4 725.3 97.1 733.6 99.3 736.9 99.1 736.5 98.1 741.7 95.4 746.0 98.8 744.0 100.7 744.5 102.8 745.5 101.2 751.3 101.0 757.5 102.8 761.0 98.6 768.3 94.7 773.0 88.9 774.1 86.5 772.9 84.2 779.9 73.2 781.9 62.7 787.5 57.5 798.3 38.2 803.1 34.3 805.0 30.1 809.4 27.8 813.2 12.6 815.6 12.7 825.1 21.9 827.9 29.2Z" fill="var(--mapfill,rgba(255,255,255,.14))" stroke="#ffd23f" stroke-width="3.5" stroke-linejoin="round"/><text x="768" y="118" fill="var(--maptext,#fff)" font-family="Archivo,Arial" font-weight="800" font-size="20" letter-spacing="2">AMAPÁ</text><circle cx="832.6" cy="188.2" r="7" fill="#ffd23f" stroke="var(--mapdot,#007a5e)" stroke-width="2.5"/><text x="820" y="178" fill="var(--maptext,#fff)" font-family="Inter,Arial" font-weight="600" font-size="15" text-anchor="end">Macapá</text><text x="896" y="208" fill="var(--maptext,#fff)" opacity=".75" font-family="Inter,Arial" font-size="12" text-anchor="end">linha do Equador</text></symbol>
+<symbol id="i-sol" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.5" fill="currentColor"/><g stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></g></symbol>
+<symbol id="i-lua" viewBox="0 0 24 24"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5Z" fill="currentColor"/></symbol>
+<symbol id="i-livro" viewBox="0 0 24 24"><path d="M3 5.5C5.5 4 9 4 12 6c3-2 6.5-2 9-.5V19c-2.5-1.5-6-1.5-9 .5-3-2-6.5-2-9-.5Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M12 6v13.5" stroke="currentColor" stroke-width="2"/></symbol>
 <symbol id="i-celular" viewBox="0 0 120 130"><rect x="30" y="6" width="60" height="118" rx="12" fill="#121614"/><rect x="35" y="16" width="50" height="98" rx="6" fill="#e9efe9"/><rect x="40" y="26" width="32" height="12" rx="6" fill="#fff" stroke="#c9d6cf"/><rect x="48" y="44" width="32" height="12" rx="6" fill="#25d366"/><rect x="40" y="62" width="26" height="12" rx="6" fill="#fff" stroke="#c9d6cf"/><rect x="44" y="80" width="36" height="22" rx="6" fill="#25d366"/><circle cx="98" cy="30" r="16" fill="#25d366"/><path d="M90 31l5 5 10-11" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M8 70l18-6-6 18-3-8Z" fill="#ffd23f"/></symbol>
 <symbol id="i-envelope" viewBox="0 0 130 100"><rect x="10" y="22" width="110" height="72" rx="8" fill="#e9efe9"/><path d="M10 30 65 66 120 30" fill="none" stroke="#c9d6cf" stroke-width="4"/><rect x="34" y="4" width="62" height="40" rx="4" fill="#fff" stroke="#c9d6cf" stroke-width="2"/><rect x="42" y="13" width="34" height="5" rx="2" fill="#007a5e"/><rect x="42" y="23" width="46" height="4" rx="2" fill="#c9d6cf"/><rect x="42" y="31" width="40" height="4" rx="2" fill="#c9d6cf"/><path d="M10 94 55 60M120 94 75 60" stroke="#c9d6cf" stroke-width="3"/><circle cx="112" cy="20" r="12" fill="#ffd23f"/><text x="112" y="25" font-family="Arial" font-weight="800" font-size="14" text-anchor="middle" fill="#121614">1</text></symbol>
 <symbol id="i-ig" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.3" cy="6.7" r="1.3" fill="currentColor"/></symbol>
@@ -92,7 +112,7 @@ a{color:inherit}button,input{font:inherit}
     <nav class="menu" aria-label="Seções">
       <a href="#inicio">Início</a><a href="#compartilhar">Para compartilhar</a><a href="#justica">STF e STJ</a><a href="#amapa">Amapá</a><a href="#cultura">Cultura</a><a href="#newsletter">Newsletter</a><a href="#sobre">Sobre</a><a href="#contato">Contato</a>
     </nav>
-    <div class="topr"><span class="redes" data-redes></span><a class="btn sun" href="#apoie">Apoie</a></div>
+    <div class="topr"><span class="redes" data-redes></span><button class="tema" type="button" id="tema" aria-label="Alternar modo claro e escuro" title="Modo claro/escuro"><svg class="t-lua"><use href="#i-lua"/></svg><svg class="t-sol"><use href="#i-sol"/></svg></button><a class="btn sun" href="#apoie">Apoie</a></div>
   </div>
 </header>
 
@@ -101,7 +121,7 @@ a{color:inherit}button,input{font:inherit}
 <div data-view="inicio">
 <style>
 .hero{background:var(--field);color:var(--onf);position:relative;overflow:hidden;padding-bottom:0}
-.scene{display:block;width:calc(100% + 2*max(5vw,16px));height:clamp(64px,8vw,110px);margin:clamp(28px,4vw,56px) calc(-1*max(5vw,16px)) 0}
+.scene{display:block;width:calc(100% + 2*max(5vw,16px));height:clamp(80px,11.7vw,180px);margin:clamp(20px,3vw,40px) calc(-1*max(5vw,16px)) 0}
 .hero .wrap{position:relative;z-index:1;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(24px,4vw,56px);align-items:center}
 .kick{font-size:14px;color:var(--sun);font-weight:600;margin-bottom:10px}
 .hero h1{font-size:clamp(32px,4.2vw,48px);max-width:16ch}
@@ -148,11 +168,25 @@ a{color:inherit}button,input{font:inherit}
     </div>
     <div class="hoje" id="hoje" aria-live="polite"></div>
   </div>
-  <svg class="scene" viewBox="0 170 1200 110" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+  <svg class="scene" viewBox="0 140 1200 140" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
 <path d="M0 214C180 196 360 222 560 214S900 192 1060 200S1170 206 1200 204V280H0Z" fill="#c08a55"/>
 <path d="M0 214C180 196 360 222 560 214S900 192 1060 200S1170 206 1200 204" fill="none" stroke="#e7c193" stroke-width="4" opacity=".8"/>
 <path d="M40 262q18-7 36 0t36 0M250 240q18-7 36 0t36 0M420 268q18-7 36 0t36 0M700 236q18-7 36 0t36 0M900 258q18-7 36 0t36 0M1080 230q18-7 36 0t36 0" fill="none" stroke="#f3dcbd" stroke-width="3" stroke-linecap="round" opacity=".75"/>
-<g transform="translate(520 222)"><path d="M0 18h70l-10 12H10Z" fill="#fff"/><rect x="14" y="4" width="34" height="14" rx="2" fill="#ffd23f"/><rect x="10" y="0" width="42" height="6" rx="2" fill="#e8553b"/></g>
+<g transform="translate(450 150) scale(1.25)" aria-label="Barco de linha com AMAPÁ escrito no casco">
+<line x1="28" y1="-6" x2="28" y2="8" stroke="#5b3a1e" stroke-width="1.6"/><path d="M28 -6h12l-3 3.5 3 3.5H28Z" fill="#ffd23f"/><path d="M28 -6h6v7h-6Z" fill="#1f7a4d"/>
+<rect x="40" y="2" width="72" height="4" rx="1.5" fill="#1d4e89"/>
+<rect x="44" y="6" width="64" height="12" fill="#fdfbf5"/>
+<path d="M48 9q4 5 8 0" fill="none" stroke="#e8553b" stroke-width="3" stroke-linecap="round"/><path d="M60 9q4 5 8 0" fill="none" stroke="#ffd23f" stroke-width="3" stroke-linecap="round"/><path d="M72 9q4 5 8 0" fill="none" stroke="#25a26b" stroke-width="3" stroke-linecap="round"/><path d="M84 9q4 5 8 0" fill="none" stroke="#1185fe" stroke-width="3" stroke-linecap="round"/><path d="M96 9q4 5 8 0" fill="none" stroke="#ff7aa8" stroke-width="3" stroke-linecap="round"/>
+<rect x="16" y="18" width="124" height="4" rx="1.5" fill="#1d4e89"/>
+<rect x="20" y="22" width="116" height="15" fill="#fdfbf5"/>
+<g fill="none" stroke-width="3" stroke-linecap="round"><path d="M26 26q4.5 6 9 0" stroke="#ffd23f"/><path d="M40 26q4.5 6 9 0" stroke="#25a26b"/><path d="M54 26q4.5 6 9 0" stroke="#e8553b"/><path d="M68 26q4.5 6 9 0" stroke="#ff7aa8"/><path d="M82 26q4.5 6 9 0" stroke="#1185fe"/><path d="M96 26q4.5 6 9 0" stroke="#ffd23f"/><path d="M110 26q4.5 6 9 0" stroke="#e8553b"/></g>
+<g stroke="#c9d6cf" stroke-width="1"><path d="M38 22v15M52 22v15M66 22v15M80 22v15M94 22v15M108 22v15M122 22v15"/></g>
+<path d="M0 37H158L150 58H10Z" fill="#fdfbf5"/>
+<path d="M4 47H155L150 58H10Z" fill="#e8553b"/>
+<path d="M2 42H157" stroke="#1d4e89" stroke-width="1.5"/>
+<text x="80" y="54.5" fill="#fff" font-family="Archivo,Arial" font-weight="800" font-size="9" letter-spacing="2" text-anchor="middle">AMAPÁ</text>
+</g>
+<path d="M430 226q14-5 28 0M640 224q16-5 32 0" fill="none" stroke="#f3dcbd" stroke-width="3" stroke-linecap="round" opacity=".8"/>
 <text x="190" y="274" fill="#fff4e4" font-family="Inter,Arial" font-style="italic" font-size="14">rio Amazonas</text>
 </svg>
 </section>
@@ -252,7 +286,7 @@ a{color:inherit}button,input{font:inherit}
 </style>
 <section class="band">
   <div class="wrap">
-    <div class="head"><div><h2 class="h2">Últimas pílulas</h2><div class="muted" id="lastDate"></div></div><a class="btn" href="#compartilhar">Ver tudo para compartilhar</a></div>
+    <div class="head"><div><h2 class="h2">Últimas pílulas</h2><div class="muted" id="lastDate"></div></div><div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn" type="button" data-leitura><svg width="16" height="16"><use href="#i-livro"/></svg><span>Modo leitura</span></button><a class="btn" href="#compartilhar">Ver tudo para compartilhar</a></div></div>
     <div class="filters" id="hFilters" role="group" aria-label="Filtrar as últimas pílulas por assunto"></div>
     <div class="pills" id="lastPills"></div>
   </div>
@@ -370,7 +404,7 @@ a{color:inherit}button,input{font:inherit}
 </style>
 <section class="pagehead band phill"><div class="wrap"><svg class="headart" viewBox="0 0 120 130" style="width:150px" aria-hidden="true"><use href="#i-celular"/></svg><h1>Para compartilhar</h1><p>Todas as pílulas, dia a dia. Mande uma só, o dia inteiro de uma vez, ou gere a imagem para o seu Status.</p></div></section>
 <section class="band"><div class="wrap">
-  <div class="filters" id="filters" role="group" aria-label="Filtrar por selo"></div>
+  <div style="display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:flex-start"><div class="filters" id="filters" role="group" aria-label="Filtrar por selo"></div><button class="btn" type="button" data-leitura><svg width="16" height="16"><use href="#i-livro"/></svg><span>Modo leitura</span></button></div>
   <div id="archive"></div>
 </div></section>
 </div>
@@ -749,6 +783,7 @@ footer .legal{grid-column:1/-1;border-top:1px solid rgba(255,255,255,.15);paddin
 @media(max-width:760px){footer .wrap{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}footer .brand{grid-column:1/-1}}
 </style>
 <div class="ad band" data-slot="rodape" hidden style="padding-block:16px"><div class="wrap"></div></div>
+<div class="lerbar" role="toolbar" aria-label="Modo leitura"><button type="button" data-lfs="-1" aria-label="Diminuir o texto">A−</button><button type="button" data-lfs="1" aria-label="Aumentar o texto">A+</button><button type="button" class="sair" data-leitura>Sair da leitura</button></div>
 <footer class="band">
   <div class="wrap">
     <div class="brand"><a class="logo" href="#inicio">Marco Zero <i>0°</i></a><p style="opacity:.8;margin:10px 0 0;max-width:34ch">O dia em Brasília, do Planalto ao Amapá, em pílulas para o WhatsApp.</p></div>
@@ -903,6 +938,9 @@ document.addEventListener('click',e=>{
   if(e.target.closest('#heroCp'))copy(e.target.closest('#heroCp'),store.hero||'');
   const s=e.target.closest('[data-s]');if(s){sel=s.dataset.s;archive()}
   const hs=e.target.closest('[data-hs]');if(hs){hSel=hs.dataset.hs;ultimas()}
+  if(e.target.closest('#tema')){const r=document.documentElement;const dark=r.dataset.theme?r.dataset.theme==='dark':matchMedia('(prefers-color-scheme: dark)').matches;r.dataset.theme=dark?'light':'dark';try{localStorage.setItem('mz-theme',r.dataset.theme)}catch(x){}}
+  if(e.target.closest('[data-leitura]')){const on=document.documentElement.classList.toggle('leitura');try{localStorage.setItem('mz-leitura',on?'1':'0')}catch(x){}document.querySelectorAll('[data-leitura] span').forEach(sp=>sp.textContent=on?'Sair da leitura':'Modo leitura')}
+  const lf=e.target.closest('[data-lfs]');if(lf){const r=document.documentElement;const cur=parseFloat(getComputedStyle(r).getPropertyValue('--lfs'))||19;const v=Math.min(26,Math.max(16,cur+Number(lf.dataset.lfs)*2));r.style.setProperty('--lfs',v+'px');try{localStorage.setItem('mz-lfs',v)}catch(x){}}
   const t=e.target.closest('[data-t]');if(t){tipo=t.dataset.t;pausa()}
   const y=e.target.closest('[data-yt]');if(y){const f=document.createElement('iframe');f.src='https://www.youtube-nocookie.com/embed/'+encodeURIComponent(y.dataset.yt)+'?autoplay=1';f.allow='autoplay; encrypted-media';f.allowFullscreen=true;f.title='Vídeo';y.replaceWith(f)}
 });

@@ -485,14 +485,15 @@ def pagina_dia(f: dict, anterior: str | None, proximo: str | None, cfg: dict) ->
     ed = f.get("editorial")
     if ed:
         paras = "".join(f"<p>{e(x)}</p>" for x in str(ed.get("texto", "")).split("\n") if x.strip())
-        assin = f'<p style="color:#56605b">— {e(ed["assinatura"])}</p>' if ed.get("assinatura") else ""
-        corpo = (f'<section style="background:#f3f6f4;border-radius:16px;padding:20px 22px;margin:0 0 10px">'
-                 f'<div style="color:#007a5e;font-weight:600;font-size:13px;letter-spacing:.08em;text-transform:uppercase">{e(ed.get("rotulo") or "Editorial")}</div>'
+        assin = f'<p class="src">— {e(ed["assinatura"])}</p>' if ed.get("assinatura") else ""
+        corpo = (f'<section class="edit">'
+                 f'<div class="k">{e(ed.get("rotulo") or "Editorial")}</div>'
                  f'<h2>{e(ed.get("titulo", ""))}</h2>{paras}{assin}</section>' + corpo)
     contador = (f'<script data-goatcounter="https://{e(cfg["contador_goatcounter"])}.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>'
                 if cfg.get("contador_goatcounter") else "")
     return f"""<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1"><title>{e(titulo)}</title>
+<script>try{{var t=localStorage.getItem("mz-theme");if(t)document.documentElement.dataset.theme=t;if(localStorage.getItem("mz-leitura")==="1")document.documentElement.classList.add("leitura")}}catch(e){{}}</script>
 <meta name="description" content="{e(resumo)}">
 {f'<link rel="canonical" href="{e(url)}">' if url else ''}
 <meta property="og:title" content="{e(titulo)}"><meta property="og:description" content="{e(resumo)}">
@@ -500,24 +501,31 @@ def pagina_dia(f: dict, anterior: str | None, proximo: str | None, cfg: dict) ->
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 64 64%22%3E%3Ccircle cx=%2232%22 cy=%2232%22 r=%2232%22 fill=%22%23007a5e%22/%3E%3C/svg%3E">
 <style>
-body{{margin:0;font:17px/1.6 Inter,system-ui,Arial,sans-serif;color:#121614;background:#fff}}
-header{{background:#007a5e;color:#fff;padding:16px max(5vw,16px)}}header a{{color:#fff;text-decoration:none;font:800 24px Arial,sans-serif}}header a i{{font-style:normal;color:#ffd23f;font-size:16px}}
+:root{{color-scheme:light dark;--bg:light-dark(#fff,#101413);--ink:light-dark(#121614,#ebefec);--soft:light-dark(#56605b,#a7b1ac);--line:light-dark(#e2e6e3,#27302c);--tint:light-dark(#f3f6f4,#151b19);--field:light-dark(#007a5e,#00513f);--acc:light-dark(#007a5e,#62d39a);--lfs:17px}}
+:root[data-theme=light]{{color-scheme:light}}:root[data-theme=dark]{{color-scheme:dark}}
+body{{margin:0;font:var(--lfs)/1.6 Inter,system-ui,Arial,sans-serif;color:var(--ink);background:var(--bg)}}
+header{{background:var(--field);color:#fff;padding:12px max(5vw,16px);display:flex;align-items:center;justify-content:space-between;gap:10px}}header a{{color:#fff;text-decoration:none;font:800 24px Arial,sans-serif}}header a i{{font-style:normal;color:#ffd23f;font-size:16px}}
+.tools{{display:flex;gap:8px}}.tools button{{min-height:36px;border-radius:999px;border:1.5px solid rgba(255,255,255,.4);background:transparent;color:#fff;font:600 13px Inter,system-ui,sans-serif;padding:0 12px;cursor:pointer}}
 main{{max-width:760px;margin:0 auto;padding:24px 16px 48px}}h1{{font:800 32px/1.1 Arial,sans-serif;margin:8px 0 20px}}
-article{{border-bottom:1px solid #e2e6e3;padding:18px 0}}h2{{font:800 22px/1.15 Arial,sans-serif;margin:8px 0}}
+article{{border-bottom:1px solid var(--line);padding:18px 0;scroll-margin-top:16px}}h2{{font:800 calc(var(--lfs) + 5px)/1.15 Arial,sans-serif;margin:8px 0}}
 .sel{{display:inline-block;font-size:13px;font-weight:600;padding:1px 9px;border:1.5px solid currentColor;border-radius:999px}}
-.src{{font-size:14px;color:#56605b}}.src a{{color:#121614}}
-.acts{{display:flex;gap:8px;flex-wrap:wrap}}.acts a{{font-size:13px;font-weight:600;text-decoration:none;color:#121614;border:1px solid #e2e6e3;border-radius:999px;padding:8px 14px}}
+.src{{font-size:14px;color:var(--soft)}}.src a{{color:var(--ink)}}
+.acts{{display:flex;gap:8px;flex-wrap:wrap}}.acts a{{font-size:13px;font-weight:600;text-decoration:none;color:var(--ink);border:1px solid var(--line);border-radius:999px;padding:8px 14px}}
 .acts a.wa{{background:#25d366;border-color:#25d366;color:#06301a}}
-details summary{{cursor:pointer;display:inline-block;background:#fff7d6;color:#5a4500;border-radius:999px;padding:6px 14px;font-size:13px;font-weight:600}}
-details p{{background:#fffbea;border-left:4px solid #ffd23f;padding:10px 14px;border-radius:0 12px 12px 0}}
-nav{{display:flex;gap:16px;flex-wrap:wrap;justify-content:space-between;margin-top:28px}}nav a{{color:#007a5e;font-weight:600}}
-.ad{{text-align:center;padding:12px 0}}.ad small{{display:block;color:#56605b;font-size:11px}}
-footer{{background:#007a5e;color:#fff;padding:20px max(5vw,16px);font-size:14px}}footer a{{color:#fff}}
+details summary{{cursor:pointer;display:inline-block;background:light-dark(#fff7d6,#2a2410);color:light-dark(#5a4500,#fff3c4);border-radius:999px;padding:6px 14px;font-size:13px;font-weight:600}}
+details p{{background:light-dark(#fffbea,#2a2410);border-left:4px solid #ffd23f;padding:10px 14px;border-radius:0 12px 12px 0}}
+nav{{display:flex;gap:16px;flex-wrap:wrap;justify-content:space-between;margin-top:28px}}nav a{{color:var(--acc);font-weight:600}}
+.ad{{text-align:center;padding:12px 0}}.ad small{{display:block;color:var(--soft);font-size:11px}}
+.edit{{background:var(--tint);border-radius:16px;padding:20px 22px;margin:0 0 10px}}.edit .k{{color:var(--acc);font-weight:600;font-size:13px;letter-spacing:.08em;text-transform:uppercase}}
+footer{{background:var(--field);color:#fff;padding:20px max(5vw,16px);font-size:14px}}footer a{{color:#fff}}
+:root.leitura{{--lfs:19px}}:root.leitura main{{max-width:68ch}}:root.leitura p{{line-height:1.75}}
+:root.leitura .acts,:root.leitura .ad{{display:none}}:root.leitura [data-leitura]{{background:#fff;color:#007a5e}}
 </style>{contador}</head><body>
-<header><a href="../index.html">{e(cfg.get('nome_do_site', 'Marco Zero'))} <i>0°</i></a></header>
-<main><div style="color:#007a5e;font-weight:600">{e((f.get("edicao") or {}).get("titulo") or "Pílulas do dia")}</div><h1>{e(data_longa(d).capitalize())}</h1>
+<header><a href="../index.html">{e(cfg.get('nome_do_site', 'Marco Zero'))} <i>0°</i></a><div class="tools"><button type="button" data-leitura>Modo leitura</button><button type="button" data-tema aria-label="Alternar modo claro e escuro">◐</button></div></header>
+<main><div style="color:var(--acc);font-weight:600">{e((f.get("edicao") or {}).get("titulo") or "Pílulas do dia")}</div><h1>{e(data_longa(d).capitalize())}</h1>
 {corpo}
 <nav>{nav}</nav></main>
+<script>document.addEventListener('click',function(e){{var r=document.documentElement;if(e.target.closest('[data-tema]')){{var d=r.dataset.theme?r.dataset.theme==='dark':matchMedia('(prefers-color-scheme: dark)').matches;r.dataset.theme=d?'light':'dark';try{{localStorage.setItem('mz-theme',r.dataset.theme)}}catch(x){{}}}}if(e.target.closest('[data-leitura]')){{var on=r.classList.toggle('leitura');try{{localStorage.setItem('mz-leitura',on?'1':'0')}}catch(x){{}}}}}})</script>
 <footer>Seu site de notícias para compartilhar no WhatsApp · <a href="../index.html#apoie">Apoie</a> · <a href="../index.html#sobre-privacidade">Privacidade</a></footer>
 </body></html>"""
 
