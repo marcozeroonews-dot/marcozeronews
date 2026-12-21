@@ -1,0 +1,56 @@
+{
+  "data": "2026-12-23",
+  "edicao": {"rotulo": "Especial Amapá", "titulo": "Os eleitos do Amapá"},
+  "manha": [0, 1, 2],
+  "pilulas": [
+    {
+      "selo": "Amapá",
+      "titulo": "Dr. Furlan é eleito governador no primeiro turno",
+      "texto": "Dr. Furlan (PSD) teve 281.595 votos, 62,75% dos válidos, contra 36,97% de Clécio Luís (União). A vice é Luciana Gurgel. Foi diplomado em 11/12, mas o TSE ainda julga um recurso contra o registro da candidatura.",
+      "fonte_nome": "TSE",
+      "fonte_url": "https://www.tse.jus.br/comunicacao/noticias/2026/Outubro/no-amapa-dr-furlan-psd-e-o-novo-governador-do-estado"
+    },
+    {
+      "selo": "Senado",
+      "titulo": "Rayssa Furlan e Lucas Barreto vão ao Senado",
+      "texto": "Rayssa Furlan (Podemos) foi a mais votada, com 264.799 votos (30%). Lucas Barreto (PSD) foi reeleito, com 213.948 (24,2%). Os dois ficam de 2027 a 2035. Randolfe Rodrigues (PT) não se reelegeu e deixa o Senado em janeiro.",
+      "fonte_nome": "Agência Senado",
+      "fonte_url": "https://www12.senado.leg.br/noticias/materias/2026/10/04/amapa-elege-rayssa-furlan-e-lucas-barreto-para-o-senado"
+    },
+    {
+      "selo": "Câmara",
+      "titulo": "Os 8 deputados federais do Amapá",
+      "texto": "Pela ordem de votos: Felipe Show (União), Josenildo (PDT), Aline Gurgel (União), Márcio Serrão (União), Vinicius Gurgel (PL), Dorinaldo Malafaia (PDT), Professora Marcivânia (PCdoB) e Dra. Erica (Podemos). Mandato de 2027 a 2031.",
+      "fonte_nome": "Portal Amazônia",
+      "fonte_url": "https://portalamazonia.com/politica/deputados-federais-amazonia-26/"
+    },
+    {
+      "selo": "Amapá",
+      "titulo": "Assembleia: como ficaram os partidos",
+      "texto": "União e Republicanos fizeram 5 deputados estaduais cada. PDT fez 3. Podemos, MDB, Rede e PSD, 2 cada. PT, PP e PL, 1 cada. São 24 cadeiras.",
+      "fonte_nome": "Congresso em Foco",
+      "fonte_url": "https://www.congressoemfoco.com.br/noticia/122619/amapa-elege-nova-assembleia-veja-os-nomes-escolhidos"
+    },
+    {
+      "selo": "Amapá",
+      "titulo": "Deputados estaduais eleitos (1 a 8)",
+      "texto": "Pela ordem de votos: João Pedro (PDT), Rodolfo Vale (União), Jack JK (PDT), Hildegard Gurgel (Republicanos), R Nelson (Podemos), Diogo Senior (MDB), Kinovak (Republicanos) e Bia Pombo (União).",
+      "fonte_nome": "Portal Amazônia",
+      "fonte_url": "https://portalamazonia.com/politica/deputados-estaduais-amazonia-26/"
+    },
+    {
+      "selo": "Amapá",
+      "titulo": "Deputados estaduais eleitos (9 a 16)",
+      "texto": "Dr. Victor Amoras (Rede), Socorro Nogueira (PT), João Mendonça (Podemos), Telma Nery (Republicanos), Jaime Perez (Republicanos), Coronel Flexa (Republicanos), Jorge Amanajás (União) e Junior Favacho (MDB).",
+      "fonte_nome": "Portal Amazônia",
+      "fonte_url": "https://portalamazonia.com/politica/deputados-estaduais-amazonia-26/"
+    },
+    {
+      "selo": "Amapá",
+      "titulo": "Deputados estaduais eleitos (17 a 24)",
+      "texto": "Roberto Góes (União), Joselyo Mais Saúde (PP), Fabricio Furlan (Rede), Aldilene Souza (PDT), Aparecida Salomão (União), Franco (PSD), Lorran Barreto (PSD) e Alex (PL).",
+      "fonte_nome": "Portal Amazônia",
+      "fonte_url": "https://portalamazonia.com/politica/deputados-estaduais-amazonia-26/"
+    }
+  ]
+}
