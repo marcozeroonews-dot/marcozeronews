@@ -554,6 +554,7 @@ def pagina_dia(f: dict, anterior: str | None, proximo: str | None, cfg: dict) ->
                 if cfg.get("contador_goatcounter") else "")
     return f"""<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1"><title>{e(titulo)}</title>
+{f'<meta name="google-adsense-account" content="{e(cfg["adsense"]["cliente"])}">' if (cfg.get("adsense") or {}).get("cliente") else ""}
 <script>try{{var t=localStorage.getItem("mz-theme");if(t)document.documentElement.dataset.theme=t;if(localStorage.getItem("mz-leitura")==="1")document.documentElement.classList.add("leitura")}}catch(e){{}}</script>
 <meta name="description" content="{e(resumo)}">
 {f'<link rel="canonical" href="{e(url)}">' if url else ''}
