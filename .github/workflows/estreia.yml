@@ -54,8 +54,9 @@ jobs:
           pip install pillow
           cd automacao
           python fechamento.py aprovar rascunhos/retrospectiva-2026.json
+          mkdir -p rascunhos/publicados && git mv rascunhos/retrospectiva-2026.json rascunhos/publicados/
           python fechamento.py bluesky --data 2026-12-22 || echo "Bluesky falhou; o site foi publicado mesmo assim"
           cd ..
-          git add data dia carrossel sitemap.xml robots.txt ads.txt feed.xml automacao/rascunhos 2>/dev/null || true
+          git add -A data dia carrossel sitemap.xml robots.txt ads.txt feed.xml automacao/rascunhos 2>/dev/null || true
           git commit -m "Estreia: Retrospectiva 2026" || echo "Nada novo"
           git push origin main
