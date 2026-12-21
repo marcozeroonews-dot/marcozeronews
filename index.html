@@ -17,7 +17,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#101413);--ink:light-dark(#121614,#ebefec);--soft:light-dark(#56605b,#a7b1ac);--line:light-dark(#e2e6e3,#27302c);--field:light-dark(#007a5e,#00513f);--onf:#ffffff;--sun:#ffd23f;--card:light-dark(#ffffff,#161c1a);--tint:light-dark(#f3f6f4,#151b19);--pl:light-dark(#8a6400,#ffd45c);--ec:light-dark(#0e7490,#67d3ea);--tr:light-dark(#be185d,#f78fbd);--ca:light-dark(#1f7a4d,#62d39a);--se:light-dark(#1d4e89,#86b6f2);--sf:light-dark(#7a1f3d,#f08fb0);--sj:light-dark(#5b3fb5,#b9a6ff);--ap:light-dark(#c2410c,#ff9a62)}
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#101413);--ink:light-dark(#121614,#ebefec);--soft:light-dark(#56605b,#a7b1ac);--line:light-dark(#e2e6e3,#27302c);--field:light-dark(#007a5e,#00513f);--onf:#ffffff;--sun:#ffd23f;--card:light-dark(#ffffff,#161c1a);--tint:light-dark(#f3f6f4,#151b19);--pl:light-dark(#8a6400,#ffd45c);--ec:light-dark(#0e7490,#67d3ea);--tr:light-dark(#be185d,#f78fbd);--ca:light-dark(#1f7a4d,#62d39a);--se:light-dark(#1d4e89,#86b6f2);--sf:light-dark(#7a1f3d,#f08fb0);--sj:light-dark(#5b3fb5,#b9a6ff);--ap:light-dark(#c2410c,#ff9a62);--cu:light-dark(#9d174d,#f9a8d4)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:72px}
@@ -736,7 +736,7 @@ footer .legal{grid-column:1/-1;border-top:1px solid rgba(255,255,255,.15);paddin
 
 <script>
 {
-const SELO={Planalto:'pl',Economia:'ec',Trabalho:'tr','Câmara':'ca',Senado:'se',STF:'sf',STJ:'sj','Amapá':'ap'};
+const SELO={Planalto:'pl',Economia:'ec',Trabalho:'tr','Câmara':'ca',Senado:'se',STF:'sf',STJ:'sj','Amapá':'ap',Cultura:'cu'};
 const ART={'Música':'mus','Documentário':'doc','Filme':'fil','Vídeo':'vid','Entrevista':'ent'};
 const ICO={'Música':'vinil','Documentário':'camera','Filme':'claquete','Vídeo':'play','Entrevista':'microfone'};
 const ico=(t,sz)=>`<svg width="${sz}" height="${sz}" aria-hidden="true"><use href="#i-${ICO[t]||'vinil'}"/></svg>`;
@@ -862,7 +862,7 @@ document.querySelectorAll('[data-form]').forEach(f=>f.addEventListener('submit',
     if(!f.querySelector('[name=embed]')){const h=document.createElement('input');h.type='hidden';h.name='embed';h.value='1';f.appendChild(h)}
     f.nextElementSibling.textContent='Quase lá! Abrimos uma página para você confirmar. Depois, confira seu e-mail.';setTimeout(()=>f.reset(),500);return}
   e.preventDefault();f.nextElementSibling.textContent='A newsletter começa em breve. Volte logo para se inscrever!';f.reset()}));
-const CORES={Planalto:'#ffd45c',Economia:'#67d3ea',Trabalho:'#f78fbd','Câmara':'#62d39a',Senado:'#86b6f2',STF:'#f08fb0',STJ:'#c9b8ff','Amapá':'#ff9a62'};
+const CORES={Planalto:'#ffd45c',Economia:'#67d3ea',Trabalho:'#f78fbd','Câmara':'#62d39a',Senado:'#86b6f2',STF:'#f08fb0',STJ:'#c9b8ff','Amapá':'#ff9a62',Cultura:'#f9a8d4'};
 let cur=null,fmt='status',blob=null;
 function wrap(ctx,t,w){const out=[];for(const par of String(t).split('\n')){let line='';for(const word of par.split(' ')){const test=line?line+' '+word:word;if(ctx.measureText(test).width>w&&line){out.push(line);line=word}else line=test}out.push(line)}return out}
 async function makeCard(p,data,fm){

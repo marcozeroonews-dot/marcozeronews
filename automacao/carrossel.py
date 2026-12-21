@@ -29,9 +29,9 @@ CINZA = "#56605b"
 
 # cor do selo sobre fundo verde (bolinha) e sobre fundo branco (texto do selo)
 SELO_CLARO = {"Planalto": "#ffd45c", "Economia": "#67d3ea", "Trabalho": "#f78fbd", "Câmara": "#62d39a",
-              "Senado": "#86b6f2", "STF": "#f08fb0", "STJ": "#c9b8ff", "Amapá": "#ff9a62"}
+              "Senado": "#86b6f2", "STF": "#f08fb0", "STJ": "#c9b8ff", "Amapá": "#ff9a62", "Cultura": "#f9a8d4"}
 SELO_ESCURO = {"Planalto": "#8a6400", "Economia": "#0e7490", "Trabalho": "#be185d", "Câmara": "#1f7a4d",
-               "Senado": "#1d4e89", "STF": "#7a1f3d", "STJ": "#5b3fb5", "Amapá": "#c2410c"}
+               "Senado": "#1d4e89", "STF": "#7a1f3d", "STJ": "#5b3fb5", "Amapá": "#c2410c", "Cultura": "#9d174d"}
 
 DIAS = ["Segunda", "Terça", "Quarta", "Quinta", "Sexta", "Sábado", "Domingo"]
 MESES = ["janeiro", "fevereiro", "março", "abril", "maio", "junho", "julho", "agosto",
