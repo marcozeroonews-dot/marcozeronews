@@ -55,6 +55,15 @@ a{color:inherit}button,input{font:inherit}
 .menu a[aria-current=page]{opacity:1;box-shadow:inset 0 -3px 0 var(--sun)}
 .top .btn{min-height:36px}
 @media(max-width:820px){.top .wrap{gap:6px}.menu{order:3;width:100%}}
+.topr{display:flex;align-items:center;gap:12px}
+.redes{display:inline-flex;gap:8px;flex-wrap:wrap;align-items:center}
+.redes a,.redes .rb{width:34px;height:34px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;color:#fff;text-decoration:none;transition:transform .15s}
+.redes a:hover{transform:translateY(-1px)}
+.redes svg{width:16px;height:16px}
+.redes .r-instagram{background:radial-gradient(circle at 30% 110%,#fdc468 0%,#f77737 25%,#e1306c 55%,#833ab4 90%)}
+.redes .r-x{background:#111}.redes .r-bluesky{background:#1185fe}.redes .r-canal_whatsapp{background:#25d366;color:#06301a}.redes .r-tiktok{background:#111}
+.top .redes a{box-shadow:0 0 0 1.5px rgba(255,255,255,.35)}
+@media(max-width:560px){.top .redes{display:none}}
 </style>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
 <symbol id="i-monumento" viewBox="0 0 100 200"><rect x="22" y="188" width="56" height="12" rx="2" fill="#c9d6cf"/><path d="M38 190 44 34h12l6 156Z" fill="#e9efe9"/><path d="M50 34h6l6 156H50Z" fill="#c9d6cf"/><rect x="39" y="8" width="22" height="34" rx="4" fill="#e9efe9"/><circle cx="50" cy="24" r="7" fill="#ffcc33"/></symbol>
@@ -81,9 +90,9 @@ a{color:inherit}button,input{font:inherit}
   <div class="wrap">
     <a class="logo" href="#inicio">Marco Zero <i>0°</i></a>
     <nav class="menu" aria-label="Seções">
-      <a href="#inicio">Início</a><a href="#compartilhar">Para compartilhar</a><a href="#justica">STF e STJ</a><a href="#amapa">Amapá</a><a href="#cultura">Cultura</a><a href="#newsletter">Newsletter</a><a href="#sobre">Sobre</a>
+      <a href="#inicio">Início</a><a href="#compartilhar">Para compartilhar</a><a href="#justica">STF e STJ</a><a href="#amapa">Amapá</a><a href="#cultura">Cultura</a><a href="#newsletter">Newsletter</a><a href="#sobre">Sobre</a><a href="#contato">Contato</a>
     </nav>
-    <a class="btn sun" href="#apoie">Apoie</a>
+    <div class="topr"><span class="redes" data-redes></span><a class="btn sun" href="#apoie">Apoie</a></div>
   </div>
 </header>
 
@@ -641,8 +650,37 @@ a{color:inherit}button,input{font:inherit}
     <h2 id="sobre-privacidade">Privacidade</h2>
     <p>Pedimos só o seu e-mail, e ele é usado apenas para enviar a newsletter.</p><p>Para saber quantas pessoas visitam o site, usamos um contador de visitas que não usa cookies nem identifica você. Quando houver anúncios do Google no site, eles podem usar cookies para escolher o que mostrar; você decide no aviso que aparece na primeira visita se aceita anúncios personalizados ou só os não personalizados, e pode mudar a escolha apagando os dados do site no navegador.</p><p> A inscrição é confirmada por e-mail, todo envio traz um link para sair, e você pode pedir a exclusão dos seus dados a qualquer momento, conforme a Lei Geral de Proteção de Dados (LGPD).</p>
     <h2 id="sobre-contato">Contato</h2>
-    <p>Sugestões de pauta, correções e parcerias: <b id="cEmail">e-mail em breve</b></p>
+    <p>Sugestões de pauta, correções e parcerias: <b id="cEmail">e-mail em breve</b>. Veja também a página <a href="#contato">Contato</a>.</p>
   </article>
+</div></section>
+</div>
+<div data-view="contato" hidden>
+<style>
+.contato{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:20px;align-items:start}
+.contato .box h2{font-size:26px}
+.mailbig{font-family:Archivo,sans-serif;font-weight:800;font-size:clamp(20px,2.6vw,28px);word-break:break-all;color:var(--ink);text-decoration:none}
+.mailbig:hover{text-decoration:underline}
+.contato ul{margin:0;padding-left:1.1em;display:grid;gap:6px}
+.rlist{display:grid;gap:10px}
+.rlist a{display:flex;align-items:center;gap:12px;padding:12px 14px;border:1px solid var(--line);border-radius:14px;text-decoration:none;color:var(--ink);font-weight:600}
+.rlist a:hover{background:var(--tint)}
+.rlist a small{display:block;font-weight:400;color:var(--soft)}
+@media(max-width:820px){.contato{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="pagehead band phill"><div class="wrap"><svg class="headart" viewBox="0 0 130 100" style="width:170px" aria-hidden="true"><use href="#i-envelope"/></svg><h1>Contato</h1><p>Mande sugestões de pauta, correções, dúvidas ou propostas de parceria. Respondemos o mais rápido possível.</p></div></section>
+<section class="band"><div class="wrap contato">
+  <div class="box">
+    <span class="sel" style="color:var(--ca);align-self:start">E-mail</span>
+    <a class="mailbig" id="ctMail" href="mailto:marcozeroonews@gmail.com">marcozeroonews@gmail.com</a>
+    <div style="display:flex;gap:8px;flex-wrap:wrap"><a class="btn sun" id="ctMailBtn" href="mailto:marcozeroonews@gmail.com">Escrever um e-mail</a><button class="btn" type="button" data-copy="ctmail">Copiar endereço</button></div>
+    <h2 style="margin-top:10px">Pode escrever para</h2>
+    <ul><li>sugerir uma pauta ou um tema para as pílulas;</li><li>pedir uma correção (ela fica registrada na página <a href="#sobre-correcoes">Sobre</a>);</li><li>propor parceria, divulgação ou apoio;</li><li>mandar uma dica cultural do Amapá.</li></ul>
+  </div>
+  <div class="box">
+    <span class="sel" style="color:var(--se);align-self:start">Redes sociais</span>
+    <h2>Siga o Marco Zero</h2>
+    <div class="rlist" id="ctRedes"></div>
+  </div>
 </div></section>
 </div>
 </main>
@@ -716,7 +754,7 @@ footer .legal{grid-column:1/-1;border-top:1px solid rgba(255,255,255,.15);paddin
     <div class="brand"><a class="logo" href="#inicio">Marco Zero <i>0°</i></a><p style="opacity:.8;margin:10px 0 0;max-width:34ch">O dia em Brasília, do Planalto ao Amapá, em pílulas para o WhatsApp.</p></div>
     <div><h4>Seções</h4><ul><li><a href="#compartilhar">Para compartilhar</a></li><li><a href="#justica">STF e STJ</a></li><li><a href="#newsletter">Newsletter</a></li><li><a href="#amapa">Amapá em Brasília</a></li><li><a href="#cultura">Cultura</a></li></ul></div>
     <div><h4>Institucional</h4><ul><li><a href="#sobre">Sobre</a></li><li><a href="#sobre">Linha editorial</a></li><li><a href="#sobre">Correções</a></li><li><a href="#sobre">Privacidade</a></li></ul></div>
-    <div><h4>Acompanhe</h4><ul><li><a href="#apoie">Apoie o Marco Zero</a></li><li><a data-indicar target="_blank" rel="noopener">Indique para um amigo</a></li><li id="fRedes">Canal no WhatsApp e redes: em breve</li><li><a href="#newsletter">Newsletter de sexta</a></li></ul></div>
+    <div><h4>Acompanhe</h4><ul><li><a href="#apoie">Apoie o Marco Zero</a></li><li><a data-indicar target="_blank" rel="noopener">Indique para um amigo</a></li><li><a href="#contato">Contato</a></li><li class="fredes"><span class="redes" data-redes></span></li><li><a href="#newsletter">Newsletter de sexta</a></li></ul></div>
     <div class="legal">Marco Zero · nome provisório · fontes: Câmara dos Deputados, Senado Federal, STF, Diário Oficial da União e Agência Brasil · protótipo, dezembro de 2026</div>
   </div>
 </footer>
@@ -847,7 +885,7 @@ function pausa(){
   const h=D.find(d=>d.destaque)||D[0];
   if(h)$('homePausa').innerHTML=`<div class="homeart ${ART[h.tipo]||''}">${ico(h.tipo,84)}</div><span class="sel" style="color:var(--pl);align-self:start">Dica cultural · ${esc(h.tipo)}</span><h3>${esc(h.titulo)}</h3><div class="muted">${esc(h.autor)}</div><p style="margin:0">${esc(h.texto)}</p><div class="more" style="display:flex;gap:10px;flex-wrap:wrap"><a class="btn" href="${esc(h.link)}" target="_blank" rel="noopener">${esc(h.link_nome||'Abrir')}</a><a class="btn" href="#cultura">Todas as dicas</a></div>`;
 }
-const VIEWS=['inicio','compartilhar','justica','newsletter','amapa','cultura','apoie','sobre'];
+const VIEWS=['inicio','compartilhar','justica','newsletter','amapa','cultura','apoie','sobre','contato'];
 function route(){
   let h=location.hash.slice(1);if(h.startsWith('sobre-'))h='sobre';
   const v=VIEWS.includes(h)?h:'inicio';
@@ -944,7 +982,12 @@ function applyConfig(){
   if(CFG.contato_email)$('cEmail').innerHTML=`<a href="mailto:${esc(CFG.contato_email)}">${esc(CFG.contato_email)}</a>`;
   const nomes={canal_whatsapp:'Canal no WhatsApp',instagram:'Instagram',x:'X',bluesky:'Bluesky',tiktok:'TikTok'};
   const r=Object.entries(CFG.redes||{}).filter(([k,v])=>v&&nomes[k]);
-  if(r.length)$('fRedes').outerHTML=r.map(([k,v])=>`<li><a href="${esc(v)}" target="_blank" rel="noopener">${nomes[k]}</a></li>`).join('');
+  const ICR={instagram:'i-ig',x:'i-x',bluesky:'i-bsky',canal_whatsapp:'i-zap'};
+  const arroba=v=>{try{const u=new URL(v);return u.hostname.includes('whatsapp')?'Canal no WhatsApp':'@'+u.pathname.replace(/^\/(profile\/)?/,'').replace(/\/$/,'')}catch(e){return v}};
+  const ic=(k)=>ICR[k]?`<svg aria-hidden="true"><use href="#${ICR[k]}"/></svg>`:'♪';
+  document.querySelectorAll('[data-redes]').forEach(el=>el.innerHTML=r.map(([k,v])=>`<a class="r-${k}" href="${esc(v)}" target="_blank" rel="noopener" aria-label="${nomes[k]} do Marco Zero" title="${nomes[k]}">${ic(k)}</a>`).join(''));
+  if($('ctRedes'))$('ctRedes').innerHTML=r.map(([k,v])=>`<a href="${esc(v)}" target="_blank" rel="noopener"><span class="redes"><span class="rb r-${k}">${ic(k)}</span></span><span>${nomes[k]}<small>${esc(arroba(v))}</small></span></a>`).join('')||'<p class="muted">Em breve.</p>';
+  const em=CFG.contato_email||'marcozeroonews@gmail.com';store.ctmail=em;if($('ctMail')){$('ctMail').textContent=em;$('ctMail').href='mailto:'+em;$('ctMailBtn').href='mailto:'+em}
   applyApoio();
   document.querySelectorAll('[data-indicar]').forEach(a=>a.href=wa('Conheci o Marco Zero, um site de notícias curtinhas para compartilhar no WhatsApp: '+base()));
   if(CFG.contador_goatcounter){const g=document.createElement('script');g.async=true;g.src='https://gc.zgo.at/count.js';g.dataset.goatcounter=`https://${CFG.contador_goatcounter}.goatcounter.com/count`;document.head.appendChild(g);
