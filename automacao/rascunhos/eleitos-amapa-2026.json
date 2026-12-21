@@ -1,7 +1,14 @@
 {
   "data": "2026-12-23",
-  "edicao": {"rotulo": "Especial Amapá", "titulo": "Os eleitos do Amapá"},
-  "manha": [0, 1, 2],
+  "edicao": {
+    "rotulo": "Especial Amapá",
+    "titulo": "Os eleitos do Amapá"
+  },
+  "manha": [
+    0,
+    1,
+    2
+  ],
   "pilulas": [
     {
       "selo": "Amapá",
@@ -26,30 +33,9 @@
     },
     {
       "selo": "Amapá",
-      "titulo": "Assembleia: como ficaram os partidos",
-      "texto": "União e Republicanos fizeram 5 deputados estaduais cada. PDT fez 3. Podemos, MDB, Rede e PSD, 2 cada. PT, PP e PL, 1 cada. São 24 cadeiras.",
-      "fonte_nome": "Congresso em Foco",
-      "fonte_url": "https://www.congressoemfoco.com.br/noticia/122619/amapa-elege-nova-assembleia-veja-os-nomes-escolhidos"
-    },
-    {
-      "selo": "Amapá",
-      "titulo": "Deputados estaduais eleitos (1 a 8)",
-      "texto": "Pela ordem de votos: João Pedro (PDT), Rodolfo Vale (União), Jack JK (PDT), Hildegard Gurgel (Republicanos), R Nelson (Podemos), Diogo Senior (MDB), Kinovak (Republicanos) e Bia Pombo (União).",
-      "fonte_nome": "Portal Amazônia",
-      "fonte_url": "https://portalamazonia.com/politica/deputados-estaduais-amazonia-26/"
-    },
-    {
-      "selo": "Amapá",
-      "titulo": "Deputados estaduais eleitos (9 a 16)",
-      "texto": "Dr. Victor Amoras (Rede), Socorro Nogueira (PT), João Mendonça (Podemos), Telma Nery (Republicanos), Jaime Perez (Republicanos), Coronel Flexa (Republicanos), Jorge Amanajás (União) e Junior Favacho (MDB).",
-      "fonte_nome": "Portal Amazônia",
-      "fonte_url": "https://portalamazonia.com/politica/deputados-estaduais-amazonia-26/"
-    },
-    {
-      "selo": "Amapá",
-      "titulo": "Deputados estaduais eleitos (17 a 24)",
-      "texto": "Roberto Góes (União), Joselyo Mais Saúde (PP), Fabricio Furlan (Rede), Aldilene Souza (PDT), Aparecida Salomão (União), Franco (PSD), Lorran Barreto (PSD) e Alex (PL).",
-      "fonte_nome": "Portal Amazônia",
+      "titulo": "Os 24 deputados estaduais, por partido",
+      "texto": "União (5): Rodolfo Vale, Bia Pombo, Jorge Amanajás, Roberto Góes e Aparecida Salomão. Republicanos (5): Hildegard Gurgel, Kinovak, Telma Nery, Jaime Perez e Coronel Flexa. PDT (3): João Pedro, Jack JK e Aldilene Souza. Podemos: R Nelson e João Mendonça. MDB: Diogo Senior e Junior Favacho. Rede: Dr. Victor Amoras e Fabricio Furlan. PSD: Franco e Lorran Barreto. PT: Socorro Nogueira. PP: Joselyo Mais Saúde. PL: Alex.",
+      "fonte_nome": "Portal Amazônia e Congresso em Foco",
       "fonte_url": "https://portalamazonia.com/politica/deputados-estaduais-amazonia-26/"
     }
   ]
