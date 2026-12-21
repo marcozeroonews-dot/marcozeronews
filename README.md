@@ -45,8 +45,9 @@ as páginas dos dias, o `sitemap.xml`, o `robots.txt` e o `ads.txt`.
 
 1. **Domínio** no registro.br.
 2. **GitHub**: crie um repositório e suba esta pasta.
-3. **Netlify**: *Add new site › Import from Git*, escolha o repositório. Não precisa
-   de comando de build. Em *Domain management*, ligue o domínio.
+3. **Cloudflare Pages** (grátis): *Workers & Pages › Create › Pages › Import an
+   existing Git repository*, escolha o repositório. Sem comando de build e com a
+   pasta de saída vazia. O site fica em `marcozeronews.pages.dev`.
 4. **Segredos do robô**: no GitHub, *Settings › Secrets and variables › Actions*,
    crie `ANTHROPIC_API_KEY` e, para o Bluesky, `BLUESKY_HANDLE` e `BLUESKY_SENHA_APP`.
 5. **Newsletter**: crie a conta no Buttondown (veja abaixo).
@@ -65,7 +66,7 @@ as páginas dos dias, o `sitemap.xml`, o `robots.txt` e o `ads.txt`.
 |---|---|---|
 | 17h | robô | coleta Câmara, Senado, votos da bancada do Amapá e notícias; escreve o rascunho; abre um pedido de alteração no GitHub |
 | 18h–20h | você | abre o pedido no celular, edita o arquivo do rascunho se quiser, apaga os campos `"revisar"` conferidos e toca em **Merge** |
-| na hora | robô | publica o dia, gera a página do dia, o sitemap e a seleção da manhã; o Netlify atualiza o site |
+| na hora | robô | publica o dia, gera a página do dia, o sitemap e a seleção da manhã; o Cloudflare Pages atualiza o site |
 | 21h–22h | você | no site: WhatsApp, Status, Instagram, X, Bluesky |
 | manhã | você | na página inicial, **Seleção da manhã › Enviar a seleção** |
 | sexta | você | `python automacao/fechamento.py newsletter` e envio pelo serviço de e-mail |
@@ -102,10 +103,10 @@ nos posts. Ela tem a prévia com imagem, que aparece no WhatsApp quando o
 
 1. Em registro.br, pesquise `marcozeronews.com.br` › **Registrar**. Você entra
    com a sua conta (ou cria uma, com CPF) e paga R$ 40 por ano.
-2. No Netlify, abra o projeto **marcozeronews** › *Domain management* ›
-   *Add a domain* › `marcozeronews.com.br`. O Netlify mostra os servidores de DNS
-   (algo como `dns1.p0X.nsone.net`).
-3. No registro.br, em *DNS* do domínio, troque os servidores pelos do Netlify.
+2. No Cloudflare, use *Add a domain* com `marcozeronews.com.br` (plano Free). Ele
+   mostra dois servidores de DNS (algo como `xxx.ns.cloudflare.com`). Depois, no
+   projeto **marcozeronews** do Pages, abra *Custom domains* e adicione o domínio.
+3. No registro.br, em *DNS* do domínio, troque os servidores pelos do Cloudflare.
    A troca leva algumas horas; o cadeado (HTTPS) vem sozinho depois.
 4. No `config.json`, coloque `"site_url": "https://marcozeronews.com.br"` e rode
    `python automacao/fechamento.py paginas`.
