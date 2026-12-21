@@ -2,10 +2,10 @@
   "_leia": "Preencha os campos vazios. Deixe vazio o que ainda não tiver: o site esconde ou mostra 'em breve'.",
   "nome_do_site": "Marco Zero",
   "site_url": "https://marcozeronews.netlify.app",
-  "contato_email": "",
+  "contato_email": "marcozeroonews@gmail.com",
   "pix": {
-    "chave": "",
-    "nome": "",
+    "chave": "marcozeroonews@gmail.com",
+    "nome": "Marco Zero",
     "cidade": "BRASILIA",
     "qr_imagem": ""
   },

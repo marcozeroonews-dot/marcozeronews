@@ -216,10 +216,20 @@ a{color:inherit}button,input{font:inherit}
 .ic.xx,.pill .mini .ic.xx{background:#111}
 .ic.bs,.pill .mini .ic.bs{background:#1185fe}
 .pill .mini .ic.cp,.ic.cp{background:var(--tint);color:var(--ink);border:1px solid var(--line)}
-@media(max-width:700px){.pill .mini>.soc{flex:0 0 100%;justify-content:flex-start}.pill .mini>.wa,.pill .mini>.st{flex:1}}
-.pill .mini .st{background:var(--field);color:#fff;border:0}
+.pill .mini{flex-wrap:nowrap;position:relative}
+.pill .mini .st{background:transparent;color:var(--ink);border:1px solid var(--line)}
+.mais{position:relative}
+.pill:has(.mais[open]){position:relative;z-index:40}
+.mais summary{list-style:none;width:38px;height:38px;border-radius:50%;display:flex;align-items:center;justify-content:center;cursor:pointer;color:var(--soft);border:1px solid var(--line);transition:background .15s}
+.mais summary::-webkit-details-marker{display:none}
+.mais summary:hover,.mais[open] summary{background:var(--tint);color:var(--ink)}
+.mais .menu{position:absolute;right:0;top:calc(100% + 6px);z-index:30;background:var(--card);border:1px solid var(--line);border-radius:14px;box-shadow:0 10px 30px rgba(0,0,0,.12);padding:6px;min-width:190px;display:grid}
+.mais .menu a,.mais .menu button{display:flex!important;align-items:center;gap:10px;justify-content:flex-start!important;width:100%;min-height:40px;padding:4px 8px!important;border:0!important;border-radius:10px!important;background:transparent!important;color:var(--ink)!important;font-size:14px!important;font-weight:500!important;text-decoration:none;cursor:pointer;text-align:left}
+.mais .menu a:hover,.mais .menu button:hover{background:var(--tint)!important;transform:none}
+.mais .menu .ic{width:30px;min-width:30px;height:30px;min-height:30px}
+.mais .menu .ic svg{width:15px;height:15px}
 .dot{width:11px;height:11px;border-radius:50%;border:2.5px solid var(--sun);display:inline-block}
-@media(max-width:700px){.pill{grid-template-columns:minmax(0,1fr);gap:8px}.pill .mini{margin-top:4px}.pill .mini>*{flex:1}}
+@media(max-width:700px){.pill{grid-template-columns:minmax(0,1fr);gap:8px}.pill .mini{margin-top:4px}.pill .mini>.wa,.pill .mini>.st{flex:1}}
 </style>
 <section class="band">
   <div class="wrap">
@@ -727,7 +737,7 @@ const PILL={};
 function pillHTML(p,key,data,showDate){store[key]=one(p);PILL[key]={p,data};return `<div class="pill">
   <div><span class="sel" style="color:${color(p.selo)}">${esc(p.selo)}</span></div>
   <div><h3>${esc(p.titulo)}</h3><p>${esc(p.texto)}</p>${showDate&&p.simples?`<details class="simp"><summary>Notícia simplificada</summary><p>${esc(p.simples)}</p></details>`:''}<div class="src">${showDate?esc(shortDate(data))+' · ':''}Fonte: <a href="${esc(p.fonte_url)}" target="_blank" rel="noopener">${esc(p.fonte_nome)}</a></div></div>
-  <div class="mini"><a class="wa" href="${esc(wa(one(p)))}" target="_blank" rel="noopener" aria-label="Enviar esta pílula no WhatsApp"><svg width="15" height="15"><use href="#i-zap"/></svg>WhatsApp</a><button class="st" type="button" data-status="${key}" aria-label="Criar imagem para o Status"><span class="dot"></span>Status</button><span class="soc"><button class="ic ig" type="button" data-insta="${key}" aria-label="Compartilhar no Instagram" title="Instagram"><svg><use href="#i-ig"/></svg></button><a class="ic xx" href="${esc(xUrl(p,data))}" target="_blank" rel="noopener" aria-label="Compartilhar no X" title="X"><svg><use href="#i-x"/></svg></a><a class="ic bs" href="${esc(bsUrl(p,data))}" target="_blank" rel="noopener" aria-label="Compartilhar no Bluesky" title="Bluesky"><svg><use href="#i-bsky"/></svg></a><button class="ic cp" type="button" data-copy="${key}" aria-label="Copiar o texto desta pílula" title="Copiar texto"><svg><use href="#i-copia"/></svg></button></span></div></div>`}
+  <div class="mini"><a class="wa" href="${esc(wa(one(p)))}" target="_blank" rel="noopener" aria-label="Enviar esta pílula no WhatsApp"><svg width="15" height="15"><use href="#i-zap"/></svg>WhatsApp</a><button class="st" type="button" data-status="${key}" aria-label="Criar imagem para o Status"><span class="dot"></span>Status</button><details class="mais"><summary aria-label="Mais opções para compartilhar" title="Mais opções"><svg width="18" height="18" viewBox="0 0 24 24"><circle cx="5" cy="12" r="2" fill="currentColor"/><circle cx="12" cy="12" r="2" fill="currentColor"/><circle cx="19" cy="12" r="2" fill="currentColor"/></svg></summary><div class="menu"><button type="button" data-insta="${key}"><span class="ic ig"><svg><use href="#i-ig"/></svg></span>Instagram</button><a href="${esc(xUrl(p,data))}" target="_blank" rel="noopener"><span class="ic xx"><svg><use href="#i-x"/></svg></span>X</a><a href="${esc(bsUrl(p,data))}" target="_blank" rel="noopener"><span class="ic bs"><svg><use href="#i-bsky"/></svg></span>Bluesky</a><button type="button" data-copy="${key}"><span class="ic cp"><svg><use href="#i-copia"/></svg></span>Copiar texto</button></div></details></div></div>`}
 function votesHTML(b){return b.votos.map(([n,p,v])=>`<div class="vote"><span>${esc(n)} (${esc(p)})</span><b>${esc(v)}</b></div>`).join('')+(b.sem_voto?`<div class="vote nv"><span>Outros ${b.sem_voto} deputados</span><b>sem voto registrado</b></div>`:'')}
 const manhaIdx=f=>(Array.isArray(f.manha)&&f.manha.length?f.manha:[0,1,2]).filter(i=>f.pilulas[i]);
 const manhaText=f=>`*Bom dia! ☀️ Seleção da manhã do Marco Zero*\nDestaques de ${shortDate(f.data).toLowerCase()}\n\n${manhaIdx(f).map((i,n)=>`${n+1}. *${f.pilulas[i].titulo}*\n${f.pilulas[i].texto.split(/(?<=\.)\s/)[0]}`).join('\n\n')}\n\nTodas as pílulas: ${diaUrl(f.data)}`;
@@ -843,7 +853,7 @@ $('stDlg').addEventListener('click',e=>{if(e.target===$('stDlg'))$('stDlg').clos
 document.querySelector('.fmt').addEventListener('click',e=>{const b=e.target.closest('[data-fmt]');if(!b)return;fmt=b.dataset.fmt;document.querySelectorAll('.fmt button').forEach(x=>x.setAttribute('aria-pressed',x===b));$('stTitle').textContent=fmt==='status'?'Imagem para o Status':'Imagem para o feed';drawCard()});
 $('stShare').addEventListener('click',async()=>{try{const f=new File([blob],'marco-zero.png',{type:'image/png'});if(!navigator.canShare||!navigator.canShare({files:[f]}))throw 0;await navigator.share({files:[f],text:one(cur.p)})}catch(e){if(e&&e.name==='AbortError')return;$('stMsg').textContent='Este navegador não abriu o compartilhamento. Toque e segure a imagem para salvar, ou use Baixar imagem.'}});
 $('stSave').addEventListener('click',()=>{try{const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='marco-zero-'+cur.data+'.png';document.body.appendChild(a);a.click();a.remove();$('stMsg').textContent='Se o download não começar, toque e segure a imagem para salvar.'}catch(e){$('stMsg').textContent='Toque e segure a imagem para salvar.'}});
-document.addEventListener('click',e=>{const b=e.target.closest('[data-status]');if(b)openStatus(b.dataset.status);const g=e.target.closest('[data-insta]');if(g)openStatus(g.dataset.insta,true)});
+document.addEventListener('click',e=>{document.querySelectorAll('details.mais[open]').forEach(d=>{if(!d.contains(e.target)||e.target.closest('.menu a,.menu button'))d.removeAttribute('open')});const b=e.target.closest('[data-status]');if(b)openStatus(b.dataset.status);const g=e.target.closest('[data-insta]');if(g)openStatus(g.dataset.insta,true)});
 let APOIO={pix:'',nome:'',cidade:'BRASILIA',qrImagem:''};
 let valor=10;
 const semAcento=t=>t.normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^A-Za-z0-9 ]/g,'').toUpperCase().trim();
