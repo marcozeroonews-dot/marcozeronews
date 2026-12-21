@@ -1,0 +1,167 @@
+[
+  {
+    "data": "2026-12-20",
+    "pilulas": [
+      {
+        "selo": "Planalto",
+        "titulo": "Lula anuncia novo chanceler e mantém três ministros",
+        "texto": "O embaixador Audo Araújo Faleiro vai comandar o Itamaraty no lugar de Mauro Vieira. Esther Dweck (Gestão), Luiz Marinho (Trabalho) e Margareth Menezes (Cultura) seguem nos cargos. O novo mandato começa em 5 de janeiro de 2027.",
+        "fonte_nome": "Agência Brasil",
+        "fonte_url": "https://agenciabrasil.ebc.com.br/politica/noticia/2026-12/lula-anuncia-audo-faleiro-no-mre-e-permanencia-de-mais-tres-ministros"
+      },
+      {
+        "selo": "Planalto",
+        "titulo": "Equipe do quarto mandato já tem oito nomes",
+        "texto": "Estão confirmados Padilha (Saúde), Luiz Carlos Trabuco (Fazenda), Márcio Elias Rosa (Defesa), Geraldo Alckmin (novo Ministério da Segurança Pública), Audo Faleiro (Relações Exteriores), Esther Dweck, Luiz Marinho e Margareth Menezes.",
+        "fonte_nome": "Agência Brasil",
+        "fonte_url": "https://agenciabrasil.ebc.com.br/politica/noticia/2026-12/lula-anuncia-audo-faleiro-no-mre-e-permanencia-de-mais-tres-ministros"
+      },
+      {
+        "selo": "Economia",
+        "titulo": "Medida provisória protege depósitos judiciais no BRB",
+        "texto": "A MP 1.408/2026 cria um plano de emergência para garantir depósitos judiciais, precatórios e RPVs guardados no Banco de Brasília, em linha com o acordo homologado no STF na sexta (18). O acordo prevê empréstimo de R$ 3 bilhões da Caixa ao banco.",
+        "fonte_nome": "Agência Brasil",
+        "fonte_url": "https://agenciabrasil.ebc.com.br/politica/noticia/2026-12/governo-federal-edita-medida-provisoria-para-proteger-depositos-no-brb"
+      },
+      {
+        "selo": "Planalto",
+        "titulo": "Lula defende bloco sul-americano forte",
+        "texto": "Em transmissão ao vivo, o presidente propôs a união dos países da América do Sul para negociar em igualdade de condições com os blocos asiático e europeu.",
+        "fonte_nome": "Agência Brasil",
+        "fonte_url": "https://agenciabrasil.ebc.com.br/politica/noticia/2026-12/lula-reprova-submissao-lideres-estrangeiros-e-propoe-bloco-regional"
+      }
+    ]
+  },
+  {
+    "data": "2026-12-18",
+    "pilulas": [
+      {
+        "selo": "STF",
+        "titulo": "Fux homologa acordo que mantém o BRB como banco público",
+        "texto": "O acordo entre a União e o Governo do Distrito Federal reestrutura o Banco de Brasília sem federalizar nem liquidar o banco. Prevê empréstimo de R$ 3 bilhões da Caixa.",
+        "fonte_nome": "Agência Brasil",
+        "fonte_url": "https://agenciabrasil.ebc.com.br/justica/noticia/2026-12/fux-homologa-acordo-para-salvar-o-brb-e-manter-banco-publico",
+        "simples": "O Banco de Brasília perdeu muito dinheiro e estava em risco. O governo federal e o governo do DF fizeram um acordo para salvar o banco, e o STF deu o aval. O BRB continua sendo do DF, e a Caixa vai emprestar dinheiro para ele se recuperar."
+      }
+    ]
+  },
+  {
+    "data": "2026-12-17",
+    "pilulas": [
+      {
+        "selo": "Planalto",
+        "titulo": "Padilha fica na Saúde no novo mandato",
+        "texto": "Lula confirmou Alexandre Padilha à frente do Ministério da Saúde a partir de janeiro de 2027 e disse que a equipe do próximo governo está \"99% definida\".",
+        "fonte_nome": "Agência Brasil",
+        "fonte_url": "https://agenciabrasil.ebc.com.br/saude/noticia/2026-12/lula-anuncia-que-padilha-permanecera-frente-do-ministerio-da-saude"
+      },
+      {
+        "selo": "Planalto",
+        "titulo": "Márcio Elias Rosa é convidado para a Defesa",
+        "texto": "O atual ministro do Desenvolvimento, Indústria, Comércio e Serviços foi chamado para assumir o Ministério da Defesa no próximo mandato.",
+        "fonte_nome": "Agência Brasil",
+        "fonte_url": "https://agenciabrasil.ebc.com.br/politica/noticia/2026-12/governo-anuncia-marcio-fernando-elias-rosa-para-ministro-da-defesa"
+      }
+    ]
+  },
+  {
+    "data": "2026-12-16",
+    "pilulas": [
+      {
+        "selo": "Planalto",
+        "titulo": "Vitória do governo: Senado aprova regras para as big techs",
+        "texto": "Por 39 a 34, passou o PL dos Mercados Digitais, enviado pelo governo em 2025. Cria regras de concorrência para as grandes plataformas, com o Cade na fiscalização. Vai à sanção.",
+        "fonte_nome": "Correio, com Estadão Conteúdo",
+        "fonte_url": "https://www.correio24horas.com.br/brasil/pl-dos-mercados-digitais-e-aprovado-no-senado-e-segue-para-sancao-1226"
+      },
+      {
+        "selo": "Trabalho",
+        "titulo": "Escala 5x2 começa a valer hoje",
+        "texto": "Cinco dias de trabalho, dois de folga e semana de 40 horas. O STF manteve a entrada em vigor imediata por 8 votos a 2.",
+        "fonte_nome": "Agência Brasil, via Sul21",
+        "fonte_url": "https://sul21.com.br/noticias/politica/2026/12/stf-conclui-julgamento-sobre-escala-5x2-com-flexibilizacao-de-regra/"
+      },
+      {
+        "selo": "Câmara",
+        "titulo": "Bancos não poderão negar conta só por cargo político",
+        "texto": "Deputados aprovaram por 410 a 19 a versão do Senado do PL 2.720/2023. O banco ainda pode recusar após análise de risco, mas precisa justificar por escrito. Vai à sanção.",
+        "fonte_nome": "Câmara, dados abertos",
+        "fonte_url": "https://dadosabertos.camara.leg.br/api/v2/votacoes/2364109-60"
+      },
+      {
+        "selo": "Amapá",
+        "titulo": "Bancada do AP vota Sim no projeto das contas",
+        "texto": "Seis dos oito deputados do Amapá votaram a favor do PL 2.720/2023. Os outros dois não registraram voto.",
+        "fonte_nome": "Câmara, dados abertos",
+        "fonte_url": "https://dadosabertos.camara.leg.br/api/v2/votacoes/2364109-60/votos"
+      }
+    ],
+    "bancada": {
+      "materia": "PL 2.720/2023, contas bancárias de pessoas politicamente expostas",
+      "resultado": "Aprovado por 410 a 19, com 7 abstenções",
+      "fonte_url": "https://dadosabertos.camara.leg.br/api/v2/votacoes/2364109-60/votos",
+      "votos": [
+        [
+          "Acácio Favacho",
+          "MDB",
+          "Sim"
+        ],
+        [
+          "Dorinaldo Malafaia",
+          "PDT",
+          "Sim"
+        ],
+        [
+          "Josenildo",
+          "PDT",
+          "Sim"
+        ],
+        [
+          "Paulo Lemos",
+          "PT",
+          "Sim"
+        ],
+        [
+          "Professora Marcivania",
+          "PCdoB",
+          "Sim"
+        ],
+        [
+          "Vinicius Gurgel",
+          "PL",
+          "Sim"
+        ]
+      ],
+      "sem_voto": 2
+    }
+  },
+  {
+    "data": "2026-12-15",
+    "pilulas": [
+      {
+        "selo": "STJ",
+        "titulo": "Prazo para revisar benefício do INSS é de 10 anos",
+        "texto": "O STJ fixou prazo único de 10 anos para o segurado pedir a revisão do benefício (Tema 1.370). A tese saiu no Informativo de Jurisprudência 914.",
+        "fonte_nome": "Informativo STJ 914",
+        "fonte_url": "https://www.stj.jus.br/docs_internet/informativos/PDF/Inf0914.pdf",
+        "simples": "Se você acha que o INSS calculou errado a sua aposentadoria ou outro benefício, pode pedir uma revisão. O STJ definiu que o prazo para isso é de 10 anos. Passado esse tempo, não dá mais para pedir."
+      },
+      {
+        "selo": "STJ",
+        "titulo": "Justiça gratuita vale daqui para a frente",
+        "texto": "Para o STJ, a gratuidade da justiça não alcança custos fixados antes do pedido do benefício (Tema 1.494).",
+        "fonte_nome": "Informativo STJ 914",
+        "fonte_url": "https://www.stj.jus.br/docs_internet/informativos/PDF/Inf0914.pdf",
+        "simples": "Quem não tem como pagar um processo pode pedir a justiça gratuita. O STJ decidiu que ela só vale a partir do pedido: custos que já tinham sido cobrados antes continuam valendo."
+      },
+      {
+        "selo": "STF",
+        "titulo": "STF confirma escala 5x2 a partir de quarta",
+        "texto": "Por 8 votos a 2, o plenário virtual manteve a entrada em vigor da nova jornada em 16 de dezembro: cinco dias de trabalho e dois de folga.",
+        "fonte_nome": "Agência Brasil, via Sul21",
+        "fonte_url": "https://sul21.com.br/noticias/politica/2026/12/stf-conclui-julgamento-sobre-escala-5x2-com-flexibilizacao-de-regra/",
+        "simples": "Agora a regra é trabalhar cinco dias e folgar dois por semana. Algumas entidades de empresas pediram mais tempo para se adaptar, mas o STF disse que não: a mudança já está valendo."
+      }
+    ]
+  }
+]

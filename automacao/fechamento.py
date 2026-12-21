@@ -1,0 +1,664 @@
+#!/usr/bin/env python3
+"""
+Marco Zero: robô do fechamento diário.
+
+Comandos:
+  python fechamento.py coletar [--data AAAA-MM-DD] [--sem-ia]
+      Coleta votações e notícias do dia, filtra o que importa, busca os votos
+      da bancada do Amapá e escreve um rascunho de pílulas para revisão.
+
+  python fechamento.py aprovar rascunhos/AAAA-MM-DD.json
+      Depois que você revisou o rascunho, publica no site
+      (acrescenta em ../data/fechamentos.json).
+
+  python fechamento.py newsletter [--sexta AAAA-MM-DD]
+      Monta o e-mail da semana (segunda a sexta) com as pílulas aprovadas.
+
+  python fechamento.py paginas
+      Gera de novo as páginas de cada dia (../dia/), o sitemap.xml e o ads.txt.
+      O comando "aprovar" já faz isso sozinho.
+
+  python fechamento.py bluesky [--data AAAA-MM-DD]
+      Posta no Bluesky os destaques do dia com o link da página do dia.
+      Precisa das variáveis BLUESKY_HANDLE e BLUESKY_SENHA_APP.
+
+  python fechamento.py manha [--data AAAA-MM-DD]
+      Monta o texto da seleção da manhã (as pílulas mais fortes do dia).
+      O comando "aprovar" já faz isso sozinho.
+
+Precisa de Python 3.10+ e, para o rascunho com IA, da biblioteca
+"anthropic" e da variável de ambiente ANTHROPIC_API_KEY.
+"""
+from __future__ import annotations
+
+import argparse
+import datetime as dt
+import html
+import json
+import os
+import re
+import sys
+import urllib.parse
+import urllib.request
+import xml.etree.ElementTree as ET
+from email.utils import parsedate_to_datetime
+from pathlib import Path
+
+# ---------------------------------------------------------------- configuração
+RAIZ = Path(__file__).resolve().parent
+SITE_DATA = RAIZ.parent / "data"
+RASCUNHOS = RAIZ / "rascunhos"
+NEWSLETTERS = RAIZ / "newsletters"
+
+UF = "AP"                       # bancada acompanhada
+MODELO_IA = "claude-sonnet-5-5"
+CAMARA = "https://dadosabertos.camara.leg.br/api/v2"
+SENADO = "https://legis.senado.leg.br/dadosabertos"
+
+# Feeds RSS. O da Agência Brasil foi testado; acrescente outros aqui.
+FEEDS = [
+    {"nome": "Agência Brasil", "url": "https://agenciabrasil.ebc.com.br/rss/ultimasnoticias/feed.xml",
+     "secoes": ["/politica/", "/economia/", "/justica/", "/geral/"]},
+]
+
+# Votações que não viram pílula (procedimento).
+DESCARTAR = re.compile(
+    r"requerimento|reda[çc][ãa]o final|mantido o texto|preferência|prefer[êe]ncia|"
+    r"destaque|emenda (de plen[áa]rio|n[ºo°]|aglutinativa)|emendas de plen[áa]rio|"
+    r"emendas? ao substitutivo|subemenda.*rejeitad",
+    re.I,
+)
+# Sinais de que a votação decidiu o mérito de uma proposta.
+MANTER = re.compile(
+    r"aprovad[oa]s? (o|a|as|os) (projeto|substitutivo|proposta|subemenda substitutiva|"
+    r"medida provis[óo]ria|emendas? do senado|pec|parecer)|"
+    r"rejeitad[oa]s? (o|a|as|os) (projeto|substitutivo|proposta|emendas? do senado|pec)|"
+    r"aprovado o projeto|aprovada a proposta",
+    re.I,
+)
+
+SELOS = ["Planalto", "Economia", "Trabalho", "Câmara", "Senado", "STF", "STJ", "Amapá"]
+
+INSTRUCOES_IA = f"""Você escreve as pílulas do Marco Zero, canal de notícias políticas para WhatsApp.
+Linha editorial: foco nas entregas e ações do governo federal e no que o Amapá conquista em Brasília.
+Tom positivo quando o fato permitir, mas SEMPRE fiel aos fatos do material. Nunca invente número,
+nome, data, votação ou declaração. Se o material não diz, a pílula não diz.
+
+Regras de cada pílula:
+- selo: um de {", ".join(SELOS)}
+- titulo: até 70 caracteres, verbo no presente, sem ponto final
+- texto: no máximo 3 frases curtas (até 280 caracteres), sem juridiquês; diga o que muda e em que pé está
+- fonte_nome e fonte_url: copie exatamente de um item do material
+- simples: só nas pílulas com selo STF ou STJ, explique a decisão em até 3 frases bem simples, como para alguém que nunca ouviu falar do tribunal, dizendo o que muda na vida das pessoas
+
+Escolha de 4 a 6 pílulas, das mais relevantes para as menos (as três primeiras vão para a seleção da manhã). Use o selo "STF" ou "STJ" para decisões desses tribunais. Inclua uma pílula com selo "Amapá"
+sempre que houver votos da bancada do Amapá no material. Ignore esporte, clima e variedades.
+Responda só com JSON no formato: {{"pilulas": [{{"selo": "", "titulo": "", "texto": "", "fonte_nome": "", "fonte_url": "", "simples": ""}}]}}"""
+
+
+def config() -> dict:
+    arq = SITE_DATA / "config.json"
+    return json.loads(arq.read_text(encoding="utf-8")) if arq.exists() else {}
+
+
+def base_url(cfg: dict) -> str:
+    u = (cfg.get("site_url") or "").strip()
+    return (u.rstrip("/") + "/") if u else ""
+
+
+# ---------------------------------------------------------------- utilidades
+def baixar(url: str, aceitar: str = "application/json", tentativas: int = 2) -> bytes:
+    req = urllib.request.Request(url, headers={"Accept": aceitar, "User-Agent": "marco-zero-robo/1.0"})
+    erro = None
+    for _ in range(tentativas):
+        try:
+            with urllib.request.urlopen(req, timeout=40) as r:
+                return r.read()
+        except Exception as e:  # noqa: BLE001
+            erro = e
+    raise RuntimeError(f"falha ao baixar {url}: {erro}")
+
+
+def json_url(url: str):
+    return json.loads(baixar(url).decode("utf-8"))
+
+
+def limpa_html(txt: str, limite: int = 900) -> str:
+    txt = re.sub(r"<[^>]+>", " ", html.unescape(txt or ""))
+    txt = re.sub(r"\s+", " ", txt).strip()
+    return txt[:limite]
+
+
+def aviso(msg: str) -> None:
+    print(f"  ! {msg}", file=sys.stderr)
+
+
+# ---------------------------------------------------------------- Câmara
+def votacoes_camara(dia: dt.date) -> list[dict]:
+    """Votações do plenário (órgão 180) no dia. A API exige dataFim depois de dataInicio."""
+    q = urllib.parse.urlencode({
+        "dataInicio": dia.isoformat(), "dataFim": (dia + dt.timedelta(days=1)).isoformat(),
+        "idOrgao": 180, "itens": 100, "ordem": "ASC", "ordenarPor": "dataHoraRegistro",
+    })
+    url, todas = f"{CAMARA}/votacoes?{q}", []
+    while url:
+        r = json_url(url)
+        todas += r.get("dados", [])
+        url = next((l["href"] for l in r.get("links", []) if l.get("rel") == "next"), None)
+    return [v for v in todas if v.get("data") == dia.isoformat() and v.get("siglaOrgao") == "PLEN"]
+
+
+def relevante(descricao: str) -> bool:
+    d = descricao or ""
+    if DESCARTAR.search(d) and not MANTER.search(d):
+        return False
+    return bool(MANTER.search(d))
+
+
+def placar(descricao: str) -> str:
+    m = re.search(r"Sim:\s*(\d+);\s*N[ãa]o:\s*(\d+)", descricao or "")
+    return f"{m.group(1)} a {m.group(2)}" if m else ""
+
+
+def detalhar_camara(v: dict) -> dict:
+    det = json_url(f"{CAMARA}/votacoes/{v['id']}").get("dados", {})
+    props = det.get("proposicoesAfetadas") or []
+    p = props[0] if props else {}
+    item = {
+        "casa": "Câmara",
+        "id_votacao": v["id"],
+        "resultado": "aprovado" if str(det.get("aprovacao")) == "1" else "rejeitado/outro",
+        "descricao": det.get("descricao", v.get("descricao", "")),
+        "placar": placar(det.get("descricao", "")),
+        "proposicao": f"{p.get('siglaTipo', '')} {p.get('numero', '')}/{p.get('ano', '')}".strip(" /"),
+        "ementa": limpa_html(p.get("ementa", ""), 700),
+        "fonte_nome": "Câmara, dados abertos",
+        "fonte_url": f"{CAMARA}/votacoes/{v['id']}",
+    }
+    if item["placar"]:  # votação nominal: busca os votos da bancada
+        try:
+            votos = json_url(f"{CAMARA}/votacoes/{v['id']}/votos").get("dados", [])
+            item["bancada"] = [
+                [x["deputado_"]["nome"], x["deputado_"]["siglaPartido"], x["tipoVoto"]]
+                for x in votos if x.get("deputado_", {}).get("siglaUf") == UF
+            ]
+        except Exception as e:  # noqa: BLE001
+            aviso(f"votos da votação {v['id']}: {e}")
+    return item
+
+
+def coletar_camara(dia: dt.date) -> list[dict]:
+    print("Câmara: buscando votações do plenário…")
+    vs = votacoes_camara(dia)
+    print(f"  {len(vs)} registros de votação no dia")
+    escolhidas = [v for v in vs if relevante(v.get("descricao", ""))]
+    print(f"  {len(escolhidas)} passaram no filtro")
+    itens = []
+    for v in escolhidas:
+        try:
+            itens.append(detalhar_camara(v))
+        except Exception as e:  # noqa: BLE001
+            aviso(f"detalhe da votação {v['id']}: {e}")
+    return itens
+
+
+# ---------------------------------------------------------------- Senado
+def coletar_senado(dia: dt.date) -> list[dict]:
+    """Votações do plenário do Senado. Endpoint não testado a partir do servidor de teste:
+    confira na primeira execução e ajuste os nomes dos campos se preciso."""
+    print("Senado: buscando votações…")
+    url = f"{SENADO}/votacao?dataInicio={dia.isoformat()}&dataFim={dia.isoformat()}"
+    try:
+        dados = json_url(url)
+    except Exception as e:  # noqa: BLE001
+        aviso(f"Senado indisponível ({e}); seguindo sem ele")
+        return []
+    lista = dados if isinstance(dados, list) else dados.get("votacoes") or dados.get("dados") or []
+    itens = []
+    for v in lista:
+        texto = json.dumps(v, ensure_ascii=False)
+        itens.append({
+            "casa": "Senado",
+            "descricao": limpa_html(v.get("descricaoVotacao") or v.get("descricao") or texto, 500),
+            "resultado": v.get("resultadoVotacao") or v.get("resultado") or "",
+            "proposicao": v.get("identificacao") or v.get("materia") or "",
+            "fonte_nome": "Senado, dados abertos",
+            "fonte_url": url,
+        })
+    print(f"  {len(itens)} votações")
+    return itens
+
+
+# ---------------------------------------------------------------- notícias (RSS)
+def coletar_rss(dia: dt.date) -> list[dict]:
+    itens = []
+    for feed in FEEDS:
+        print(f"{feed['nome']}: lendo o feed…")
+        try:
+            raiz = ET.fromstring(baixar(feed["url"], "application/rss+xml"))
+        except Exception as e:  # noqa: BLE001
+            aviso(f"{feed['nome']}: {e}")
+            continue
+        for it in raiz.iter("item"):
+            link = (it.findtext("link") or "").strip()
+            try:
+                quando = parsedate_to_datetime(it.findtext("pubDate") or "").date()
+            except Exception:  # noqa: BLE001
+                continue
+            if quando != dia or not any(s in link for s in feed["secoes"]):
+                continue
+            itens.append({
+                "casa": "Notícia",
+                "titulo": (it.findtext("title") or "").strip(),
+                "resumo": limpa_html(it.findtext("description") or ""),
+                "fonte_nome": feed["nome"],
+                "fonte_url": link,
+            })
+    print(f"  {len(itens)} notícias do dia")
+    return itens
+
+
+# ---------------------------------------------------------------- rascunho
+def rascunho_com_ia(material: list[dict]) -> list[dict]:
+    import anthropic  # pip install anthropic
+
+    cliente = anthropic.Anthropic()
+    resp = cliente.messages.create(
+        model=MODELO_IA,
+        max_tokens=2500,
+        system=INSTRUCOES_IA,
+        messages=[{"role": "user", "content": "Material do dia:\n" + json.dumps(material, ensure_ascii=False, indent=1)}],
+    )
+    texto = "".join(b.text for b in resp.content if getattr(b, "type", "") == "text")
+    texto = texto[texto.find("{"): texto.rfind("}") + 1]
+    pilulas = json.loads(texto)["pilulas"]
+    urls = {m["fonte_url"] for m in material}
+    for p in pilulas:  # trava de segurança: a fonte tem que existir no material
+        if p.get("fonte_url") not in urls:
+            p["revisar"] = "fonte não encontrada no material coletado"
+        if p.get("selo") not in SELOS:
+            p["revisar"] = f"selo desconhecido: {p.get('selo')}"
+    return pilulas
+
+
+def rascunho_simples(material: list[dict]) -> list[dict]:
+    """Sem IA: transforma o material cru em pílulas para você reescrever."""
+    pilulas = []
+    for m in material:
+        if m["casa"] == "Notícia":
+            pilulas.append({"selo": "Planalto", "titulo": m["titulo"][:90], "texto": m["resumo"][:280],
+                            "fonte_nome": m["fonte_nome"], "fonte_url": m["fonte_url"]})
+        else:
+            pl = f" por {m['placar']}" if m.get("placar") else ""
+            pilulas.append({"selo": m["casa"], "titulo": f"{m.get('proposicao', '')}: {m.get('resultado', '')}{pl}",
+                            "texto": m.get("ementa") or m.get("descricao", ""),
+                            "fonte_nome": m["fonte_nome"], "fonte_url": m["fonte_url"]})
+    return pilulas
+
+
+def bancada_do_dia(material: list[dict]) -> dict | None:
+    """Pega a votação nominal com maior placar que teve votos do Amapá."""
+    candidatas = [m for m in material if m.get("bancada")]
+    if not candidatas:
+        return None
+    m = max(candidatas, key=lambda x: sum(int(n) for n in re.findall(r"\d+", x.get("placar", "0"))))
+    return {
+        "materia": m.get("proposicao", ""),
+        "resultado": f"{m['resultado'].capitalize()} por {m['placar']}" if m.get("placar") else m["resultado"],
+        "fonte_url": m["fonte_url"] + "/votos",
+        "votos": sorted(m["bancada"]),
+        "sem_voto": max(0, 8 - len(m["bancada"])),  # o Amapá tem 8 deputados federais
+    }
+
+
+def texto_whatsapp(dia: dt.date, pilulas: list[dict]) -> str:
+    dias = ["Segunda", "Terça", "Quarta", "Quinta", "Sexta", "Sábado", "Domingo"]
+    blocos = [f"*{p['selo'].upper()}* · {p['titulo']}\n{p['texto']}\nFonte: {p['fonte_url']}" for p in pilulas]
+    return (f"*MARCO ZERO · Pílulas do dia*\n{dias[dia.weekday()]}, {dia.strftime('%d/%m/%Y')}\n\n"
+            + "\n\n".join(blocos) + "\n\nResumo da semana toda sexta: marcozero.com.br")
+
+
+# ---------------------------------------------------------------- Bluesky
+BSKY = "https://bsky.social/xrpc"
+
+
+def _post(url: str, dados: bytes, tipo: str, token: str | None = None) -> dict:
+    h = {"Content-Type": tipo, "User-Agent": "marco-zero-robo/1.0"}
+    if token:
+        h["Authorization"] = f"Bearer {token}"
+    req = urllib.request.Request(url, data=dados, headers=h, method="POST")
+    with urllib.request.urlopen(req, timeout=40) as r:
+        return json.loads(r.read().decode("utf-8"))
+
+
+def texto_bluesky(f: dict, url: str) -> str:
+    d = dt.date.fromisoformat(f["data"])
+    texto = f"Pílulas do dia · {d.strftime('%d/%m')}\n"
+    for i in indices_manha(f):
+        linha = f"\n• {f['pilulas'][i]['titulo']}"
+        if len(texto + linha) + len(url) + 2 > 295:
+            break
+        texto += linha
+    return texto + (f"\n\n{url}" if url else "")
+
+
+def cmd_bluesky(a) -> None:
+    handle, senha = os.environ.get("BLUESKY_HANDLE"), os.environ.get("BLUESKY_SENHA_APP")
+    if not (handle and senha):
+        print("Bluesky: sem BLUESKY_HANDLE e BLUESKY_SENHA_APP, nada foi postado.")
+        return
+    cfg = config()
+    todos = json.loads((SITE_DATA / "fechamentos.json").read_text(encoding="utf-8"))
+    f = next((x for x in todos if x["data"] == a.data), None) if getattr(a, "data", None) else max(todos, key=lambda x: x["data"])
+    if not f:
+        sys.exit("Esse dia não está publicado.")
+    base = base_url(cfg)
+    url = f"{base}dia/{f['data']}.html" if base else ""
+    texto = texto_bluesky(f, url)
+    sess = _post(f"{BSKY}/com.atproto.server.createSession",
+                 json.dumps({"identifier": handle, "password": senha}).encode(), "application/json")
+    tok, did = sess["accessJwt"], sess["did"]
+    rec = {"$type": "app.bsky.feed.post", "text": texto, "langs": ["pt"],
+           "createdAt": dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%S.000Z")}
+    if url:
+        b, u = texto.encode("utf-8"), url.encode("utf-8")
+        ini = b.rfind(u)
+        rec["facets"] = [{"index": {"byteStart": ini, "byteEnd": ini + len(u)},
+                          "features": [{"$type": "app.bsky.richtext.facet#link", "uri": url}]}]
+        d = dt.date.fromisoformat(f["data"])
+        ext = {"uri": url, "title": f"Pílulas do dia · {data_longa(d)}",
+               "description": " · ".join(p["titulo"] for p in f["pilulas"])[:290]}
+        img = SITE_DATA.parent / "og-image.png"
+        if img.exists():
+            try:
+                ext["thumb"] = _post(f"{BSKY}/com.atproto.repo.uploadBlob", img.read_bytes(), "image/png", tok)["blob"]
+            except Exception as e:  # noqa: BLE001
+                aviso(f"Bluesky: imagem do cartão não enviada ({e})")
+        rec["embed"] = {"$type": "app.bsky.embed.external", "external": ext}
+    r = _post(f"{BSKY}/com.atproto.repo.createRecord",
+              json.dumps({"repo": did, "collection": "app.bsky.feed.post", "record": rec}).encode(),
+              "application/json", tok)
+    print("Bluesky: publicado", r.get("uri", ""))
+
+
+# ---------------------------------------------------------------- seleção da manhã
+DIAS_SEMANA = ["segunda-feira", "terça-feira", "quarta-feira", "quinta-feira", "sexta-feira", "sábado", "domingo"]
+MESES = ["janeiro", "fevereiro", "março", "abril", "maio", "junho", "julho", "agosto", "setembro",
+         "outubro", "novembro", "dezembro"]
+
+
+def data_longa(d: dt.date) -> str:
+    return f"{DIAS_SEMANA[d.weekday()]}, {d.day} de {MESES[d.month - 1]} de {d.year}"
+
+
+def indices_manha(f: dict) -> list[int]:
+    idx = f.get("manha") or [0, 1, 2]
+    return [i for i in idx if 0 <= i < len(f["pilulas"])]
+
+
+def texto_manha(f: dict, cfg: dict) -> str:
+    d = dt.date.fromisoformat(f["data"])
+    itens = []
+    for n, i in enumerate(indices_manha(f), 1):
+        p = f["pilulas"][i]
+        primeira = re.split(r"(?<=\.)\s", p["texto"], maxsplit=1)[0]
+        itens.append(f"{n}. *{p['titulo']}*\n{primeira}")
+    link = f"\n\nTodas as pílulas: {base_url(cfg)}dia/{f['data']}.html" if base_url(cfg) else ""
+    dia = DIAS_SEMANA[d.weekday()].replace("-feira", "")
+    return (f"*Bom dia! ☀️ Seleção da manhã do Marco Zero*\nDestaques de {dia}, {d.strftime('%d/%m')}\n\n"
+            + "\n\n".join(itens) + link)
+
+
+# ---------------------------------------------------------------- páginas por dia
+CORES = {"Planalto": "#8a6400", "Economia": "#0e7490", "Trabalho": "#be185d", "Câmara": "#1f7a4d",
+         "Senado": "#1d4e89", "STF": "#7a1f3d", "STJ": "#5b3fb5", "Amapá": "#c2410c"}
+
+
+def pagina_dia(f: dict, anterior: str | None, proximo: str | None, cfg: dict) -> str:
+    e = html.escape
+    d = dt.date.fromisoformat(f["data"])
+    base = base_url(cfg)
+    url = f"{base}dia/{f['data']}.html" if base else ""
+    titulo = f"Pílulas do dia · {data_longa(d)} · {cfg.get('nome_do_site', 'Marco Zero')}"
+    resumo = " · ".join(p["titulo"] for p in f["pilulas"][:3])
+    og_img = f"{base}og-image.png" if base else "../og-image.png"
+    cards = []
+    for p in f["pilulas"]:
+        txt_wa = f"*{p['selo'].upper()}* · {p['titulo']}\n{p['texto']}\nFonte: {p['fonte_url']}"
+        curto = f"{p['titulo']}\n\n{url}" if url else p["titulo"]
+        q = urllib.parse.quote
+        simples = (f'<details><summary>Notícia simplificada</summary><p>{e(p["simples"])}</p></details>'
+                   if p.get("simples") else "")
+        cards.append(f"""<article>
+  <span class="sel" style="color:{CORES.get(p['selo'], '#8a6400')}">{e(p['selo'])}</span>
+  <h2>{e(p['titulo'])}</h2><p>{e(p['texto'])}</p>{simples}
+  <p class="src">Fonte: <a href="{e(p['fonte_url'])}" rel="noopener">{e(p['fonte_nome'])}</a></p>
+  <p class="acts"><a class="wa" href="https://wa.me/?text={q(txt_wa)}">WhatsApp</a>
+  <a href="https://x.com/intent/post?text={q(curto)}">X</a>
+  <a href="https://bsky.app/intent/compose?text={q(curto)}">Bluesky</a>
+  <a href="../index.html#compartilhar">Imagem para o Status</a></p>
+</article>""")
+    nav = ""
+    if anterior:
+        nav += f'<a href="{anterior}.html">← Dia anterior</a>'
+    nav += '<a href="../index.html#compartilhar">Todos os dias</a>'
+    if proximo:
+        nav += f'<a href="{proximo}.html">Dia seguinte →</a>'
+    ad = cfg.get("adsense") or {}
+    anuncio = ""
+    if ad.get("ativo") and ad.get("cliente") and ad.get("bloco_entre_pilulas"):
+        anuncio = (f'<div class="ad"><small>Publicidade</small><ins class="adsbygoogle" style="display:block" '
+                   f'data-ad-client="{e(ad["cliente"])}" data-ad-slot="{e(ad["bloco_entre_pilulas"])}" '
+                   f'data-ad-format="auto" data-full-width-responsive="true"></ins></div>'
+                   f'<script async crossorigin="anonymous" src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client={e(ad["cliente"])}"></script>'
+                   '<script>try{if(localStorage.getItem("mz-consent")==="nao")(adsbygoogle=window.adsbygoogle||[]).requestNonPersonalizedAds=1}catch(e){}(adsbygoogle=window.adsbygoogle||[]).push({});</script>')
+    meio = len(cards) // 2 or 1
+    corpo = "\n".join(cards[:meio]) + anuncio + "\n".join(cards[meio:])
+    contador = (f'<script data-goatcounter="https://{e(cfg["contador_goatcounter"])}.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>'
+                if cfg.get("contador_goatcounter") else "")
+    return f"""<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1"><title>{e(titulo)}</title>
+<meta name="description" content="{e(resumo)}">
+{f'<link rel="canonical" href="{e(url)}">' if url else ''}
+<meta property="og:title" content="{e(titulo)}"><meta property="og:description" content="{e(resumo)}">
+<meta property="og:image" content="{e(og_img)}"><meta property="og:type" content="article">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 64 64%22%3E%3Ccircle cx=%2232%22 cy=%2232%22 r=%2232%22 fill=%22%23007a5e%22/%3E%3C/svg%3E">
+<style>
+body{{margin:0;font:17px/1.6 Inter,system-ui,Arial,sans-serif;color:#121614;background:#fff}}
+header{{background:#007a5e;color:#fff;padding:16px max(5vw,16px)}}header a{{color:#fff;text-decoration:none;font:800 24px Arial,sans-serif}}header a i{{font-style:normal;color:#ffd23f;font-size:16px}}
+main{{max-width:760px;margin:0 auto;padding:24px 16px 48px}}h1{{font:800 32px/1.1 Arial,sans-serif;margin:8px 0 20px}}
+article{{border-bottom:1px solid #e2e6e3;padding:18px 0}}h2{{font:800 22px/1.15 Arial,sans-serif;margin:8px 0}}
+.sel{{display:inline-block;font-size:13px;font-weight:600;padding:1px 9px;border:1.5px solid currentColor;border-radius:999px}}
+.src{{font-size:14px;color:#56605b}}.src a{{color:#121614}}
+.acts{{display:flex;gap:8px;flex-wrap:wrap}}.acts a{{font-size:13px;font-weight:600;text-decoration:none;color:#121614;border:1px solid #e2e6e3;border-radius:999px;padding:8px 14px}}
+.acts a.wa{{background:#25d366;border-color:#25d366;color:#06301a}}
+details summary{{cursor:pointer;display:inline-block;background:#fff7d6;color:#5a4500;border-radius:999px;padding:6px 14px;font-size:13px;font-weight:600}}
+details p{{background:#fffbea;border-left:4px solid #ffd23f;padding:10px 14px;border-radius:0 12px 12px 0}}
+nav{{display:flex;gap:16px;flex-wrap:wrap;justify-content:space-between;margin-top:28px}}nav a{{color:#007a5e;font-weight:600}}
+.ad{{text-align:center;padding:12px 0}}.ad small{{display:block;color:#56605b;font-size:11px}}
+footer{{background:#007a5e;color:#fff;padding:20px max(5vw,16px);font-size:14px}}footer a{{color:#fff}}
+</style>{contador}</head><body>
+<header><a href="../index.html">{e(cfg.get('nome_do_site', 'Marco Zero'))} <i>0°</i></a></header>
+<main><div style="color:#007a5e;font-weight:600">Pílulas do dia</div><h1>{e(data_longa(d).capitalize())}</h1>
+{corpo}
+<nav>{nav}</nav></main>
+<footer>Seu site de notícias para compartilhar no WhatsApp · <a href="../index.html#apoie">Apoie</a> · <a href="../index.html#sobre-privacidade">Privacidade</a></footer>
+</body></html>"""
+
+
+def cmd_paginas(_a=None) -> None:
+    cfg = config()
+    todos = json.loads((SITE_DATA / "fechamentos.json").read_text(encoding="utf-8"))
+    datas = sorted(f["data"] for f in todos)
+    pasta = SITE_DATA.parent / "dia"
+    pasta.mkdir(exist_ok=True)
+    por_data = {f["data"]: f for f in todos}
+    for i, d in enumerate(datas):
+        ant = datas[i - 1] if i > 0 else None
+        prox = datas[i + 1] if i + 1 < len(datas) else None
+        (pasta / f"{d}.html").write_text(pagina_dia(por_data[d], ant, prox, cfg), encoding="utf-8")
+    base = base_url(cfg)
+    if base:
+        urls = [f"{base}"] + [f"{base}dia/{d}.html" for d in reversed(datas)]
+        xml = "".join(f"<url><loc>{html.escape(u)}</loc></url>" for u in urls)
+        (SITE_DATA.parent / "sitemap.xml").write_text(
+            f'<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">{xml}</urlset>',
+            encoding="utf-8")
+        from email.utils import format_datetime
+        itens = []
+        for d in list(reversed(datas))[:30]:
+            fx = por_data[d]
+            quando = dt.datetime.combine(dt.date.fromisoformat(d), dt.time(19, 0), dt.timezone(dt.timedelta(hours=-3)))
+            corpo = "".join(f"<p><b>{html.escape(p['titulo'])}</b><br>{html.escape(p['texto'])}</p>" for p in fx["pilulas"])
+            itens.append(f"<item><title>Pílulas do dia · {html.escape(data_longa(dt.date.fromisoformat(d)))}</title>"
+                         f"<link>{base}dia/{d}.html</link><guid>{base}dia/{d}.html</guid>"
+                         f"<pubDate>{format_datetime(quando)}</pubDate><description>{html.escape(corpo)}</description></item>")
+        nome = html.escape(cfg.get("nome_do_site", "Marco Zero"))
+        (SITE_DATA.parent / "feed.xml").write_text(
+            f'<?xml version="1.0" encoding="UTF-8"?><rss version="2.0"><channel><title>{nome}</title><link>{base}</link>'
+            f'<description>Seu site de notícias para compartilhar no WhatsApp</description><language>pt-br</language>{"".join(itens)}</channel></rss>',
+            encoding="utf-8")
+        (SITE_DATA.parent / "robots.txt").write_text(f"User-agent: *\nAllow: /\nSitemap: {base}sitemap.xml\n", encoding="utf-8")
+    cliente = ((cfg.get("adsense") or {}).get("cliente") or "").replace("ca-pub-", "pub-")
+    if cliente:
+        (SITE_DATA.parent / "ads.txt").write_text(f"google.com, {cliente}, DIRECT, f08c47fec0942fa0\n", encoding="utf-8")
+    print(f"Páginas geradas: {len(datas)} dias em {pasta}" + ("" if base else " (preencha site_url no config.json para o sitemap)"))
+
+
+def cmd_manha(a) -> None:
+    cfg = config()
+    todos = json.loads((SITE_DATA / "fechamentos.json").read_text(encoding="utf-8"))
+    f = next((x for x in todos if x["data"] == a.data), None) if getattr(a, "data", None) else max(todos, key=lambda x: x["data"])
+    if not f:
+        sys.exit("Esse dia não está publicado.")
+    RASCUNHOS.mkdir(exist_ok=True)
+    arq = RASCUNHOS / f"{f['data']}-manha.txt"
+    arq.write_text(texto_manha(f, cfg), encoding="utf-8")
+    print(f"Seleção da manhã pronta em {arq}")
+
+
+# ---------------------------------------------------------------- comandos
+def cmd_coletar(a) -> None:
+    dia = dt.date.fromisoformat(a.data) if a.data else dt.date.today()
+    print(f"Fechamento de {dia.strftime('%d/%m/%Y')}\n")
+    material = coletar_camara(dia) + coletar_senado(dia) + coletar_rss(dia)
+    if not material:
+        print("\nNada coletado para este dia (sem sessão ou fontes fora do ar).")
+        return
+    usar_ia = not a.sem_ia and os.environ.get("ANTHROPIC_API_KEY")
+    if usar_ia:
+        print("\nEscrevendo o rascunho com IA…")
+        try:
+            pilulas = rascunho_com_ia(material)
+        except Exception as e:  # noqa: BLE001
+            aviso(f"IA falhou ({e}); usando rascunho simples")
+            pilulas = rascunho_simples(material)
+    else:
+        print("\nSem IA: gerando rascunho simples para você reescrever.")
+        pilulas = rascunho_simples(material)
+
+    RASCUNHOS.mkdir(exist_ok=True)
+    saida = {"data": dia.isoformat(), "status": "rascunho", "pilulas": pilulas}
+    if (b := bancada_do_dia(material)):
+        saida["bancada"] = b
+    arq = RASCUNHOS / f"{dia.isoformat()}.json"
+    arq.write_text(json.dumps(saida, ensure_ascii=False, indent=2), encoding="utf-8")
+    (RASCUNHOS / f"{dia.isoformat()}-material.json").write_text(
+        json.dumps(material, ensure_ascii=False, indent=2), encoding="utf-8")
+    (RASCUNHOS / f"{dia.isoformat()}-whatsapp.txt").write_text(texto_whatsapp(dia, pilulas), encoding="utf-8")
+    print(f"\nPronto: {len(pilulas)} pílulas em {arq.relative_to(RAIZ)}")
+    print("Revise o arquivo e depois rode:  python fechamento.py aprovar", arq.relative_to(RAIZ))
+
+
+def cmd_aprovar(a) -> None:
+    arq = Path(a.arquivo)
+    f = json.loads(arq.read_text(encoding="utf-8"))
+    pend = [p["titulo"] for p in f["pilulas"] if p.get("revisar")]
+    if pend:
+        sys.exit("Ainda há pílulas marcadas com \"revisar\":\n- " + "\n- ".join(pend))
+    f.pop("status", None)
+    destino = SITE_DATA / "fechamentos.json"
+    todos = json.loads(destino.read_text(encoding="utf-8")) if destino.exists() else []
+    todos = [x for x in todos if x["data"] != f["data"]] + [f]
+    todos.sort(key=lambda x: x["data"], reverse=True)
+    destino.write_text(json.dumps(todos, ensure_ascii=False, indent=2), encoding="utf-8")
+    print(f"Publicado: {f['data']} com {len(f['pilulas'])} pílulas em {destino}")
+    cmd_paginas()
+    class _A: data = f["data"]
+    cmd_manha(_A())
+
+
+def cmd_newsletter(a) -> None:
+    sexta = dt.date.fromisoformat(a.sexta) if a.sexta else dt.date.today()
+    segunda = sexta - dt.timedelta(days=sexta.weekday())
+    todos = json.loads((SITE_DATA / "fechamentos.json").read_text(encoding="utf-8"))
+    semana = [f for f in todos if segunda.isoformat() <= f["data"] <= sexta.isoformat()]
+    if not semana:
+        sys.exit("Nenhum fechamento aprovado nesta semana.")
+    por_selo: dict[str, list] = {}
+    for f in sorted(semana, key=lambda x: x["data"]):
+        for p in f["pilulas"]:
+            por_selo.setdefault(p["selo"], []).append((f["data"], p))
+    pausa = []
+    if (SITE_DATA / "cultura.json").exists():
+        pausa = json.loads((SITE_DATA / "cultura.json").read_text(encoding="utf-8"))
+    dica = next((d for d in pausa if d.get("destaque")), pausa[0] if pausa else None)
+
+    e = html.escape
+    secoes = ""
+    for selo in SELOS:
+        if selo not in por_selo:
+            continue
+        itens = "".join(
+            f'<li style="margin-bottom:10px"><b>{e(p["titulo"])}.</b> {e(p["texto"])} '
+            f'<a href="{e(p["fonte_url"])}" style="color:#56605b">{d[8:]}/{d[5:7]} · {e(p["fonte_nome"])}</a></li>'
+            for d, p in por_selo[selo])
+        secoes += (f'<h2 style="font:800 18px Arial;color:#0d3b36;margin:24px 0 8px">{e(selo)}</h2>'
+                   f'<ul style="padding-left:18px;margin:0">{itens}</ul>')
+    if dica:
+        secoes += (f'<h2 style="font:800 18px Arial;color:#0d3b36;margin:24px 0 8px">Dica cultural</h2>'
+                   f'<p><b>{e(dica["titulo"])}</b>, {e(dica["autor"])}. {e(dica["texto"])} '
+                   f'<a href="{e(dica["link"])}">{e(dica.get("link_nome", "Abrir"))}</a></p>')
+    corpo = f"""<!DOCTYPE html><html lang="pt-BR"><meta charset="utf-8"><title>Marco Zero da semana</title>
+<body style="margin:0;background:#f3f6f4;font:16px/1.55 Arial,sans-serif;color:#121614">
+<div style="max-width:620px;margin:0 auto;background:#fff">
+<div style="background:#0d3b36;color:#fff;padding:24px;border-bottom:3px solid #ffcc33">
+<div style="font:800 26px Arial">Marco Zero da semana</div>
+<div style="opacity:.85">{segunda.strftime('%d/%m')} a {sexta.strftime('%d/%m/%Y')}</div></div>
+<div style="padding:8px 24px 24px">{secoes}</div>
+<div style="padding:16px 24px;font-size:13px;color:#56605b;border-top:1px solid #e2e6e3">
+Você recebe este e-mail porque se inscreveu no Marco Zero. {{{{unsubscribe}}}}</div></div></body></html>"""
+    NEWSLETTERS.mkdir(exist_ok=True)
+    arq = NEWSLETTERS / f"{sexta.isoformat()}.html"
+    arq.write_text(corpo, encoding="utf-8")
+    print(f"Newsletter pronta em {arq}. Cole o HTML no seu serviço de e-mail ou envie pela API dele.")
+
+
+def main() -> None:
+    ap = argparse.ArgumentParser(description="Robô do fechamento do Marco Zero")
+    sub = ap.add_subparsers(dest="cmd", required=True)
+    c = sub.add_parser("coletar", help="coleta o dia e escreve o rascunho")
+    c.add_argument("--data", help="AAAA-MM-DD (padrão: hoje)")
+    c.add_argument("--sem-ia", action="store_true", help="não usa IA, só organiza o material")
+    c.set_defaults(func=cmd_coletar)
+    p = sub.add_parser("aprovar", help="publica um rascunho revisado no site")
+    p.add_argument("arquivo")
+    p.set_defaults(func=cmd_aprovar)
+    n = sub.add_parser("newsletter", help="monta o e-mail da semana")
+    n.add_argument("--sexta", help="AAAA-MM-DD (padrão: hoje)")
+    n.set_defaults(func=cmd_newsletter)
+    pg = sub.add_parser("paginas", help="gera as páginas por dia, o sitemap e o ads.txt")
+    pg.set_defaults(func=cmd_paginas)
+    bs = sub.add_parser("bluesky", help="posta os destaques do dia no Bluesky")
+    bs.add_argument("--data", help="AAAA-MM-DD (padrão: o último dia publicado)")
+    bs.set_defaults(func=cmd_bluesky)
+    m = sub.add_parser("manha", help="monta o texto da seleção da manhã")
+    m.add_argument("--data", help="AAAA-MM-DD (padrão: o último dia publicado)")
+    m.set_defaults(func=cmd_manha)
+    a = ap.parse_args()
+    a.func(a)
+
+
+if __name__ == "__main__":
+    main()

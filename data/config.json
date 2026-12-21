@@ -1,0 +1,28 @@
+{
+  "_leia": "Preencha os campos vazios. Deixe vazio o que ainda não tiver: o site esconde ou mostra 'em breve'.",
+  "nome_do_site": "Marco Zero",
+  "site_url": "https://marcozeronews.netlify.app",
+  "contato_email": "",
+  "pix": {
+    "chave": "",
+    "nome": "",
+    "cidade": "BRASILIA",
+    "qr_imagem": ""
+  },
+  "redes": {
+    "canal_whatsapp": "",
+    "instagram": "",
+    "x": "",
+    "bluesky": "",
+    "tiktok": ""
+  },
+  "newsletter_buttondown_usuario": "",
+  "apoio_mensal_url": "",
+  "contador_goatcounter": "",
+  "adsense": {
+    "ativo": false,
+    "cliente": "",
+    "bloco_entre_pilulas": "",
+    "bloco_rodape": ""
+  }
+}

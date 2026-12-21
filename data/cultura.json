@@ -1,0 +1,48 @@
+[
+  {
+    "tipo": "Música",
+    "titulo": "Batom Bacaba",
+    "autor": "Patrícia Bastos · 2016",
+    "texto": "O disco da cantora de Macapá mistura marabaixo, batuque e zouk. Foi indicado ao Grammy Latino de 2017 como melhor álbum de raízes em língua portuguesa. Comece por \"Mei Mei\".",
+    "link": "https://www.youtube.com/results?search_query=Patr%C3%ADcia+Bastos+Batom+Bacaba",
+    "link_nome": "Ouvir no YouTube",
+    "youtube_id": "",
+    "destaque": true
+  },
+  {
+    "tipo": "Documentário",
+    "titulo": "Amazônia Sociedade Anônima",
+    "autor": "Estevão Ciavatta · 2019 · 72 min",
+    "texto": "Mostra como a grilagem avança sobre a floresta e acompanha os Munduruku na autodemarcação das suas terras. Venceu o prêmio de melhor filme no Festival de Cinema de Alter do Chão, em 2020.",
+    "link": "https://www.google.com/search?q=Amaz%C3%B4nia+Sociedade+An%C3%B4nima+onde+assistir",
+    "link_nome": "Onde assistir",
+    "youtube_id": ""
+  },
+  {
+    "tipo": "Filme",
+    "titulo": "Ainda Estou Aqui",
+    "autor": "Walter Salles · 2024",
+    "texto": "A história de Eunice Paiva depois do desaparecimento do marido, o ex-deputado Rubens Paiva, na ditadura. Primeiro filme brasileiro a ganhar o Oscar de melhor filme internacional.",
+    "link": "https://www.google.com/search?q=Ainda+Estou+Aqui+onde+assistir",
+    "link_nome": "Onde assistir",
+    "youtube_id": ""
+  },
+  {
+    "tipo": "Vídeo",
+    "titulo": "Direito sem Juridiquês",
+    "autor": "Canal do STF no YouTube",
+    "texto": "Série curta do Supremo que explica termos jurídicos em linguagem simples. O episódio de 4 de dezembro mostra o que é tese de repercussão geral.",
+    "link": "https://www.youtube.com/results?search_query=Direito+sem+Juridiqu%C3%AAs+STF",
+    "link_nome": "Ver no YouTube",
+    "youtube_id": ""
+  },
+  {
+    "tipo": "Entrevista",
+    "titulo": "Semana Gov",
+    "autor": "Canal Gov / EBC · toda sexta",
+    "texto": "Programa semanal com as principais ações do governo federal, entrevistas e reportagens. Fica disponível no YouTube.",
+    "link": "https://www.youtube.com/results?search_query=Semana+Gov+Canal+Gov",
+    "link_nome": "Ver no YouTube",
+    "youtube_id": ""
+  }
+]

@@ -1,0 +1,51 @@
+# 1) Todo dia útil às 17h (Brasília), o robô coleta e escreve o rascunho das pílulas
+#    e abre um "pedido de alteração" (pull request) no GitHub para você revisar.
+# 2) Você edita o texto, se quiser, e toca em "Merge" para aprovar.
+#    O fluxo "Publicar" (publicar.yml) faz o resto.
+name: Rascunho das pílulas
+
+on:
+  schedule:
+    - cron: "0 20 * * 1-5"   # 20h UTC = 17h em Brasília
+  workflow_dispatch:
+    inputs:
+      data:
+        description: "Data (AAAA-MM-DD). Vazio = hoje"
+        required: false
+
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  rascunho:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r automacao/requirements.txt
+      - name: Coletar e rascunhar
+        id: coleta
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          TZ: America/Sao_Paulo
+        run: |
+          cd automacao
+          DATA="${{ github.event.inputs.data }}"
+          if [ -z "$DATA" ]; then DATA=$(date +%F); fi
+          python fechamento.py coletar --data "$DATA"
+          echo "data=$DATA" >> "$GITHUB_OUTPUT"
+      - name: Abrir pedido de alteração para revisão
+        uses: peter-evans/create-pull-request@v6
+        with:
+          branch: rascunho/${{ steps.coleta.outputs.data }}
+          commit-message: "Rascunho das pílulas de ${{ steps.coleta.outputs.data }}"
+          title: "Pílulas de ${{ steps.coleta.outputs.data }} para revisar"
+          body: |
+            Rascunho gerado pelo robô.
+            1. Abra a aba "Files changed" e edite o arquivo `automacao/rascunhos/${{ steps.coleta.outputs.data }}.json` se quiser mudar algo.
+            2. Apague o campo "revisar" das pílulas que você já conferiu.
+            3. Toque em "Merge" para publicar.
+          add-paths: automacao/rascunhos/*
