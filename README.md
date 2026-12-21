@@ -204,3 +204,18 @@ Comando manual: `python fechamento.py resumo-mes --mes AAAA-MM --assinatura "Seu
 Em `data/config.json`, preencha `trilha.spotify` com o link de uma playlist do Spotify
 (ou `trilha.youtube` com o link de uma playlist do YouTube). O tocador aparece na página inicial
 e em Cultura. Ele só carrega quando o leitor aperta **Tocar aqui**, para o site continuar leve.
+
+
+## Seleção da manhã ("Bom dia, Brasília")
+
+Todo dia aprovado gera, além do carrossel, a imagem `carrossel/AAAA-MM-DD-bom-dia.png` (1080×1920, para o
+Status e os Stories) com **3 coisas para saber hoje** e a caixa **Hoje em Brasília**.
+
+- Os 3 destaques vêm do campo `"manha"` do rascunho (posições das pílulas, começando em 0). Se nenhum for
+  do Amapá e o dia tiver pílula do Amapá, a 3ª vaga vai para ela automaticamente.
+- "Hoje em Brasília" vem do campo `"agenda"` do rascunho, que o robô tenta preencher com as sessões do
+  plenário da Câmara e do Senado do dia seguinte. Dá para editar à mão:
+  `"agenda": [{"hora": "9h", "texto": "Câmara: sessão para votar o PL tal"}]`.
+  Sem agenda, aparece uma nota (recesso, fim de semana ou dia sem sessão).
+- Edição especial (com `"edicao"`) sai de manhã, então a seleção dela é do próprio dia; as pílulas da
+  noite viram a seleção do dia seguinte.

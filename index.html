@@ -209,18 +209,39 @@ a{color:inherit}button,input{font:inherit}
 .manha{background:linear-gradient(120deg,#fff4c7,#ffe08a);color:#2a2410}
 :root[data-theme=dark] .manha{background:linear-gradient(120deg,#3a3010,#4a3a0c);color:#fff3c4}
 @media(prefers-color-scheme:dark){:root:not([data-theme=light]) .manha{background:linear-gradient(120deg,#3a3010,#4a3a0c);color:#fff3c4}}
-.manha .wrap{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:clamp(14px,3vw,32px);align-items:center}
-.manha svg.sol{width:76px;height:76px}
-.manha h2{font-size:clamp(24px,3vw,32px)}
-.manha ol{margin:8px 0 0;padding-left:1.2em;display:grid;gap:4px;font-weight:600}
-.manha .acts{display:flex;gap:8px;flex-wrap:wrap}
+.manha .wrap{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:clamp(20px,4vw,48px);align-items:center}
+.manha .kick2{display:flex;align-items:center;gap:10px;font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;opacity:.85}
+.manha .kick2 svg{width:30px;height:30px}
+.manha h2{font-size:clamp(28px,3.6vw,42px);margin:6px 0 4px}
+.manha .dia{font-size:14px;opacity:.75;margin:0 0 14px}
+.tres{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+.tres li{display:grid;grid-template-columns:44px minmax(0,1fr);gap:12px;align-items:start}
+.tres .n{width:44px;height:44px;border-radius:50%;background:#121614;color:#ffd23f;display:grid;place-items:center;font:900 22px Archivo,sans-serif}
+.tres a{color:inherit;text-decoration:none;font-weight:700;font-size:clamp(17px,1.6vw,20px);line-height:1.25;display:block}
+.tres a:hover{text-decoration:underline}
+.tres .selo{display:inline-block;font-size:11px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;border:1.5px solid currentColor;border-radius:999px;padding:1px 8px;margin-bottom:4px;opacity:.8}
+.tres li.ap .selo{background:#c2410c;color:#fff;border-color:#c2410c;opacity:1}
+.hojeb{margin-top:16px;padding:14px 16px;border-radius:16px;background:rgba(0,0,0,.06)}
+.hojeb b{display:block;font-size:12px;letter-spacing:.08em;text-transform:uppercase;margin-bottom:6px}
+.hojeb ul{margin:0;padding:0;list-style:none;display:grid;gap:4px;font-size:15px}
+.manha .acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}
 .manha .btn:not(.wa){border-color:rgba(0,0,0,.2);color:inherit}
-@media(max-width:760px){.manha .wrap{grid-template-columns:auto minmax(0,1fr)}.manha .acts{grid-column:1/-1}.manha svg.sol{width:54px;height:54px}}
+.story{width:clamp(170px,17vw,230px);aspect-ratio:9/16;border-radius:22px;overflow:hidden;box-shadow:0 20px 40px rgba(0,0,0,.25);background:#007a5e;display:block}
+.story img{width:100%;height:100%;object-fit:cover;display:block}
+:root[data-theme=dark] .hojeb{background:rgba(255,255,255,.06)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .hojeb{background:rgba(255,255,255,.06)}}
+@media(max-width:760px){.manha .wrap{grid-template-columns:minmax(0,1fr)}.story{display:none!important}}
 </style>
 <section class="manha band" aria-label="Seleção da manhã"><div class="wrap">
-  <svg class="sol" viewBox="0 0 80 80" aria-hidden="true"><g stroke="#f2a900" stroke-width="5" stroke-linecap="round"><path d="M40 4v10M40 66v10M4 40h10M66 40h10M14.5 14.5l7 7M58.5 58.5l7 7M14.5 65.5l7-7M58.5 21.5l7-7"/></g><circle cx="40" cy="40" r="18" fill="#ffd23f" stroke="#f2a900" stroke-width="3"/></svg>
-  <div><h2>Seleção da manhã</h2><div id="mDesc" style="font-size:14px;opacity:.8">As pílulas mais fortes de ontem, para começar o dia compartilhando.</div><ol id="mList"></ol></div>
-  <div class="acts"><a class="btn wa" id="mWa" target="_blank" rel="noopener"><svg width="15" height="15"><use href="#i-zap"/></svg>Enviar a seleção</a><button class="btn" type="button" id="mCp">Copiar</button></div>
+  <div>
+    <div class="kick2"><svg viewBox="0 0 80 80" aria-hidden="true"><g stroke="#f2a900" stroke-width="6" stroke-linecap="round"><path d="M40 4v10M40 66v10M4 40h10M66 40h10M14.5 14.5l7 7M58.5 58.5l7 7M14.5 65.5l7-7M58.5 21.5l7-7"/></g><circle cx="40" cy="40" r="17" fill="#ffd23f"/></svg>Bom dia, Brasília</div>
+    <h2>3 coisas para saber hoje</h2>
+    <p class="dia" id="mDesc"></p>
+    <ol class="tres" id="mList"></ol>
+    <div class="hojeb"><b>Hoje em Brasília</b><ul id="mAgenda"></ul></div>
+    <div class="acts"><a class="btn wa" id="mWa" target="_blank" rel="noopener"><svg width="15" height="15"><use href="#i-zap"/></svg>Enviar a seleção</a><a class="btn" id="mImg" download hidden>Imagem para o Status</a><button class="btn" type="button" id="mCp">Copiar</button></div>
+  </div>
+  <a class="story" id="mStory" hidden target="_blank" rel="noopener" aria-label="Abrir a imagem da Seleção da manhã"><img id="mStoryImg" alt="Seleção da manhã em formato de Status"></a>
 </div></section>
 
 <style>
@@ -826,8 +847,15 @@ function pillHTML(p,key,data,showDate){store[key]=one(p);PILL[key]={p,data};retu
   <div><h3>${esc(p.titulo)}</h3><p>${esc(p.texto)}</p>${showDate&&p.simples?`<details class="simp"><summary>Notícia simplificada</summary><p>${esc(p.simples)}</p></details>`:''}<div class="src">${showDate?esc(shortDate(data))+' · ':''}Fonte: <a href="${esc(p.fonte_url)}" target="_blank" rel="noopener">${esc(p.fonte_nome)}</a></div></div>
   <div class="mini"><a class="wa" href="${esc(wa(one(p)))}" target="_blank" rel="noopener" aria-label="Enviar esta pílula no WhatsApp"><svg width="15" height="15"><use href="#i-zap"/></svg>WhatsApp</a><button class="st" type="button" data-status="${key}" aria-label="Criar imagem para o Status"><span class="dot"></span>Status</button><details class="mais"><summary aria-label="Mais opções para compartilhar" title="Mais opções"><svg width="18" height="18" viewBox="0 0 24 24"><circle cx="5" cy="12" r="2" fill="currentColor"/><circle cx="12" cy="12" r="2" fill="currentColor"/><circle cx="19" cy="12" r="2" fill="currentColor"/></svg></summary><div class="menu"><button type="button" data-insta="${key}"><span class="ic ig"><svg><use href="#i-ig"/></svg></span>Instagram</button><a href="${esc(xUrl(p,data))}" target="_blank" rel="noopener"><span class="ic xx"><svg><use href="#i-x"/></svg></span>X</a><a href="${esc(bsUrl(p,data))}" target="_blank" rel="noopener"><span class="ic bs"><svg><use href="#i-bsky"/></svg></span>Bluesky</a><button type="button" data-copy="${key}"><span class="ic cp"><svg><use href="#i-copia"/></svg></span>Copiar texto</button></div></details></div></div>`}
 function votesHTML(b){return b.votos.map(([n,p,v])=>`<div class="vote"><span>${esc(n)} (${esc(p)})</span><b>${esc(v)}</b></div>`).join('')+(b.sem_voto?`<div class="vote nv"><span>Outros ${b.sem_voto} deputados</span><b>sem voto registrado</b></div>`:'')}
-const manhaIdx=f=>(Array.isArray(f.manha)&&f.manha.length?f.manha:[0,1,2]).filter(i=>f.pilulas[i]);
-const manhaText=f=>`*Bom dia! ☀️ Seleção da manhã do Marco Zero*\nDestaques de ${shortDate(f.data).toLowerCase()}\n\n${manhaIdx(f).map((i,n)=>`${n+1}. *${f.pilulas[i].titulo}*\n${f.pilulas[i].texto.split(/(?<=\.)\s/)[0]}`).join('\n\n')}\n\nTodas as pílulas: ${diaUrl(f.data)}`;
+const manhaIdx=f=>{const ps=f.pilulas;let idx=(Array.isArray(f.manha)&&f.manha.length?f.manha:[0,1,2]).filter(i=>ps[i]).slice(0,3);
+  if(idx.length&&!idx.some(i=>ps[i].selo==='Amapá')){const ap=ps.findIndex(p=>p.selo==='Amapá');if(ap>=0)idx=idx.length>=3?[...idx.slice(0,2),ap]:[...idx,ap]}return idx};
+const diaManha=f=>{const d=dt(f.data);if(!f.edicao)d.setDate(d.getDate()+1);return d};
+const isoD=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+const recesso=d=>(d.getMonth()===11&&d.getDate()>=23)||d.getMonth()===0||(d.getMonth()===6&&d.getDate()>=18);
+const notaAgenda=d=>recesso(d)?'Congresso e STF em recesso. Os trabalhos voltam em fevereiro.':(d.getDay()===0||d.getDay()===6)?'Fim de semana, sem sessão no Congresso. Boa leitura!':'Sem sessão marcada no plenário. Acompanhe as pílulas da noite.';
+const manhaText=f=>{const d=diaManha(f);const ag=f.agenda||[];
+  const hoje=ag.length?'\n\n*Hoje em Brasília*\n'+ag.map(x=>'• '+(x.hora?x.hora+' · ':'')+x.texto).join('\n'):'\n\n*Hoje em Brasília*\n'+notaAgenda(d);
+  return `*Bom dia! ☀️ 3 coisas para saber hoje*\nMarco Zero · ${shortDate(isoD(d)).toLowerCase()}\n\n${manhaIdx(f).map((i,n)=>`${n+1}. *${f.pilulas[i].titulo}*\n${f.pilulas[i].texto.split(/(?<=\.)\s/)[0]}`).join('\n\n')}${hoje}\n\nTodas as pílulas: ${diaUrl(f.data)}`};
 const HOJE=new Date().toLocaleDateString('en-CA',{timeZone:'America/Belem'});
 function hoje(f){
   const el=$('hoje');if(!el)return;const dia=diaUrl(f.data);
@@ -854,8 +882,10 @@ function ultimas(){
 }
 function home(){
   const f=F[0];if(!f)return;
-  $('mList').innerHTML=manhaIdx(f).map(i=>`<li>${esc(f.pilulas[i].titulo)}</li>`).join('');
-  $('mDesc').textContent='Os destaques de '+longDate(f.data).toLowerCase()+', para começar o dia compartilhando.';
+  $('mList').innerHTML=manhaIdx(f).map((i,n)=>{const p=f.pilulas[i];return `<li class="${p.selo==='Amapá'?'ap':''}"><span class="n">${n+1}</span><div><span class="selo">${esc(p.selo)}</span><a href="${esc(diaUrl(f.data))}#p${i+1}">${esc(p.titulo)}</a></div></li>`}).join('');
+  const dm=diaManha(f);$('mDesc').textContent=longDate(isoD(dm));
+  const ag=f.agenda||[];$('mAgenda').innerHTML=ag.length?ag.map(x=>`<li>${x.hora?`<b style="display:inline;font-size:inherit;letter-spacing:0;text-transform:none">${esc(x.hora)}</b> · `:''}${esc(x.texto)}</li>`).join(''):`<li>${esc(notaAgenda(dm))}</li>`;
+  if(f.carrossel){const u='carrossel/'+f.data+'-bom-dia.png';$('mImg').href=u;$('mImg').setAttribute('download','marco-zero-bom-dia-'+isoD(dm)+'.png');$('mImg').hidden=false;$('mStory').href=u;$('mStoryImg').src=u;$('mStory').hidden=false}
   $('mWa').href=wa(manhaText(f));store.manha=manhaText(f);
   $('heroDate').textContent=((f.edicao&&f.edicao.titulo)||'Pílulas do dia')+' · '+longDate(f.data);
   $('heroWa').href=wa(whole(f));$('mbWa').href=wa(whole(f));store.hero=whole(f);

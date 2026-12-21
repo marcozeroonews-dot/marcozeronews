@@ -418,12 +418,67 @@ def data_longa(d: dt.date) -> str:
 
 
 def indices_manha(f: dict) -> list[int]:
-    idx = f.get("manha") or [0, 1, 2]
-    return [i for i in idx if 0 <= i < len(f["pilulas"])]
+    """Os 3 destaques da manhã. Sempre um do Amapá, quando o dia tiver pílula do Amapá."""
+    ps = f["pilulas"]
+    idx = [i for i in (f.get("manha") or [0, 1, 2]) if 0 <= i < len(ps)][:3]
+    if idx and not any(ps[i]["selo"] == "Amapá" for i in idx):
+        ap = next((i for i, p in enumerate(ps) if p["selo"] == "Amapá"), None)
+        if ap is not None:
+            idx = (idx[:2] + [ap]) if len(idx) >= 3 else idx + [ap]
+    return idx
+
+
+def em_recesso(d: dt.date) -> bool:
+    """Recesso do Congresso: 23/12 a 1º/2 (e 18 a 31/7)."""
+    return (d.month == 12 and d.day >= 23) or d.month == 1 or (d.month == 7 and 18 <= d.day <= 31)
+
+
+def agenda_do_dia(d: dt.date) -> list[dict]:
+    """O que o plenário da Câmara e do Senado têm marcado para o dia `d`. Falha em silêncio."""
+    itens: list[dict] = []
+    if em_recesso(d):
+        return itens
+    try:
+        url = (f"{CAMARA}/eventos?dataInicio={d.isoformat()}&dataFim={d.isoformat()}"
+               "&ordem=ASC&ordenarPor=dataHoraInicio&itens=100")
+        for ev in json_url(url).get("dados", []):
+            orgaos = [o.get("sigla", "") for o in ev.get("orgaos", [])]
+            if "PLEN" not in orgaos or "Sessão" not in (ev.get("descricaoTipo") or ""):
+                continue
+            hora = (ev.get("dataHoraInicio") or "")[11:16].replace(":", "h").replace("h00", "h")
+            itens.append({"hora": hora, "texto": f"Câmara: {ev.get('descricaoTipo')}"})
+    except Exception as e:  # noqa: BLE001
+        aviso(f"agenda da Câmara indisponível ({e})")
+    try:
+        dados = json_url(f"{SENADO}/plenario/agenda/dia/{d.strftime('%Y%m%d')}.json")
+        sessoes = (((dados.get("AgendaPlenario") or {}).get("Sessoes") or {}).get("Sessao")) or []
+        if isinstance(sessoes, dict):
+            sessoes = [sessoes]
+        for se in sessoes:
+            hora = (se.get("Hora") or "")[:5].replace(":", "h").replace("h00", "h")
+            itens.append({"hora": hora, "texto": f"Senado: {se.get('TipoSessao') or 'Sessão'}"})
+    except Exception as e:  # noqa: BLE001
+        aviso(f"agenda do Senado indisponível ({e})")
+    return itens[:4]
+
+
+def proximo_dia_util(d: dt.date) -> dt.date:
+    d += dt.timedelta(days=1)
+    while d.weekday() >= 5:
+        d += dt.timedelta(days=1)
+    return d
+
+
+def agenda_ou_recesso(f: dict) -> tuple[list[dict], str]:
+    """Agenda do rascunho e, se vazia, uma nota (recesso, fim de semana ou dia sem sessão)."""
+    import carrossel
+    ag = f.get("agenda") or []
+    return (ag, "") if ag else ([], carrossel.nota_sem_agenda(carrossel.dia_da_manha(f)))
 
 
 def texto_manha(f: dict, cfg: dict) -> str:
-    d = dt.date.fromisoformat(f["data"])
+    import carrossel
+    d = carrossel.dia_da_manha(f)
     itens = []
     for n, i in enumerate(indices_manha(f), 1):
         p = f["pilulas"][i]
@@ -431,8 +486,14 @@ def texto_manha(f: dict, cfg: dict) -> str:
         itens.append(f"{n}. *{p['titulo']}*\n{primeira}")
     link = f"\n\nTodas as pílulas: {base_url(cfg)}dia/{f['data']}.html" if base_url(cfg) else ""
     dia = DIAS_SEMANA[d.weekday()].replace("-feira", "")
-    return (f"*Bom dia! ☀️ Seleção da manhã do Marco Zero*\nDestaques de {dia}, {d.strftime('%d/%m')}\n\n"
-            + "\n\n".join(itens) + link)
+    ag, nota = agenda_ou_recesso(f)
+    hoje = ""
+    if ag:
+        hoje = "\n\n*Hoje em Brasília*\n" + "\n".join(f"• {(x.get('hora') + ' · ') if x.get('hora') else ''}{x['texto']}" for x in ag)
+    elif nota:
+        hoje = f"\n\n*Hoje em Brasília*\n{nota}"
+    return (f"*Bom dia! ☀️ 3 coisas para saber hoje*\nMarco Zero · {dia}, {d.strftime('%d/%m')}\n\n"
+            + "\n\n".join(itens) + hoje + link)
 
 
 # ---------------------------------------------------------------- páginas por dia
@@ -610,6 +671,8 @@ def cmd_coletar(a) -> None:
     saida = {"data": dia.isoformat(), "status": "rascunho", "pilulas": pilulas}
     if (b := bancada_do_dia(material)):
         saida["bancada"] = b
+    if (ag := agenda_do_dia(dia + dt.timedelta(days=1))):
+        saida["agenda"] = ag  # revise: é o que aparece em "Hoje em Brasília" na manhã seguinte
     arq = RASCUNHOS / f"{dia.isoformat()}.json"
     arq.write_text(json.dumps(saida, ensure_ascii=False, indent=2), encoding="utf-8")
     (RASCUNHOS / f"{dia.isoformat()}-material.json").write_text(

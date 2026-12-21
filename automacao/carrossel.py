@@ -212,6 +212,101 @@ def final(total: int, cfg: dict) -> Image.Image:
     return im
 
 
+# ------------------------------------------------------------------ Bom dia (Status)
+SW, SH = 1080, 1920
+
+
+def _idx_manha(f: dict) -> list[int]:
+    ps = f["pilulas"]
+    idx = [i for i in (f.get("manha") or [0, 1, 2]) if 0 <= i < len(ps)][:3]
+    if idx and not any(ps[i]["selo"] == "Amapá" for i in idx):
+        ap = next((i for i, p in enumerate(ps) if p["selo"] == "Amapá"), None)
+        if ap is not None:
+            idx = (idx[:2] + [ap]) if len(idx) >= 3 else idx + [ap]
+    return idx
+
+
+def dia_da_manha(f: dict) -> dt.date:
+    """Edição especial sai de manhã no próprio dia; as pílulas da noite viram a seleção do dia seguinte."""
+    d = dt.date.fromisoformat(f["data"])
+    return d if f.get("edicao") else d + dt.timedelta(days=1)
+
+
+def nota_sem_agenda(d: dt.date) -> str:
+    if _recesso(d):
+        return "Congresso e STF em recesso. Os trabalhos voltam em fevereiro."
+    if d.weekday() >= 5:
+        return "Fim de semana, sem sessão no Congresso. Boa leitura!"
+    return "Sem sessão marcada no plenário. Acompanhe as pílulas da noite."
+
+
+def _recesso(d: dt.date) -> bool:
+    return (d.month == 12 and d.day >= 23) or d.month == 1 or (d.month == 7 and 18 <= d.day <= 31)
+
+
+def sol(d: ImageDraw.ImageDraw, cx: int, cy: int, r: int):
+    import math
+    for k in range(8):
+        a = k * math.pi / 4
+        d.line((cx + math.cos(a) * (r + 10), cy + math.sin(a) * (r + 10),
+                cx + math.cos(a) * (r + 26), cy + math.sin(a) * (r + 26)), fill=SOL, width=8)
+    d.ellipse((cx - r, cy - r, cx + r, cy + r), fill=SOL)
+
+
+def bom_dia(f: dict, cfg: dict) -> Image.Image:
+    """Imagem vertical da Seleção da manhã: 3 destaques (um do Amapá) e a agenda de hoje."""
+    im = Image.new("RGB", (SW, SH), VERDE)
+    d = ImageDraw.Draw(im)
+    marca(d, PAD, 96)
+    sol(d, SW - PAD - 40, 120, 30)
+    amanha = dia_da_manha(f)
+    d.text((PAD, 210), "BOM DIA, BRASÍLIA", font=fonte("semi", 34), fill=SOL)
+    l1, l2 = data_longa(amanha.isoformat())
+    d.text((PAD, 258), f"{l1} {l2}", font=fonte("med", 34), fill=CLARO)
+    fl = fonte("black", 92)
+    y = escrever(d, (PAD, 322), ["3 coisas para", "saber hoje"], fl, 98, "#ffffff") + 26
+    d.rectangle((0, y, SW, y + 10), fill=SOL)
+    y += 60
+    ps = f["pilulas"]
+    for n, i in enumerate(_idx_manha(f), 1):
+        p = ps[i]
+        d.ellipse((PAD, y, PAD + 76, y + 76), fill=SOL)
+        fn = fonte("black", 46)
+        d.text((PAD + 38 - largura(str(n), fn) / 2, y + 10), str(n), font=fn, fill=TINTA)
+        x = PAD + 104
+        cor = SELO_CLARO.get(p["selo"], SOL)
+        selo = p["selo"].upper()
+        fs = fonte("semi", 26)
+        wsel = largura(selo, fs) + 32
+        d.rounded_rectangle((x, y + 2, x + wsel, y + 44), radius=21, outline=cor, width=3)
+        d.text((x + 16, y + 9), selo, font=fs, fill=cor)
+        ft, linhas, lh = caber(p["titulo"], "xbold", 46, 34, SW - x - PAD, 168, 1.18)
+        y2 = escrever(d, (x, y + 60), linhas, ft, lh, "#ffffff")
+        y = max(y + 90, y2) + 44
+    # Hoje em Brasília
+    ag = f.get("agenda") or []
+    caixa_y = max(y + 10, SH - 560)
+    d.rounded_rectangle((PAD - 24, caixa_y, SW - PAD + 24, SH - 210), radius=36, fill="#00664f")
+    d.text((PAD + 8, caixa_y + 34), "HOJE EM BRASÍLIA", font=fonte("semi", 30), fill=SOL)
+    yy = caixa_y + 92
+    fa = fonte("med", 34)
+    if ag:
+        for it in ag[:4]:
+            txt = (f"{it['hora']} · " if it.get("hora") else "") + it["texto"]
+            for ln in quebrar(txt, fa, SW - 2 * PAD - 40)[:2]:
+                d.text((PAD + 8, yy), ln, font=fa, fill="#ffffff")
+                yy += 46
+            yy += 10
+    else:
+        nota = nota_sem_agenda(amanha)
+        for ln in quebrar(nota, fa, SW - 2 * PAD - 40):
+            d.text((PAD + 8, yy), ln, font=fa, fill="#ffffff")
+            yy += 48
+    d.text((PAD, SH - 150), "Leia tudo em", font=fonte("med", 30), fill=CLARO)
+    d.text((PAD, SH - 108), host(cfg), font=fonte("xbold", 40), fill="#ffffff")
+    return im
+
+
 def gerar(f: dict, cfg: dict | None = None, raiz: Path = RAIZ) -> int:
     """Gera as imagens do dia `f` e devolve quantas foram feitas."""
     cfg = cfg or {}
@@ -231,6 +326,10 @@ def gerar(f: dict, cfg: dict | None = None, raiz: Path = RAIZ) -> int:
     nome = f"{total:02d}-final.png"
     final(total, cfg).save(pasta / nome)
     nomes.append(nome)
+    try:  # imagem da Seleção da manhã para o Status (não entra no carrossel)
+        bom_dia(f, cfg).save(raiz / "carrossel" / f"{f['data']}-bom-dia.png", optimize=True)
+    except Exception as e:  # noqa: BLE001
+        print(f"aviso: imagem do Bom dia não gerada ({e})")
     with zipfile.ZipFile(raiz / "carrossel" / f"{f['data']}.zip", "w", zipfile.ZIP_STORED) as z:
         for n in nomes:
             z.write(pasta / n, f"marco-zero-{f['data']}/{n}")
