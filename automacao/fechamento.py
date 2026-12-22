@@ -599,8 +599,11 @@ def pagina_pilula(f: dict, p: dict, cfg: dict) -> str:
         itens = "".join(f'<li><a href="{id_pilula(f, x)}.html"><span class="sel" style="color:{cor_selo(x["selo"])}">{e(x["selo"])}</span>{e(x["titulo"])}</a></li>' for x in outras)
         mais = f'<h2>Do mesmo dia</h2><ul class="tb">{itens}</ul>'
     duvidas = ""
+    if p.get("video"):
+        v = p["video"]
+        duvidas = (f'<video class="vp" src="../{e(v["arquivo"])}" poster="../{e(v["capa"])}" controls playsinline preload="none"></video>')
     if p.get("perguntas"):  # lista de [pergunta, resposta]
-        duvidas = ('<h2>Tire suas dúvidas</h2><dl class="dv">'
+        duvidas += ('<h2>Tire suas dúvidas</h2><dl class="dv">'
                    + "".join(f"<dt>{e(a)}</dt><dd>{e(b)}</dd>" for a, b in p["perguntas"]) + "</dl>")
         if p.get("perguntas_fonte"):
             nome, link = p["perguntas_fonte"]
@@ -657,6 +660,7 @@ footer{{background:var(--field);color:#fff;padding:20px max(5vw,16px);font-size:
 :root.leitura{{--lfs:19px}}:root.leitura main{{max-width:68ch}}:root.leitura p{{line-height:1.75}}
 :root.leitura .acts,:root.leitura .ad{{display:none}}:root.leitura [data-leitura]{{background:#fff;color:#007a5e}}
 .pil h1{{font-size:clamp(30px,6vw,44px);margin:12px 0 14px}}.pil .tx{{font-size:calc(var(--lfs) + 3px)}}.pil .acts{{margin:20px 0}}.pil .acts a{{padding:11px 18px;font-size:15px}}
+.vp{{display:block;width:min(100%,300px);aspect-ratio:9/16;border-radius:16px;background:#007a5e;margin:22px 0}}
 .dv{{margin:0 0 12px}}.dv dt{{font-weight:700;margin-top:14px}}.dv dd{{margin:2px 0 0}}
 .tb{{list-style:none;padding:0;margin:8px 0 0}}.tb li{{border-top:1px solid var(--line);padding:12px 0}}.tb a{{color:var(--ink);font-weight:600;text-decoration:none}}.tb a:hover{{text-decoration:underline}}.tb .sel{{margin-right:8px;font-size:12px}}
 .canal{{display:flex;gap:14px;align-items:center;justify-content:space-between;flex-wrap:wrap;background:var(--tint);border-radius:16px;padding:16px 20px;margin:26px 0}}.canal a{{background:#ffd23f;color:#121614;border-radius:999px;padding:11px 18px;font-weight:600;font-size:15px;text-decoration:none}}.canal a.wa{{background:#25d366;color:#06301a}}

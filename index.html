@@ -125,21 +125,15 @@ a{color:inherit}button,input{font:inherit}
 <!-- ============ INÍCIO ============ -->
 <div data-view="inicio">
 <style>
-.alerta{background:#ffd23f;color:#121614;padding-block:20px}
-.alerta .wrap{display:grid;grid-template-columns:auto minmax(0,1fr);gap:18px;align-items:start}
-.alerta .ico{width:52px;height:52px}
-.alerta .rot{font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase}
-.alerta h2{font-size:clamp(23px,3vw,34px);margin:2px 0 6px}
-.alerta p{margin:0;max-width:72ch}
-.alerta .acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.alerta{background:#ffd23f;color:#121614;padding-block:14px}
+.alerta .wrap{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:6px 18px;align-items:center}
+.alerta .cap{width:76px;min-height:76px;padding:0;border:0;border-radius:16px;background:#121614;color:#fff;cursor:pointer;grid-row:1/3;display:grid;place-content:center;justify-items:center;gap:6px;font:600 12.5px Inter,Arial,sans-serif}
+.alerta .cap svg{width:26px;height:26px;margin-left:3px;fill:#ffd23f}
+.alerta .rot{font-size:12px;font-weight:700;letter-spacing:.07em;text-transform:uppercase}
+.alerta h2{font-size:clamp(20px,2.3vw,28px);margin:2px 0 0;line-height:1.15}
+.alerta .tit{grid-row:1/3}.alerta .acts{display:flex;gap:8px;grid-row:1/3}
 .alerta .btn{border-color:transparent;background:#121614;color:#fff;box-shadow:none}.alerta .btn.wa{background:#fff;color:#121614}
-.alerta details{margin-top:14px}
-.alerta summary{cursor:pointer;font-weight:700;min-height:44px;display:inline-flex;align-items:center;gap:8px;list-style:none}.alerta summary::-webkit-details-marker{display:none}
-.alerta summary::after{content:"";width:9px;height:9px;border-right:2.5px solid;border-bottom:2.5px solid;transform:rotate(45deg) translate(-2px,-2px)}.alerta details[open] summary::after{transform:rotate(-135deg) translate(-2px,-2px)}
-.alerta dl{margin:4px 0 0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 28px;max-width:1000px}
-.alerta dt{font-weight:700}.alerta dd{margin:2px 0 0}
-.alerta .fo{font-size:13px;margin-top:14px}
-@media(max-width:760px){.alerta .wrap{grid-template-columns:minmax(0,1fr);gap:8px}.alerta .ico{display:none}.alerta dl{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:760px){.alerta .wrap{grid-template-columns:auto minmax(0,1fr);gap:10px 14px}.alerta .cap{align-self:stretch}.alerta .tit{grid-row:1;align-self:end}.alerta .acts{grid-row:2;grid-column:2;align-self:start}}
 </style>
 <section class="alerta band" id="alerta" hidden aria-label="Ponto de atenção"></section>
 
@@ -266,6 +260,7 @@ a{color:inherit}button,input{font:inherit}
 <script>
 (function(){var d=document.getElementById('vdlg'),v=d.querySelector('video'),$=function(i){return document.getElementById(i)};
 function abre(arq,capa,toca){if(!d.showModal){location.href=arq;return}if(v.getAttribute('src')!==arq){v.setAttribute('src',arq);v.poster=capa}d.showModal();if(toca){var p=v.play();if(p&&p.catch)p.catch(function(){})}}
+window.mzVideo=abre;
 $('vabre').onclick=function(){abre('video/como-usar.mp4','video/como-usar.jpg',true)};
 /* Vídeo do dia: o primeiro item de data/videos.json. O link ?v=id já abre o vídeo. */
 fetch('data/videos.json').then(function(r){return r.ok?r.json():[]}).then(function(l){if(!l.length)return;
@@ -999,8 +994,10 @@ function alerta(a){
   const el=$('alerta');if(!a||!a.ativo||(a.ate&&HOJE>a.ate))return;
   const f=F.find(x=>x.data===a.pilula.data),p=f&&f.pilulas.find(x=>x.titulo===a.pilula.titulo);if(!p)return;
   const u=pilUrl(p,f.data),q=p.perguntas||[];
-  const t=`*${a.rotulo.toUpperCase()}* · ${a.titulo}\n${a.texto}\n${u}\n\n${q.map(([x,y])=>`*${x}*\n${y}`).join('\n\n')}\n\nFontes: ${a.fontes.map(x=>x[0]).join(' e ')}`;
-  el.innerHTML=`<div class="wrap"><svg class="ico" viewBox="0 0 52 52" aria-hidden="true"><path d="M26 5 49 46H3Z" fill="#121614" stroke="#121614" stroke-width="4" stroke-linejoin="round"/><path d="M26 19v13" stroke="#ffd23f" stroke-width="5" stroke-linecap="round"/><circle cx="26" cy="39.500" r="3" fill="#ffd23f"/></svg><div><div class="rot">${esc(a.rotulo)}</div><h2>${esc(a.titulo)}</h2><p>${esc(a.texto)}</p><div class="acts"><a class="btn" href="${esc(u)}">Ler a notícia</a><a class="btn wa" href="${esc(wa(t))}" target="_blank" rel="noopener"><svg width="15" height="15"><use href="#i-zap"/></svg>Enviar no WhatsApp</a></div>${q.length?`<details><summary>Tire suas dúvidas</summary><dl>${q.map(([x,y])=>`<div><dt>${esc(x)}</dt><dd>${esc(y)}</dd></div>`).join('')}</dl></details>`:''}<p class="fo">Fontes: ${a.fontes.map(x=>`<a href="${esc(x[1])}" target="_blank" rel="noopener">${esc(x[0])}</a>`).join(' e ')}</p></div></div>`;
+  const t=`*${a.rotulo.toUpperCase()}* · ${a.titulo}\n${a.texto}\n${u}\n\n${q.map(([x,y])=>`*${x}*\n${y}`).join('\n\n')}${a.video?'\n\nAssista: '+base()+'?v='+a.video.id:''}\n\nFontes: ${a.fontes.map(x=>x[0]).join(' e ')}`;
+  const v=a.video;
+  el.innerHTML=`<div class="wrap">${v?`<button class="cap" type="button" aria-label="Assistir ao vídeo: ${esc(a.titulo)}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3v18l16-9Z"/></svg>${esc(v.duracao)}</button>`:''}<div class="tit"><div class="rot">${esc(a.rotulo)}</div><h2>${esc(a.titulo)}</h2></div><div class="acts"><a class="btn" href="${esc(u)}">Tire suas dúvidas</a><a class="btn wa" href="${esc(wa(t))}" target="_blank" rel="noopener" aria-label="Enviar o aviso no WhatsApp"><svg width="15" height="15"><use href="#i-zap"/></svg>Enviar</a></div></div>`;
+  const cb=el.querySelector('.cap');if(cb)cb.onclick=()=>window.mzVideo?window.mzVideo(v.arquivo,v.capa,true):location.assign(v.arquivo);
   el.hidden=false}
 function home(){
   const f=F[0];if(!f)return;
