@@ -225,3 +225,14 @@ Status e os Stories) com **3 coisas para saber hoje** e a caixa **Hoje em Brasí
 A página inicial mostra o primeiro item de `data/videos.json`. Para trocar, ponha o vídeo
 (.mp4) e a capa (.jpg, 540×960) na pasta `video/` e acrescente um item no começo da lista.
 O link `/?v=id-do-video` abre o site com aquele vídeo pronto para tocar.
+
+## Sino de avisos ("Avise-me")
+
+O leitor toca em "Avise-me" e recebe até dois avisos por dia, entre 7h e 22h: um quando entra um dia
+novo em `data/fechamentos.json` e um quando muda o primeiro item de `data/videos.json`. Não é preciso
+fazer nada: o serviço olha esses dois arquivos a cada poucos minutos.
+
+- Na página: botão `#sino`, `sw.js` e `manifest.webmanifest`.
+- O serviço é o Worker `marcozero-avisos` no Cloudflare (`automacao/avisos/worker.js`), com o banco D1
+  `marcozero-avisos` (`automacao/avisos/esquema.sql`), na rota `marcozeronews.com.br/avisos/*`.
+- Guarda só o endereço técnico de cada aparelho e a data. Aparelhos que não existem mais saem sozinhos.

@@ -16,6 +16,8 @@
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 64 64%22%3E%3Ccircle cx=%2232%22 cy=%2232%22 r=%2232%22 fill=%22%230d3b36%22/%3E%3Ctext x=%2232%22 y=%2242%22 font-family=%22Arial%22 font-weight=%22800%22 font-size=%2228%22 fill=%22%23ffcc33%22 text-anchor=%22middle%22%3E0%C2%B0%3C/text%3E%3C/svg%3E">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icones/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
@@ -165,6 +167,7 @@ a{color:inherit}button,input{font:inherit}
       <div class="heroacts">
         <a class="btn wa" id="heroWa" target="_blank" rel="noopener">Enviar as pílulas do dia</a>
         <button class="btn" type="button" id="heroCp">Copiar texto</button>
+        <button class="btn" type="button" id="sino"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9a6 6 0 0 1 12 0c0 6 2.5 7.5 2.5 7.5h-17S6 15 6 9Z"/><path d="M10 20.5a2.2 2.2 0 0 0 4 0"/></svg><span>Avise-me</span></button>
       </div>
     </div>
     <div class="hoje" id="hoje" aria-live="polite"></div>
@@ -770,7 +773,7 @@ d.addEventListener('close',function(){v.pause()})})();
     <p>Quando erramos, corrigimos a pílula e registramos aqui, com a data.</p>
     <div class="empty">Nenhuma correção registrada até agora.</div>
     <h2 id="sobre-privacidade">Privacidade</h2>
-    <p>Pedimos só o seu e-mail, e ele é usado apenas para enviar a newsletter.</p><p>Para saber quantas pessoas visitam o site, usamos um contador de visitas que não usa cookies nem identifica você. Quando houver anúncios do Google no site, eles podem usar cookies para escolher o que mostrar; você decide no aviso que aparece na primeira visita se aceita anúncios personalizados ou só os não personalizados, e pode mudar a escolha apagando os dados do site no navegador.</p><p> A inscrição é confirmada por e-mail, todo envio traz um link para sair, e você pode pedir a exclusão dos seus dados a qualquer momento, conforme a Lei Geral de Proteção de Dados (LGPD).</p>
+    <p>Na newsletter, pedimos só o seu e-mail, e ele é usado apenas para enviar a newsletter.</p><p>Se você ligar os avisos no botão “Avise-me”, guardamos só o endereço técnico que o seu navegador cria para receber notificações e a data em que você ligou, sem nome, e-mail ou telefone. Ele serve apenas para enviar os avisos do Marco Zero e é apagado quando você desliga no mesmo botão.</p><p>Para saber quantas pessoas visitam o site, usamos um contador de visitas que não usa cookies nem identifica você. Quando houver anúncios do Google no site, eles podem usar cookies para escolher o que mostrar; você decide no aviso que aparece na primeira visita se aceita anúncios personalizados ou só os não personalizados, e pode mudar a escolha apagando os dados do site no navegador.</p><p>A inscrição na newsletter é confirmada por e-mail, todo envio traz um link para sair, e você pode pedir a exclusão dos seus dados a qualquer momento, conforme a Lei Geral de Proteção de Dados (LGPD).</p>
     <h2 id="sobre-contato">Contato</h2>
     <p>Sugestões de pauta, correções e parcerias: <b id="cEmail">e-mail em breve</b>. Veja também a página <a href="#contato">Contato</a>.</p>
   </article>
@@ -818,6 +821,43 @@ d.addEventListener('close',function(){v.pause()})})();
 }
 </style>
 <div class="mbar"><a class="btn wa" id="mbWa" target="_blank" rel="noopener"><svg width="16" height="16"><use href="#i-zap"/></svg>Enviar as pílulas de hoje</a></div>
+<style>
+#sdlg{border:0;padding:0;margin:auto;width:min(420px,calc(100vw - 32px));border-radius:20px;background:var(--card);color:var(--ink)}
+#sdlg::backdrop{background:rgba(0,0,0,.6)}
+#sdlg>div{padding:24px;display:grid;gap:14px}
+#sdlg h2{font-size:24px}#sdlg p,#sdlg ol{margin:0;color:var(--soft)}#sdlg ol{padding-left:1.2em;display:grid;gap:6px}
+#sdlg .acts{display:flex;gap:10px;flex-wrap:wrap}#sdlg .btn{min-height:44px;font-size:15px}
+#sino:disabled{opacity:.6;cursor:default}
+</style>
+<dialog id="sdlg" aria-labelledby="stit"><div><h2 id="stit"></h2><div id="stxt"></div><div class="acts"><button type="button" class="btn sun" id="sok"></button><button type="button" class="btn" id="sfecha">Fechar</button></div></div></dialog>
+<script>
+/* Sino de avisos: a permissão só é pedida depois do toque. Serviço em automacao/avisos/. */
+(function(){var $=function(i){return document.getElementById(i)},b=$('sino'),r=b.querySelector('span'),d=$('sdlg'),ok=$('sok'),lig=false;
+var ios=/iPhone|iPad|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1),inst=navigator.standalone===true||matchMedia('(display-mode: standalone)').matches;
+var pode='serviceWorker' in navigator&&'PushManager' in window&&'Notification' in window;
+function pinta(x){lig=x;r.textContent=x?'Avisos ligados':'Avise-me';b.setAttribute('aria-pressed',x)}
+function abre(t,h,bt,fn){$('stit').textContent=t;$('stxt').innerHTML=h;ok.hidden=!bt;ok.textContent=bt||'';ok.onclick=fn||null;if(d.showModal)d.showModal();else alert(t+'\n'+$('stxt').textContent)}
+function pede(rota,s){return fetch('/avisos/'+rota,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({endereco:s.endpoint})}).then(function(x){if(!x.ok)throw Error(rota)})}
+function bytes(k){var s=atob(k.replace(/-/g,'+').replace(/_/g,'/')),a=new Uint8Array(s.length);for(var i=0;i<s.length;i++)a[i]=s.charCodeAt(i);return a}
+function atual(){return navigator.serviceWorker.getRegistration('/').then(function(g){return g?g.pushManager.getSubscription():null})}
+function negado(){abre('Os avisos estão bloqueados','<p>Este navegador está bloqueando os avisos do Marco Zero. Para liberar, toque no ícone ao lado do endereço do site, abra Permissões e permita as notificações.</p>')}
+async function liga(){d.close();b.disabled=true;try{
+if(await Notification.requestPermission()!=='granted'){if(Notification.permission==='denied')negado();return}
+var x=await fetch('/avisos/chave');if(!x.ok)throw Error('chave');var k=(await x.json()).chave;
+await navigator.serviceWorker.register('/sw.js',{scope:'/'});var g=await navigator.serviceWorker.ready;
+var s=await g.pushManager.getSubscription()||await g.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:bytes(k)});
+try{await pede('ligar',s)}catch(e){await s.unsubscribe();throw e}
+pinta(true)}catch(e){abre('Não deu para ligar agora','<p>Confira a sua conexão e tente de novo daqui a pouco.</p>')}finally{b.disabled=false}}
+async function desliga(){d.close();b.disabled=true;try{var s=await atual();if(s){await pede('desligar',s).catch(function(){});await s.unsubscribe()}pinta(false)}finally{b.disabled=false}}
+b.onclick=function(){
+if(lig)return abre('Avisos ligados','<p>Este aparelho recebe até dois avisos por dia: um das pílulas e um quando sai vídeo novo.</p>','Desligar avisos',desliga);
+if(!pode&&ios&&!inst)return abre('Avisos no iPhone','<p>No iPhone, os avisos funcionam com o Marco Zero na Tela de Início:</p><ol><li>Abra marcozeronews.com.br no Safari.</li><li>Toque em Compartilhar e depois em Adicionar à Tela de Início.</li><li>Abra o Marco Zero pelo ícone novo e toque em Avise-me.</li></ol>');
+if(!pode)return abre('Abra no navegador','<p>Aqui dentro os avisos não funcionam. Abra marcozeronews.com.br no Chrome ou em outro navegador do seu celular e toque em Avise-me.</p>');
+if(Notification.permission==='denied')return negado();
+abre('Receber avisos do Marco Zero?','<p>São até dois por dia: um quando saem as pílulas e um quando sai vídeo novo. É grátis, sem cadastro, e você desliga aqui mesmo quando quiser.</p>','Ligar avisos',liga)};
+$('sfecha').onclick=function(){d.close()};d.addEventListener('click',function(e){if(e.target===d)d.close()});
+if(pode&&Notification.permission==='granted')atual().then(function(s){if(s)pinta(true)}).catch(function(){})})();
+</script>
 <div id="toast" role="status" aria-live="polite"></div>
 <style>
 #consent{position:fixed;left:12px;right:12px;bottom:12px;z-index:30;max-width:620px;margin:0 auto;background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:16px;box-shadow:0 12px 40px rgba(0,0,0,.2);padding:16px;display:grid;gap:10px}
