@@ -1,0 +1,22 @@
+{
+  "_leia": "Aviso amarelo no topo da página inicial. Para tirar antes da data, troque ativo para false.",
+  "ativo": true,
+  "ate": "2027-01-10",
+  "rotulo": "Ponto de atenção",
+  "titulo": "Mpox: confira antes de compartilhar",
+  "texto": "O Brasil registra 3.379 casos e cinco mortes em 2026, segundo o balanço de 22/12. Os casos caem nos estados mais afetados, mas há leve alta em outros. Veja o que é verdade e o que fazer.",
+  "pilula": {
+    "data": "2026-12-22",
+    "titulo": "Mpox: vacinar todo mundo não é a recomendação, diz Padilha"
+  },
+  "fontes": [
+    [
+      "Ministério da Saúde",
+      "https://www.gov.br/saude/pt-br/assuntos/saude-de-a-a-z/m/mpox"
+    ],
+    [
+      "Agência Brasil",
+      "https://agenciabrasil.ebc.com.br/saude/noticia/2026-12/brasil-com-3379-casos-de--mpox-em-2026-brasil-reforca-importancia-vacinacao"
+    ]
+  ]
+}

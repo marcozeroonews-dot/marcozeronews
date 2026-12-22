@@ -1,0 +1,36 @@
+{
+  "data": "2026-12-22",
+  "status": "rascunho",
+  "pilulas": [
+    {
+      "selo": "Saúde",
+      "titulo": "Mpox: vacinar todo mundo não é a recomendação, diz Padilha",
+      "texto": "O ministro da Saúde chamou de desinformação, nesta terça (22), a defesa da vacinação em massa. Segundo ele, o Brasil segue a OMS, que orienta proteger os grupos de maior risco. A vacina reduz a chance de caso grave, mas não impede toda a transmissão.",
+      "fonte_nome": "Estadão, no Diário do Grande ABC",
+      "fonte_url": "https://www.dgabc.com.br/Noticia/4375901/-e-um-desservico-falar-em-vacinacao-em-massa-contra-mpox-afirma-padilha-ministro-da-saude",
+      "simples": "A vacina contra a mpox é para quem corre mais risco de ficar em estado grave. Ela protege, mas quem tomou ainda precisa se cuidar. Se aparecer ferida na pele com febre ou íngua, procure uma unidade de saúde.",
+      "perguntas": [
+        [
+          "Todo mundo precisa se vacinar?",
+          "Não. A vacina é para grupos definidos pelo Ministério da Saúde, como pessoas com HIV, usuários de PrEP e quem teve contato com um caso. Os critérios e as doses dependem da sua cidade."
+        ],
+        [
+          "Só se pega no sexo?",
+          "Não. O vírus passa pelo contato próximo com feridas e secreções, o que inclui o sexo, e também por roupas, toalhas e lençóis contaminados."
+        ],
+        [
+          "Quem se vacinou está livre?",
+          "Não totalmente. Ainda pode pegar e transmitir, mas corre menos risco de ter um caso grave."
+        ],
+        [
+          "Desconfiou? O que fazer",
+          "Procure uma unidade de saúde se tiver feridas na pele com febre ou ínguas, ou se teve contato próximo com um caso. Até a avaliação, evite contato próximo e não divida objetos pessoais."
+        ]
+      ],
+      "perguntas_fonte": [
+        "Ministério da Saúde",
+        "https://www.gov.br/saude/pt-br/assuntos/saude-de-a-a-z/m/mpox"
+      ]
+    }
+  ]
+}

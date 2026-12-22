@@ -23,7 +23,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#101413);--ink:light-dark(#121614,#ebefec);--soft:light-dark(#56605b,#a7b1ac);--line:light-dark(#e2e6e3,#27302c);--field:light-dark(#007a5e,#00513f);--onf:#ffffff;--sun:#ffd23f;--card:light-dark(#ffffff,#161c1a);--tint:light-dark(#f3f6f4,#151b19);--pl:light-dark(#8a6400,#ffd45c);--ec:light-dark(#0e7490,#67d3ea);--tr:light-dark(#be185d,#f78fbd);--ca:light-dark(#1f7a4d,#62d39a);--se:light-dark(#1d4e89,#86b6f2);--sf:light-dark(#7a1f3d,#f08fb0);--sj:light-dark(#5b3fb5,#b9a6ff);--ap:light-dark(#c2410c,#ff9a62);--cu:light-dark(#9d174d,#f9a8d4)}
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#101413);--ink:light-dark(#121614,#ebefec);--soft:light-dark(#56605b,#a7b1ac);--line:light-dark(#e2e6e3,#27302c);--field:light-dark(#007a5e,#00513f);--onf:#ffffff;--sun:#ffd23f;--card:light-dark(#ffffff,#161c1a);--tint:light-dark(#f3f6f4,#151b19);--pl:light-dark(#8a6400,#ffd45c);--ec:light-dark(#0e7490,#67d3ea);--tr:light-dark(#be185d,#f78fbd);--ca:light-dark(#1f7a4d,#62d39a);--se:light-dark(#1d4e89,#86b6f2);--sf:light-dark(#7a1f3d,#f08fb0);--sj:light-dark(#5b3fb5,#b9a6ff);--ap:light-dark(#c2410c,#ff9a62);--cu:light-dark(#9d174d,#f9a8d4);--sa:light-dark(#3f6212,#bef264)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:72px}
@@ -124,6 +124,25 @@ a{color:inherit}button,input{font:inherit}
 <main>
 <!-- ============ INÍCIO ============ -->
 <div data-view="inicio">
+<style>
+.alerta{background:#ffd23f;color:#121614;padding-block:20px}
+.alerta .wrap{display:grid;grid-template-columns:auto minmax(0,1fr);gap:18px;align-items:start}
+.alerta .ico{width:52px;height:52px}
+.alerta .rot{font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase}
+.alerta h2{font-size:clamp(23px,3vw,34px);margin:2px 0 6px}
+.alerta p{margin:0;max-width:72ch}
+.alerta .acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.alerta .btn{border-color:transparent;background:#121614;color:#fff;box-shadow:none}.alerta .btn.wa{background:#fff;color:#121614}
+.alerta details{margin-top:14px}
+.alerta summary{cursor:pointer;font-weight:700;min-height:44px;display:inline-flex;align-items:center;gap:8px;list-style:none}.alerta summary::-webkit-details-marker{display:none}
+.alerta summary::after{content:"";width:9px;height:9px;border-right:2.5px solid;border-bottom:2.5px solid;transform:rotate(45deg) translate(-2px,-2px)}.alerta details[open] summary::after{transform:rotate(-135deg) translate(-2px,-2px)}
+.alerta dl{margin:4px 0 0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 28px;max-width:1000px}
+.alerta dt{font-weight:700}.alerta dd{margin:2px 0 0}
+.alerta .fo{font-size:13px;margin-top:14px}
+@media(max-width:760px){.alerta .wrap{grid-template-columns:minmax(0,1fr);gap:8px}.alerta .ico{display:none}.alerta dl{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="alerta band" id="alerta" hidden aria-label="Ponto de atenção"></section>
+
 <style>
 .hero{background:var(--field);color:var(--onf);position:relative;overflow:hidden;padding-bottom:0}
 .scene{display:block;width:calc(100% + 2*max(5vw,16px));height:clamp(80px,11.7vw,180px);margin:clamp(20px,3vw,40px) calc(-1*max(5vw,16px)) 0}
@@ -894,7 +913,7 @@ footer .legal{grid-column:1/-1;border-top:1px solid rgba(255,255,255,.15);paddin
 
 <script>
 {
-const SELO={Planalto:'pl',Economia:'ec',Trabalho:'tr','Câmara':'ca',Senado:'se',STF:'sf',STJ:'sj','Amapá':'ap',Cultura:'cu'};
+const SELO={Planalto:'pl',Economia:'ec',Trabalho:'tr','Câmara':'ca',Senado:'se',STF:'sf',STJ:'sj','Amapá':'ap',Cultura:'cu','Saúde':'sa'};
 const ART={'Música':'mus','Documentário':'doc','Filme':'fil','Vídeo':'vid','Entrevista':'ent'};
 const ICO={'Música':'vinil','Documentário':'camera','Filme':'claquete','Vídeo':'play','Entrevista':'microfone'};
 const ico=(t,sz)=>`<svg width="${sz}" height="${sz}" aria-hidden="true"><use href="#i-${ICO[t]||'vinil'}"/></svg>`;
@@ -975,6 +994,14 @@ function ultimas(){
   const segue=canal?`<div class="segue"><div><h3>Receba no seu WhatsApp</h3><p>As pílulas do dia no canal do Marco Zero. É de graça, e os outros seguidores não veem o seu número.</p></div><div class="acts"><a class="btn wa" href="${esc(canal)}" target="_blank" rel="noopener">Seguir o canal</a></div></div>`:'';
   $('lastPills').innerHTML=ps.map(([p,i],n)=>pillHTML(p,'h'+i,f.data)+(n===2&&hSel==='Todos'?segue:'')).join('')+(ps.length<3&&hSel==='Todos'?segue:'')+(total>ps.length?`<div class="vertodas"><a class="btn sun" href="#compartilhar">Ver todas as ${total} pílulas</a></div>`:'');
 }
+// aviso no topo: preencha data/alerta.json. Some sozinho depois da data "ate" e só aparece quando a pílula dele está publicada
+function alerta(a){
+  const el=$('alerta');if(!a||!a.ativo||(a.ate&&HOJE>a.ate))return;
+  const f=F.find(x=>x.data===a.pilula.data),p=f&&f.pilulas.find(x=>x.titulo===a.pilula.titulo);if(!p)return;
+  const u=pilUrl(p,f.data),q=p.perguntas||[];
+  const t=`*${a.rotulo.toUpperCase()}* · ${a.titulo}\n${a.texto}\n${u}\n\n${q.map(([x,y])=>`*${x}*\n${y}`).join('\n\n')}\n\nFontes: ${a.fontes.map(x=>x[0]).join(' e ')}`;
+  el.innerHTML=`<div class="wrap"><svg class="ico" viewBox="0 0 52 52" aria-hidden="true"><path d="M26 5 49 46H3Z" fill="#121614" stroke="#121614" stroke-width="4" stroke-linejoin="round"/><path d="M26 19v13" stroke="#ffd23f" stroke-width="5" stroke-linecap="round"/><circle cx="26" cy="39.500" r="3" fill="#ffd23f"/></svg><div><div class="rot">${esc(a.rotulo)}</div><h2>${esc(a.titulo)}</h2><p>${esc(a.texto)}</p><div class="acts"><a class="btn" href="${esc(u)}">Ler a notícia</a><a class="btn wa" href="${esc(wa(t))}" target="_blank" rel="noopener"><svg width="15" height="15"><use href="#i-zap"/></svg>Enviar no WhatsApp</a></div>${q.length?`<details><summary>Tire suas dúvidas</summary><dl>${q.map(([x,y])=>`<div><dt>${esc(x)}</dt><dd>${esc(y)}</dd></div>`).join('')}</dl></details>`:''}<p class="fo">Fontes: ${a.fontes.map(x=>`<a href="${esc(x[1])}" target="_blank" rel="noopener">${esc(x[0])}</a>`).join(' e ')}</p></div></div>`;
+  el.hidden=false}
 function home(){
   const f=F[0];if(!f)return;
   $('mList').innerHTML=manhaIdx(f).map((i,n)=>{const p=f.pilulas[i];return `<li class="${p.selo==='Amapá'?'ap':''}"><span class="n">${n+1}</span><div><span class="selo">${esc(p.selo)}</span><a href="${esc(pilUrl(p,f.data))}">${esc(p.titulo)}</a></div></li>`}).join('');
@@ -1078,7 +1105,7 @@ document.addEventListener('submit',e=>{const f=e.target.closest('[data-form]');i
     if(!f.querySelector('[name=embed]')){const h=document.createElement('input');h.type='hidden';h.name='embed';h.value='1';f.appendChild(h)}
     f.nextElementSibling.textContent='Quase lá! Abrimos uma página para você confirmar. Depois, confira seu e-mail.';setTimeout(()=>f.reset(),500);return}
   e.preventDefault();f.nextElementSibling.textContent='A newsletter começa em breve. Volte logo para se inscrever!';f.reset()}});
-const CORES={Planalto:'#ffd45c',Economia:'#67d3ea',Trabalho:'#f78fbd','Câmara':'#62d39a',Senado:'#86b6f2',STF:'#f08fb0',STJ:'#c9b8ff','Amapá':'#ff9a62',Cultura:'#f9a8d4'};
+const CORES={Planalto:'#ffd45c',Economia:'#67d3ea',Trabalho:'#f78fbd','Câmara':'#62d39a',Senado:'#86b6f2',STF:'#f08fb0',STJ:'#c9b8ff','Amapá':'#ff9a62',Cultura:'#f9a8d4','Saúde':'#bef264'};
 let cur=null,fmt='status',blob=null;
 function wrap(ctx,t,w){const out=[];for(const par of String(t).split('\n')){let line='';for(const word of par.split(' ')){const test=line?line+' '+word:word;if(ctx.measureText(test).width>w&&line){out.push(line);line=word}else line=test}out.push(line)}return out}
 async function makeCard(p,data,fm){
@@ -1172,7 +1199,7 @@ function loadAds(c){
     el.querySelector('.wrap').innerHTML=`<ins class="adsbygoogle" style="display:block" data-ad-client="${esc(ad.cliente)}" data-ad-slot="${esc(id)}" data-ad-format="auto" data-full-width-responsive="true"></ins>`;
     try{window.adsbygoogle.push({})}catch(e){}});
 }
-Promise.all([fetch('data/fechamentos.json').then(r=>r.json()),fetch('data/cultura.json').then(r=>r.json()),fetch('data/config.json').then(r=>r.json()).catch(()=>({})),fetch('data/bancada.json').then(r=>r.ok?r.json():null).catch(()=>null)]).then(([a,b,c,g])=>{BANC=g;if(g&&$('homeDica'))$('homeDica').hidden=false;CFG=Object.assign(CFG,c);F=a.sort((x,y)=>y.data.localeCompare(x.data));D=b;applyConfig();home();archive();justica();pausa();editorialHome();trilha()}).catch(()=>{$('lastPills').innerHTML='<p class="muted">Não foi possível carregar as pílulas.</p>'});
+Promise.all([fetch('data/fechamentos.json').then(r=>r.json()),fetch('data/cultura.json').then(r=>r.json()),fetch('data/config.json').then(r=>r.json()).catch(()=>({})),fetch('data/bancada.json').then(r=>r.ok?r.json():null).catch(()=>null),fetch('data/alerta.json').then(r=>r.ok?r.json():null).catch(()=>null)]).then(([a,b,c,g,al])=>{BANC=g;if(g&&$('homeDica'))$('homeDica').hidden=false;CFG=Object.assign(CFG,c);F=a.sort((x,y)=>y.data.localeCompare(x.data));D=b;applyConfig();home();alerta(al);archive();justica();pausa();editorialHome();trilha()}).catch(()=>{$('lastPills').innerHTML='<p class="muted">Não foi possível carregar as pílulas.</p>'});
 }
 </script>
 <script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>

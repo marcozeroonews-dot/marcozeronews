@@ -29,9 +29,11 @@ CINZA = "#56605b"
 
 # cor do selo sobre fundo verde (bolinha) e sobre fundo branco (texto do selo)
 SELO_CLARO = {"Planalto": "#ffd45c", "Economia": "#67d3ea", "Trabalho": "#f78fbd", "Câmara": "#62d39a",
-              "Senado": "#86b6f2", "STF": "#f08fb0", "STJ": "#c9b8ff", "Amapá": "#ff9a62", "Cultura": "#f9a8d4"}
+              "Senado": "#86b6f2", "STF": "#f08fb0", "STJ": "#c9b8ff", "Amapá": "#ff9a62", "Cultura": "#f9a8d4",
+              "Saúde": "#bef264"}
 SELO_ESCURO = {"Planalto": "#8a6400", "Economia": "#0e7490", "Trabalho": "#be185d", "Câmara": "#1f7a4d",
-               "Senado": "#1d4e89", "STF": "#7a1f3d", "STJ": "#5b3fb5", "Amapá": "#c2410c", "Cultura": "#9d174d"}
+               "Senado": "#1d4e89", "STF": "#7a1f3d", "STJ": "#5b3fb5", "Amapá": "#c2410c", "Cultura": "#9d174d",
+               "Saúde": "#3f6212"}
 
 DIAS = ["Segunda", "Terça", "Quarta", "Quinta", "Sexta", "Sábado", "Domingo"]
 MESES = ["janeiro", "fevereiro", "março", "abril", "maio", "junho", "julho", "agosto",
@@ -369,7 +371,7 @@ def gerar(f: dict, cfg: dict | None = None, raiz: Path = RAIZ) -> int:
     capa(f, total, cfg).save(pasta / "01-capa.png")
     nomes.append("01-capa.png")
     for i, p in enumerate(pilulas, start=2):
-        nome = f"{i:02d}-{p['selo'].lower().replace('á', 'a').replace('â', 'a')}.png"
+        nome = f"{i:02d}-{p['selo'].lower().replace('á', 'a').replace('â', 'a').replace('ú', 'u')}.png"
         pilula(f, p, i, total, cfg).save(pasta / nome)
         nomes.append(nome)
     nome = f"{total:02d}-final.png"
