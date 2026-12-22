@@ -56,14 +56,166 @@
       "titulo": "Os secretários que Dr. Furlan já anunciou",
       "texto": "Casa Civil: Diego Santos. Saúde: Érica Aymoré. Fazenda: Leila Gomes. Planejamento: Ivo Melo. Administração: Mayla Carvalho. Segurança: delegado Estéfano Santos. Assistência Social: Pedro Filé. Trabalho: Adriano Costa. Transportes: Cássio Cruz. Cidades: Helson Freitas. Meio Ambiente: Valcir Marvulle. Desenvolvimento Rural: Binho Oliveira. Óleo, Gás e Energia: Rodrigo Vianna. Ciência e Tecnologia: Lana Patrícia. Cultura: Cristina Almeida. Turismo: Lidiane Pimentel. Desporto e Lazer: Bruno Igreja. Comunicação: Marciane Costa. Mulheres: Alessandra Mourão. Direitos Humanos: Raimundo Azevedo Costa. Mobilização: Ronildo Nobre. Defesa Civil: coronel Ivanete Monteiro. Representação em Brasília: Professora Goreth.",
       "fonte_nome": "Diário do Amapá e anúncios de Furlan até 21/12",
-      "fonte_url": "https://www.diariodoamapa.com.br/cadernos/politica/dr-furlan-anuncia-lana-patricia-para-comandar-secretaria-de-ciencia-e-tecnologia-do-amapa/"
+      "fonte_url": "https://www.diariodoamapa.com.br/cadernos/politica/dr-furlan-anuncia-lana-patricia-para-comandar-secretaria-de-ciencia-e-tecnologia-do-amapa/",
+      "lista": [
+        [
+          "Casa Civil",
+          "Diego Santos"
+        ],
+        [
+          "Saúde",
+          "Érica Aymoré"
+        ],
+        [
+          "Fazenda",
+          "Leila Gomes"
+        ],
+        [
+          "Planejamento",
+          "Ivo Melo"
+        ],
+        [
+          "Administração",
+          "Mayla Carvalho"
+        ],
+        [
+          "Segurança",
+          "delegado Estéfano Santos"
+        ],
+        [
+          "Assistência Social",
+          "Pedro Filé"
+        ],
+        [
+          "Trabalho",
+          "Adriano Costa"
+        ],
+        [
+          "Transportes",
+          "Cássio Cruz"
+        ],
+        [
+          "Cidades",
+          "Helson Freitas"
+        ],
+        [
+          "Meio Ambiente",
+          "Valcir Marvulle"
+        ],
+        [
+          "Desenvolvimento Rural",
+          "Binho Oliveira"
+        ],
+        [
+          "Óleo, Gás e Energia",
+          "Rodrigo Vianna"
+        ],
+        [
+          "Ciência e Tecnologia",
+          "Lana Patrícia"
+        ],
+        [
+          "Cultura",
+          "Cristina Almeida"
+        ],
+        [
+          "Turismo",
+          "Lidiane Pimentel"
+        ],
+        [
+          "Desporto e Lazer",
+          "Bruno Igreja"
+        ],
+        [
+          "Comunicação",
+          "Marciane Costa"
+        ],
+        [
+          "Mulheres",
+          "Alessandra Mourão"
+        ],
+        [
+          "Direitos Humanos",
+          "Raimundo Azevedo Costa"
+        ],
+        [
+          "Mobilização",
+          "Ronildo Nobre"
+        ],
+        [
+          "Defesa Civil",
+          "coronel Ivanete Monteiro"
+        ],
+        [
+          "Representação em Brasília",
+          "Professora Goreth"
+        ]
+      ]
     },
     {
       "selo": "Amapá",
       "titulo": "Quem vai comandar os órgãos do estado com Furlan",
       "texto": "Procuradoria-Geral: Julhiano Avelar. Controladoria: Pedro Paulo Costa. Polícia Civil: Fábio Araújo. Bombeiros: coronel Mateus Picanço. Iapen: Adilson Galvão. Detran: Jeandry Sá de Mendonça. Caesa: Caio Miranda. Amprev: Luciany Amaral. Junta Comercial: Francisco Barriga Neto. Hemoap: Liliane Albuquerque. Amapá Terras: Diogo Grunho. Rurap: Alan Cavalcante. Iepa: Nelson Souza. Ipem: Márcio Lima. A posse do governo é em 6 de janeiro.",
       "fonte_nome": "Diário do Amapá e anúncios de Furlan até 21/12",
-      "fonte_url": "https://www.diariodoamapa.com.br/cadernos/politica/furlan-anuncia-policial-penal-de-carreira-adilson-galvao-para-comandar-iapen/"
+      "fonte_url": "https://www.diariodoamapa.com.br/cadernos/politica/furlan-anuncia-policial-penal-de-carreira-adilson-galvao-para-comandar-iapen/",
+      "lista": [
+        [
+          "Procuradoria-Geral",
+          "Julhiano Avelar"
+        ],
+        [
+          "Controladoria",
+          "Pedro Paulo Costa"
+        ],
+        [
+          "Polícia Civil",
+          "Fábio Araújo"
+        ],
+        [
+          "Bombeiros",
+          "coronel Mateus Picanço"
+        ],
+        [
+          "Iapen",
+          "Adilson Galvão"
+        ],
+        [
+          "Detran",
+          "Jeandry Sá de Mendonça"
+        ],
+        [
+          "Caesa",
+          "Caio Miranda"
+        ],
+        [
+          "Amprev",
+          "Luciany Amaral"
+        ],
+        [
+          "Junta Comercial",
+          "Francisco Barriga Neto"
+        ],
+        [
+          "Hemoap",
+          "Liliane Albuquerque"
+        ],
+        [
+          "Amapá Terras",
+          "Diogo Grunho"
+        ],
+        [
+          "Rurap",
+          "Alan Cavalcante"
+        ],
+        [
+          "Iepa",
+          "Nelson Souza"
+        ],
+        [
+          "Ipem",
+          "Márcio Lima"
+        ]
+      ]
     },
     {
       "selo": "Amapá",
@@ -93,5 +245,35 @@
     0,
     1,
     7
+  ],
+  "assuntos": [
+    {
+      "titulo": "Ministros de Lula",
+      "texto": "Quem fica, quem chega e a equipe da Fazenda",
+      "pilulas": [
+        "Trabuco quer Santoro e Salto na equipe da Fazenda",
+        "Quem fica e quem chega: os 8 ministros já anunciados",
+        "Moretti, Marina e Boulos devem continuar no governo",
+        "MDB acerta três ministérios com Lula",
+        "Guimarães defende frente ampla, mas com lealdade a Lula"
+      ]
+    },
+    {
+      "titulo": "Mpox",
+      "texto": "Os números de hoje, o caso do Amapá e a vacina",
+      "pilulas": [
+        "Mpox: novos casos desaceleram nos estados mais afetados",
+        "Amapá confirma o primeiro caso de mpox de 2026",
+        "Mpox: vacinar todo mundo não é a recomendação, diz Padilha"
+      ]
+    },
+    {
+      "titulo": "Secretariado do Dr. Furlan",
+      "texto": "A lista de quem já foi anunciado",
+      "pilulas": [
+        "Os secretários que Dr. Furlan já anunciou",
+        "Quem vai comandar os órgãos do estado com Furlan"
+      ]
+    }
   ]
 }

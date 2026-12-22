@@ -159,6 +159,13 @@ a{color:inherit}button,input{font:inherit}
 .hoje.esp{max-width:360px}
 .hoje.esp img{display:block;width:100%;aspect-ratio:1080/1350;object-fit:cover;border-radius:14px;box-shadow:0 1px 0 var(--line)}
 .novo{display:inline-block;margin-left:6px;font-size:11px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;padding:2px 8px;border-radius:999px;background:var(--sun);color:#121614;vertical-align:middle}
+.assuntos{padding-block:clamp(22px,2.6vw,34px)}.assuntos h2{font-size:clamp(22px,2.4vw,28px);margin-bottom:14px}
+.asg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.as{display:flex;flex-direction:column;gap:4px;padding:18px 20px;border:1px solid var(--line);border-radius:18px;background:var(--card)}
+.as h3{font-size:20px;line-height:1.15}.as p{margin:0 0 12px;color:var(--soft);font-size:15px}.as .acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:auto}
+@media(max-width:760px){.asg{grid-template-columns:minmax(0,1fr);gap:10px}.as{padding:14px 16px}.as p{margin-bottom:8px}}
+.nomes{list-style:none;margin:8px 0;padding:0;columns:2 230px;column-gap:28px}.nomes li{break-inside:avoid;padding:3px 0}.nomes b{display:block;font-size:13px;color:var(--soft);font-weight:600}
+:root.leitura .assuntos{display:none!important}
 .segue{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:20px;align-items:center;margin:18px 0;padding:22px 24px;border-radius:20px;background:var(--tint);border:1px solid var(--line)}
 .segue h3{font-size:22px;margin:0 0 6px}.segue p{margin:0;color:var(--soft)}
 .segue .acts{display:grid;gap:10px}
@@ -217,6 +224,7 @@ a{color:inherit}button,input{font:inherit}
 .how .b1{background:#25d366;color:#0b2b17}.how .b2{background:var(--field);color:#fff}.how .b3{border:1px solid var(--line)}
 @media(max-width:760px){.how .wrap{grid-template-columns:minmax(0,1fr)}}
 </style>
+<section class="band assuntos" id="assuntos" aria-labelledby="asT" hidden><div class="wrap"><h2 id="asT">Assuntos do dia</h2><div class="asg" id="asG"></div></div></section>
 <section class="how band" aria-label="Como compartilhar"><div class="wrap">
   <div><b class="b1"><svg width="16" height="16"><use href="#i-zap"/></svg>WhatsApp</b><span>Manda o texto da pílula para conversas e grupos.</span></div>
   <div><b class="b2"><span class="dot"></span>Status</b><span>Cria uma imagem vertical pronta para o Status, os Stories e o TikTok.</span></div>
@@ -920,7 +928,8 @@ const dt=s=>{const[y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d)};
 const longDate=s=>{const d=dt(s);return `${DIAS[d.getDay()]}, ${d.getDate()} de ${MESES[d.getMonth()]} de ${d.getFullYear()}`};
 const shortDate=s=>{const d=dt(s);return `${DIAS[d.getDay()].replace('-feira','')}, ${String(d.getDate()).padStart(2,'0')}/${String(d.getMonth()+1).padStart(2,'0')}`};
 const color=s=>`var(--${SELO[s]||'pl'})`;
-const one=(p,d)=>`*${p.selo.toUpperCase()}* · ${p.titulo}\n${p.texto}\n${d?pilUrl(p,d)+'\n':''}Fonte: ${p.fonte_url}`;
+const corpoP=p=>p.lista?p.lista.map(([a,b])=>`• ${a}: ${b}`).join('\n'):p.texto;
+const one=(p,d)=>`*${p.selo.toUpperCase()}* · ${p.titulo}\n${corpoP(p)}\n${d?pilUrl(p,d)+'\n':''}Fonte: ${p.fonte_url}`;
 // mesma regra da função slug() em automacao/fechamento.py: se mudar uma, mude a outra
 const sem=t=>String(t).toLowerCase().normalize('NFD').replace(/\p{M}/gu,'');
 const slug=t=>sem(t).replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,'').slice(0,70).replace(/-+$/,'');
@@ -939,7 +948,7 @@ let F=[],D=[];const store={};
 const PILL={};
 function pillHTML(p,key,data,showDate){store[key]=one(p,data);PILL[key]={p,data};return `<div class="pill">
   <div><span class="sel" style="color:${color(p.selo)}">${esc(p.selo)}</span>${data===HOJE?'<span class="novo">Novo</span>':''}</div>
-  <div><h3><a class="plink" href="${esc(pilUrl(p,data))}">${esc(p.titulo)}</a></h3><p>${esc(p.texto)}</p>${showDate&&p.simples?`<details class="simp"><summary>Notícia simplificada</summary><p>${esc(p.simples)}</p></details>`:''}<div class="src">${showDate?esc(shortDate(data))+' · ':''}Fonte: <a href="${esc(p.fonte_url)}" target="_blank" rel="noopener">${esc(p.fonte_nome)}</a></div></div>
+  <div><h3><a class="plink" href="${esc(pilUrl(p,data))}">${esc(p.titulo)}</a></h3>${p.lista?`<ul class="nomes">${p.lista.map(([a,b])=>`<li><b>${esc(a)}</b> ${esc(b)}</li>`).join('')}</ul>`:`<p>${esc(p.texto)}</p>`}${showDate&&p.simples?`<details class="simp"><summary>Notícia simplificada</summary><p>${esc(p.simples)}</p></details>`:''}<div class="src">${showDate?esc(shortDate(data))+' · ':''}Fonte: <a href="${esc(p.fonte_url)}" target="_blank" rel="noopener">${esc(p.fonte_nome)}</a></div></div>
   <div class="mini"><a class="wa" href="${esc(wa(one(p,data)))}" target="_blank" rel="noopener" aria-label="Enviar esta pílula no WhatsApp"><svg width="15" height="15"><use href="#i-zap"/></svg>WhatsApp</a><button class="st" type="button" data-status="${key}" aria-label="Criar imagem para o Status"><span class="dot"></span>Status</button><details class="mais"><summary aria-label="Mais opções para compartilhar" title="Mais opções"><svg width="18" height="18" viewBox="0 0 24 24"><circle cx="5" cy="12" r="2" fill="currentColor"/><circle cx="12" cy="12" r="2" fill="currentColor"/><circle cx="19" cy="12" r="2" fill="currentColor"/></svg></summary><div class="menu"><button type="button" data-insta="${key}"><span class="ic ig"><svg><use href="#i-ig"/></svg></span>Instagram</button><a href="${esc(xUrl(p,data))}" target="_blank" rel="noopener"><span class="ic xx"><svg><use href="#i-x"/></svg></span>X</a><a href="${esc(bsUrl(p,data))}" target="_blank" rel="noopener"><span class="ic bs"><svg><use href="#i-bsky"/></svg></span>Bluesky</a><button type="button" data-copy="${key}"><span class="ic cp"><svg><use href="#i-copia"/></svg></span>Copiar texto</button></div></details></div></div>`}
 let BANC=null;
 const reais=v=>Number(v).toLocaleString('pt-BR',{style:'currency',currency:'BRL',maximumFractionDigits:0});
@@ -978,8 +987,22 @@ function hoje(f){
   ${f.pilulas.length>1?`<ul>${f.pilulas.slice(1,3).map(q=>`<li><a href="${esc(pilUrl(q,f.data))}"><span class="sel" style="color:${color(q.selo)}">${esc(q.selo)}</span><b>${esc(q.titulo)}</b></a></li>`).join('')}</ul>`:''}`;
 }
 let hSel='Todos';
+// atalhos por assunto: campo "assuntos" do dia ([{titulo,texto,pilulas:[títulos]}]). Valem no dia e no dia seguinte
+let AS=null;
+const asPs=a=>a.pilulas.map(t=>AS.pilulas.find(p=>p.titulo===t)).filter(Boolean);
+function assuntos(){
+  const lim=new Date(HOJE+'T12:00');lim.setDate(lim.getDate()-1);
+  AS=F.find(x=>x.assuntos&&x.data>=isoD(lim))||null;if(!AS)return;
+  $('asT').textContent=AS.data===HOJE?'Assuntos de hoje':'Assuntos em destaque';
+  $('asG').innerHTML=AS.assuntos.map((a,i)=>{const ps=asPs(a);
+    const t=`*MARCO ZERO · ${a.titulo}*\n${shortDate(AS.data)}/${AS.data.slice(0,4)}\n\n${ps.map(p=>one(p,AS.data)).join('\n\n')}`;
+    return `<div class="as"><h3>${esc(a.titulo)}</h3><p>${esc(a.texto)}</p><div class="acts"><button class="btn sun" type="button" data-hs="@${i}">Ver</button><a class="btn wa" href="${esc(wa(t))}" target="_blank" rel="noopener"><svg width="15" height="15" aria-hidden="true"><use href="#i-zap"/></svg>Enviar tudo</a></div></div>`}).join('');
+  $('assuntos').hidden=false}
 function ultimas(){
   const f=F[0];if(!f)return;
+  if(hSel[0]==='@'&&AS){const a=AS.assuntos[+hSel.slice(1)];
+    $('hFilters').innerHTML=`<button type="button" aria-pressed="true">${esc(a.titulo)}</button><button type="button" data-hs="Todos" aria-pressed="false">Voltar para todas</button>`;
+    $('lastPills').innerHTML=asPs(a).map((p,i)=>pillHTML(p,'as'+i,AS.data)).join('');return}
   const selos=['Todos',...new Set(f.pilulas.map(p=>p.selo))];
   $('hFilters').innerHTML=selos.length>2?selos.map(x=>`<button type="button" data-hs="${esc(x)}" aria-pressed="${x===hSel}">${esc(x)}</button>`).join(''):'';
   let ps=f.pilulas.map((p,i)=>[p,i]).filter(([p])=>hSel==='Todos'||p.selo===hSel);const total=ps.length;
@@ -1008,7 +1031,7 @@ function home(){
   $('mWa').href=wa(manhaText(f));store.manha=manhaText(f);
   $('heroDate').textContent=((f.edicao&&f.edicao.titulo)||'Pílulas do dia')+' · '+longDate(f.data);
   $('heroWa').href=wa(whole(f));$('mbWa').href=wa(whole(f));store.hero=whole(f);
-  hoje(f);
+  hoje(f);assuntos();
   $('lastDate').textContent=longDate(f.data)+' · '+f.pilulas.length+' pílulas';
   ultimas();
   const b=F.find(x=>x.bancada);
@@ -1089,7 +1112,7 @@ document.addEventListener('click',e=>{
   const c=e.target.closest('[data-copy]');if(c&&store[c.dataset.copy])copy(c,store[c.dataset.copy]);
   if(e.target.closest('#heroCp'))copy(e.target.closest('#heroCp'),store.hero||'');
   const s=e.target.closest('[data-s]');if(s){sel=s.dataset.s;archive()}
-  const hs=e.target.closest('[data-hs]');if(hs){hSel=hs.dataset.hs;ultimas()}
+  const hs=e.target.closest('[data-hs]');if(hs){hSel=hs.dataset.hs;ultimas();if(hSel[0]==='@')$('hFilters').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth',block:'start'})}
   if(e.target.closest('#tema')){const r=document.documentElement;const dark=r.dataset.theme?r.dataset.theme==='dark':matchMedia('(prefers-color-scheme: dark)').matches;r.dataset.theme=dark?'light':'dark';try{localStorage.setItem('mz-theme',r.dataset.theme)}catch(x){}}
   if(e.target.closest('[data-leitura]')){const on=document.documentElement.classList.toggle('leitura');try{localStorage.setItem('mz-leitura',on?'1':'0')}catch(x){}document.querySelectorAll('[data-leitura] span').forEach(sp=>sp.textContent=on?'Sair da leitura':'Modo leitura')}
   const lf=e.target.closest('[data-lfs]');if(lf){const r=document.documentElement;const cur=parseFloat(getComputedStyle(r).getPropertyValue('--lfs'))||19;const v=Math.min(26,Math.max(16,cur+Number(lf.dataset.lfs)*2));r.style.setProperty('--lfs',v+'px');try{localStorage.setItem('mz-lfs',v)}catch(x){}}
