@@ -8,7 +8,7 @@ on:
     - cron: "17 2 * * *"   # 02h17 UTC = 23h17 em Brasília
   workflow_dispatch:
   push:
-    branches: [main, bancada-gastos]
+    branches: [main]
     paths: ["automacao/bancada.py"]
 
 permissions:

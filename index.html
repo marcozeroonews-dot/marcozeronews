@@ -381,6 +381,7 @@ d.addEventListener('close',function(){v.pause()})})();
 .vote.nv b{color:var(--soft);font-weight:500}
 .votes:has(.dep){grid-template-columns:repeat(auto-fill,minmax(min(100%,230px),1fr))}
 .dep{position:relative;text-decoration:none;color:inherit;align-items:center;min-height:44px}
+.dep>b{white-space:nowrap}
 .dep .dn{text-decoration:underline;text-decoration-color:var(--soft);text-underline-offset:3px}
 .dep:hover,.dep:focus-visible{outline:2px solid var(--ap);outline-offset:0}
 .dep .dg{display:none;margin-top:3px;font-size:13px;color:var(--soft)}
@@ -949,7 +950,7 @@ function home(){
   const b=F.find(x=>x.bancada);
   if(b){$('homeMat').textContent=`${b.bancada.materia}. ${b.bancada.resultado} na ${shortDate(b.data).toLowerCase()}.`;$('homeVotes').innerHTML=votesHTML(b.bancada);
     $('apMat').textContent=`${b.bancada.materia}. ${b.bancada.resultado} em ${longDate(b.data).toLowerCase()}.`;$('apVotes').innerHTML=votesHTML(b.bancada);
-    $('apSrc').innerHTML=`Fonte: <a href="${esc(b.bancada.fonte_url)}" target="_blank" rel="noopener">Câmara, dados abertos</a>. A bancada do Amapá tem 8 deputados federais.${BANC?' <b>Cota parlamentar</b> paga despesas do mandato, como passagens, combustível e divulgação. <b>Verba de gabinete</b> paga os salários da equipe. Quem exerceu o mandato só em parte do ano tem limite menor. Gastos: páginas oficiais dos deputados na Câmara.':''}`}
+    $('apSrc').innerHTML=`Fonte: <a href="${esc(b.bancada.fonte_url)}" target="_blank" rel="noopener">Câmara, dados abertos</a>. A bancada do Amapá tem 8 deputados federais.${BANC?' <b>Cota parlamentar</b> paga despesas do mandato, como passagens, combustível e divulgação. <b>Verba de gabinete</b> paga os salários da equipe. Quem exerceu o mandato só em parte do ano tem limite menor. A Câmara publica a verba de gabinete com alguns meses de atraso. Gastos: páginas oficiais dos deputados na Câmara.':''}`}
 }
 function justica(){
   for(const c of ['STF','STJ']){
