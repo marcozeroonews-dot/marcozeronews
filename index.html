@@ -526,10 +526,22 @@ d.addEventListener('close',function(){v.pause()})})();
 .filters button{min-height:38px;font-size:13px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--ink);cursor:pointer;font-weight:500}
 .filters button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 .day{margin-bottom:44px}
+.maisp>summary,.pasta>summary{list-style:none;cursor:pointer}.maisp>summary::-webkit-details-marker,.pasta>summary::-webkit-details-marker{display:none}
+.maisp>summary{display:flex;width:max-content;max-width:100%;margin:18px auto 0}.maisp[open]>summary{margin-bottom:8px}
+.maisp .fe,.maisp[open] .ab{display:none}.maisp[open] .fe{display:inline}
+.arq{margin-top:8px;padding-top:28px;border-top:2px solid var(--ink)}.arq>h2{font-size:26px}.arq>p{margin:4px 0 16px}
+.pasta{border:1px solid var(--line);border-radius:16px;background:var(--card);margin-bottom:10px}
+.pasta>summary{display:flex;align-items:center;gap:14px;padding:14px 18px;min-height:56px;border-radius:16px}
+.pasta>summary:hover{background:var(--tint)}
+.pasta>summary svg{flex:none}.pasta>summary b{display:block;font-size:17px;line-height:1.25}.pasta>summary span span{color:var(--soft);font-size:14px}
+.pasta>summary::after{content:"";margin-left:auto;flex:none;width:9px;height:9px;border:solid var(--soft);border-width:0 2.5px 2.5px 0;transform:rotate(45deg) translate(-2px,-2px);transition:transform .15s}
+.pasta[open]>summary::after{transform:rotate(225deg) translate(-2px,-2px)}
+.pasta>.dentro{padding:4px 18px 18px}.pasta .pasta{background:var(--bg)}
+@media(prefers-reduced-motion:reduce){.pasta>summary::after{transition:none}}
 .day .head{margin-bottom:12px}
 .day h2{font-size:26px}
 </style>
-<section class="pagehead band phill"><div class="wrap"><svg class="headart" viewBox="0 0 120 130" style="width:150px" aria-hidden="true"><use href="#i-celular"/></svg><h1>Para compartilhar</h1><p>Todas as pílulas, dia a dia. Mande uma só, o dia inteiro de uma vez, ou gere a imagem para o seu Status.</p></div></section>
+<section class="pagehead band phill"><div class="wrap"><svg class="headart" viewBox="0 0 120 130" style="width:150px" aria-hidden="true"><use href="#i-celular"/></svg><h1>Para compartilhar</h1><p>As pílulas mais recentes ficam aqui em cima, e os dias anteriores, no Arquivo. Mande uma só, o dia inteiro de uma vez, ou gere a imagem para o seu Status.</p></div></section>
 <section class="band"><div class="wrap">
   <label class="busca"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="m15.5 15.5 5 5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg><input type="search" id="busca" placeholder="Buscar uma notícia" aria-label="Buscar uma notícia" autocomplete="off"></label>
   <p class="muted" id="buscaMsg" role="status" style="margin:0 0 12px" hidden></p>
@@ -1077,10 +1089,23 @@ $('busca').addEventListener('input',e=>{termo=sem(e.target.value).trim();archive
 function archive(){
   const selos=['Todos',...new Set(F.flatMap(f=>f.pilulas.map(p=>p.selo)))];
   $('filters').innerHTML=selos.map(s=>`<button type="button" data-s="${esc(s)}" aria-pressed="${s===sel}">${esc(s)}</button>`).join('');
-  let n=0;$('archive').innerHTML=F.map((f,di)=>{const ps=f.pilulas.filter(p=>(sel==='Todos'||p.selo===sel)&&bate(p));if(!ps.length)return'';n+=ps.length;store['d'+di]=whole(f);
-    return `<div class="day"><div class="head"><div><h2>${esc((f.edicao&&f.edicao.titulo?f.edicao.titulo+' · ':'')+longDate(f.data))}</h2><div class="muted">${f.pilulas.length} pílulas</div></div>
-    <div style="display:flex;gap:8px;flex-wrap:wrap"><a class="btn wa" href="${esc(wa(whole(f)))}" target="_blank" rel="noopener">Enviar o dia</a><a class="btn" href="${esc(diaUrl(f.data))}">Página do dia</a><button class="btn" type="button" data-copy="d${di}">Copiar o dia</button>${f.carrossel?`<a class="btn" href="carrossel/${esc(f.data)}.zip" download>Imagens p/ Instagram</a>`:''}</div></div>
-    ${f.editorial&&sel==='Todos'&&!termo?edHTML(f,'e'+di):''}<div class="pills">${ps.map((p,i)=>pillHTML(p,'a'+di+'-'+i,f.data)).join('')}</div></div>`}).join('');
+  // abertos: os 2 últimos dias (6 pílulas de cada, o resto num botão). Os outros ficam no Arquivo, em pastas. Na busca, tudo aparece aberto
+  const ABERTOS=2,POR_DIA=6,pl=(q,s)=>`${q} ${s}${q===1?'':'s'}`;
+  const dias=F.map((f,di)=>({f,di,ps:f.pilulas.filter(p=>(sel==='Todos'||p.selo===sel)&&bate(p))})).filter(x=>x.ps.length);
+  const n=dias.reduce((a,x)=>a+x.ps.length,0);
+  const nome=f=>esc((f.edicao&&f.edicao.titulo?f.edicao.titulo+' · ':'')+longDate(f.data));
+  const botoes=({f,di})=>{store['d'+di]=whole(f);return `<div style="display:flex;gap:8px;flex-wrap:wrap"><a class="btn wa" href="${esc(wa(whole(f)))}" target="_blank" rel="noopener">Enviar o dia</a><a class="btn" href="${esc(diaUrl(f.data))}">Página do dia</a><button class="btn" type="button" data-copy="d${di}">Copiar o dia</button>${f.carrossel?`<a class="btn" href="carrossel/${esc(f.data)}.zip" download>Imagens p/ Instagram</a>`:''}</div>`};
+  const corpo=({f,di,ps},corta)=>{const H=ps.map((p,i)=>pillHTML(p,'a'+di+'-'+i,f.data));const c=corta&&H.length>POR_DIA+2?POR_DIA:H.length;
+    return `${f.editorial&&sel==='Todos'&&!termo?edHTML(f,'e'+di):''}<div class="pills">${H.slice(0,c).join('')}</div>${H.length>c?`<details class="maisp"><summary class="btn sun"><span class="ab">Ver mais ${H.length-c} pílulas deste dia</span><span class="fe">Mostrar menos</span></summary><div class="pills">${H.slice(c).join('')}</div></details>`:''}`};
+  const dia=x=>`<div class="day"><div class="head"><div><h2>${nome(x.f)}</h2><div class="muted">${pl(x.ps.length,'pílula')}</div></div>${botoes(x)}</div>${corpo(x,!termo)}</div>`;
+  const PASTA='<svg width="30" height="30" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 6.5A2.5 2.5 0 0 1 4.5 4h4.2l2.3 2.5h8.5A2.5 2.5 0 0 1 22 9v8.5a2.5 2.5 0 0 1-2.5 2.5h-15A2.5 2.5 0 0 1 2 17.5Z" fill="#ffd23f"/><path d="M2 10h20v7.5a2.5 2.5 0 0 1-2.5 2.5h-15A2.5 2.5 0 0 1 2 17.5Z" fill="#f2b705"/></svg>';
+  const pasta=(t,sub,dentro)=>`<details class="pasta"><summary>${PASTA}<span><b>${t}</b><span>${sub}</span></span></summary><div class="dentro">${dentro}</div></details>`;
+  const pDia=x=>pasta(nome(x.f),pl(x.ps.length,'pílula'),botoes(x)+corpo(x,false));
+  const velhos=termo?[]:dias.slice(ABERTOS);let arq='';
+  if(velhos.length){const meses=new Map();for(const x of velhos){const k=x.f.data.slice(0,7);if(!meses.has(k))meses.set(k,[]);meses.get(k).push(x)}
+    const mes=k=>{const t=dt(k+'-01').toLocaleDateString('pt-BR',{month:'long',year:'numeric'});return t[0].toUpperCase()+t.slice(1)};
+    arq=`<section class="arq" aria-labelledby="arqT"><h2 id="arqT">Arquivo</h2><p class="muted">Toque numa pasta para ver as pílulas dos dias anteriores.</p>${meses.size===1?velhos.map(pDia).join(''):[...meses].map(([k,xs])=>pasta(mes(k),pl(xs.length,'dia')+' · '+pl(xs.reduce((a,x)=>a+x.ps.length,0),'pílula'),xs.map(pDia).join(''))).join('')}</section>`}
+  $('archive').innerHTML=(termo?dias:dias.slice(0,ABERTOS)).map(dia).join('')+arq;
   const m=$('buscaMsg');m.hidden=!termo;m.textContent=n?`${n} ${n===1?'notícia encontrada':'notícias encontradas'}`:'Nenhuma notícia encontrada. Tente outra palavra ou escolha “Todos” nos assuntos.';
 }
 
@@ -1095,7 +1120,7 @@ function editorialHome(){
   const e=f.editorial,ps=paras(e.texto);store.edhome=edText(f);
   box.querySelector('.wrap').innerHTML=`<div class="kick">${esc(e.rotulo||'Editorial')} · ${esc(longDate(f.data))}</div><h2>${esc(e.titulo)}</h2><p class="lead">${esc(ps[0]||'')}</p><div style="display:flex;gap:10px;flex-wrap:wrap"><a class="btn" href="#compartilhar" data-ed="${esc(f.data)}">Ler o editorial</a><a class="btn wa" href="${esc(wa(edText(f)))}" target="_blank" rel="noopener">Enviar no WhatsApp</a></div>`;
   box.hidden=false}
-document.addEventListener('click',e=>{const a=e.target.closest('[data-ed]');if(a)setTimeout(()=>{const el=document.getElementById('ed-'+a.dataset.ed);if(el)el.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})},120)});
+document.addEventListener('click',e=>{const a=e.target.closest('[data-ed]');if(a)setTimeout(()=>{const el=document.getElementById('ed-'+a.dataset.ed);if(!el)return;for(let d=el.closest('details');d;d=d.parentElement.closest('details'))d.open=true;el.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})},120)});
 // ---------- trilha (playlist) ----------
 function trilhaEmbed(t){
   const sp=(t.spotify||'').match(/open\.spotify\.com\/(playlist|album|show|episode|track)\/([A-Za-z0-9]+)/);
