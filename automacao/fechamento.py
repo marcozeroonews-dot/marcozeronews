@@ -338,7 +338,7 @@ def bancada_do_dia(material: list[dict]) -> dict | None:
 
 def texto_whatsapp(dia: dt.date, pilulas: list[dict]) -> str:
     dias = ["Segunda", "Terça", "Quarta", "Quinta", "Sexta", "Sábado", "Domingo"]
-    blocos = [f"*{p['selo'].upper()}* · {p['titulo']}\n{p['texto']}\nFonte: {p['fonte_url']}" for p in pilulas]
+    blocos = [f"*{p['selo'].upper()}* · {p['titulo']}\n{corpo_texto(p)}\nFonte: {p['fonte_url']}" for p in pilulas]
     return (f"*MARCO ZERO · Pílulas do dia*\n{dias[dia.weekday()]}, {dia.strftime('%d/%m/%Y')}\n\n"
             + "\n\n".join(blocos) + "\n\nResumo da semana toda sexta: marcozeronews.com.br")
 
@@ -523,14 +523,14 @@ def pagina_dia(f: dict, anterior: str | None, proximo: str | None, cfg: dict) ->
     cards = []
     for n, p in enumerate(f["pilulas"], 1):
         purl = f"{base}pilula/{id_pilula(f, p)}.html"
-        txt_wa = f"*{p['selo'].upper()}* · {p['titulo']}\n{p['texto']}\n{purl}\nFonte: {p['fonte_url']}"
+        txt_wa = f"*{p['selo'].upper()}* · {p['titulo']}\n{corpo_texto(p)}\n{purl}\nFonte: {p['fonte_url']}"
         curto = f"{p['titulo']}\n\n{purl}"
         q = urllib.parse.quote
         simples = (f'<details><summary>Notícia simplificada</summary><p>{e(p["simples"])}</p></details>'
                    if p.get("simples") else "")
         cards.append(f"""<article id="p{n}">
   <span class="sel" style="color:{cor_selo(p['selo'])}">{e(p['selo'])}</span>
-  <h2><a href="../pilula/{id_pilula(f, p)}.html" style="color:inherit;text-decoration:none">{e(p['titulo'])}</a></h2><p>{e(p['texto'])}</p>{simples}
+  <h2><a href="../pilula/{id_pilula(f, p)}.html" style="color:inherit;text-decoration:none">{e(p['titulo'])}</a></h2>{corpo_html(p)}{simples}
   <p class="src">Fonte: <a href="{e(p['fonte_url'])}" rel="noopener">{e(p['fonte_nome'])}</a></p>
   <p class="acts"><a class="wa" href="https://wa.me/?text={q(txt_wa)}">WhatsApp</a>
   <a href="https://x.com/intent/post?text={q(curto)}">X</a>
@@ -575,6 +575,18 @@ def slug(t: str) -> str:
     return re.sub(r"[^a-z0-9]+", "-", t).strip("-")[:70].strip("-")
 
 
+def corpo_texto(p: dict) -> str:
+    """Texto da pílula para o WhatsApp. Com o campo "lista" ([[cargo, nome]]), um nome por linha."""
+    return "\n".join(f"• {a}: {b}" for a, b in p["lista"]) if p.get("lista") else p["texto"]
+
+
+def corpo_html(p: dict, classe: str = "") -> str:
+    e = html.escape
+    if p.get("lista"):
+        return '<ul class="nomes">' + "".join(f"<li><b>{e(a)}</b> {e(b)}</li>" for a, b in p["lista"]) + "</ul>"
+    return f'<p{classe}>{e(p["texto"])}</p>'
+
+
 def id_pilula(f: dict, p: dict) -> str:
     return f"{f['data']}-{slug(p['titulo'])}"
 
@@ -585,7 +597,7 @@ def pagina_pilula(f: dict, p: dict, cfg: dict) -> str:
     base, pid = base_url(cfg), id_pilula(f, p)
     url = f"{base}pilula/{pid}.html" if base else ""
     og_img = f"{base}og/{pid}.jpg" if (SITE_DATA.parent / "og" / f"{pid}.jpg").exists() else f"{base}og-image.png"
-    txt_wa = f"*{p['selo'].upper()}* · {p['titulo']}\n{p['texto']}\n{url}\nFonte: {p['fonte_url']}"
+    txt_wa = f"*{p['selo'].upper()}* · {p['titulo']}\n{corpo_texto(p)}\n{url}\nFonte: {p['fonte_url']}"
     curto = f"{p['titulo']}\n\n{url}"
     topo = (f'<div class="pil"><span class="sel" style="color:{cor_selo(p["selo"])}">{e(p["selo"])}</span> '
             f'<span class="src">{e(data_longa(d).capitalize())}</span><h1>{e(p["titulo"])}</h1></div>')
@@ -608,7 +620,7 @@ def pagina_pilula(f: dict, p: dict, cfg: dict) -> str:
         if p.get("perguntas_fonte"):
             nome, link = p["perguntas_fonte"]
             duvidas += f'<p class="src">Fonte das respostas: <a href="{e(link)}" rel="noopener">{e(nome)}</a></p>'
-    corpo = (f'<div class="pil"><p class="tx">{e(p["texto"])}</p>{simples}'
+    corpo = (f'<div class="pil">{corpo_html(p, ' class="tx"')}{simples}'
              f'<p class="src">Fonte: <a href="{e(p["fonte_url"])}" rel="noopener">{e(p["fonte_nome"])}</a></p>'
              f'<p class="acts"><a class="wa" href="https://wa.me/?text={q(txt_wa)}">Enviar no WhatsApp</a>'
              f'<a href="https://x.com/intent/post?text={q(curto)}">X</a>'
@@ -661,6 +673,7 @@ footer{{background:var(--field);color:#fff;padding:20px max(5vw,16px);font-size:
 :root.leitura .acts,:root.leitura .ad{{display:none}}:root.leitura [data-leitura]{{background:#fff;color:#007a5e}}
 .pil h1{{font-size:clamp(30px,6vw,44px);margin:12px 0 14px}}.pil .tx{{font-size:calc(var(--lfs) + 3px)}}.pil .acts{{margin:20px 0}}.pil .acts a{{padding:11px 18px;font-size:15px}}
 .vp{{display:block;width:min(100%,300px);aspect-ratio:9/16;border-radius:16px;background:#007a5e;margin:22px 0}}
+.nomes{{list-style:none;margin:14px 0;padding:0;columns:2 230px;column-gap:28px}}.nomes li{{break-inside:avoid;padding:5px 0}}.nomes b{{display:block;font-size:14px;opacity:.72;font-weight:600}}
 .dv{{margin:0 0 12px}}.dv dt{{font-weight:700;margin-top:14px}}.dv dd{{margin:2px 0 0}}
 .tb{{list-style:none;padding:0;margin:8px 0 0}}.tb li{{border-top:1px solid var(--line);padding:12px 0}}.tb a{{color:var(--ink);font-weight:600;text-decoration:none}}.tb a:hover{{text-decoration:underline}}.tb .sel{{margin-right:8px;font-size:12px}}
 .canal{{display:flex;gap:14px;align-items:center;justify-content:space-between;flex-wrap:wrap;background:var(--tint);border-radius:16px;padding:16px 20px;margin:26px 0}}.canal a{{background:#ffd23f;color:#121614;border-radius:999px;padding:11px 18px;font-weight:600;font-size:15px;text-decoration:none}}.canal a.wa{{background:#25d366;color:#06301a}}
@@ -820,6 +833,12 @@ def cmd_aprovar(a) -> None:
         aviso(f"carrossel não gerado ({e})")
         f.pop("carrossel", None)
     antigo = next((x for x in todos if x["data"] == f["data"]), None)
+    if antigo and f.pop("no_topo", False):
+        # pílulas da noite num dia que já tem edição: as novas abrem o dia e as antigas ficam logo abaixo
+        vistos = {p["titulo"] for p in f["pilulas"]}
+        f["frente"] = len(f["pilulas"])  # só estas vão no texto "enviar o dia" e no carrossel
+        f["pilulas"] = f["pilulas"] + [p for p in antigo["pilulas"] if p["titulo"] not in vistos]
+        antigo = None
     if antigo and (antigo.get("edicao") or f.get("edicao")) and not (antigo.get("edicao") and f.get("edicao")):
         # edição especial e pílulas comuns no mesmo dia: junta as duas, a edição primeiro
         esp, comum = (f, antigo) if f.get("edicao") else (antigo, f)
@@ -831,6 +850,7 @@ def cmd_aprovar(a) -> None:
             f["carrossel"] = carrossel.gerar(f, config())
         except Exception:  # noqa: BLE001
             pass
+    f.pop("no_topo", None)
     todos = [x for x in todos if x["data"] != f["data"]] + [f]
     todos.sort(key=lambda x: x["data"], reverse=True)
     destino.write_text(json.dumps(todos, ensure_ascii=False, indent=2), encoding="utf-8")
