@@ -15,7 +15,7 @@ from fechamento import CAMARA, SITE_DATA, UF, aviso, baixar, json_url
 ARQ = SITE_DATA / "bancada.json"
 PAGINA = "https://www.camara.leg.br/deputados/{id}"
 REAIS = r"(?:R\$\s*)?([\d.]+,\d{2})"
-PCT = r"([\d.]+(?:,\d+)?)\s*%"
+PCT = r"(\d+(?:[.,]\d+)?)\s*%"
 
 
 def num(t: str) -> float:
@@ -39,7 +39,10 @@ def bloco(h: str, tabela: str, titulo: str) -> dict:
     g = re.search(rf"(?<!\w)Gasto\s+{REAIS}(?:\s+{PCT})?", t)
     if not g:
         raise ValueError(f"não achei o total de '{titulo}'")
-    return {"valor": num(g.group(1)), "pct": num(g.group(2)) if g.group(2) else None}
+    pct = float(g.group(2).replace(",", ".")) if g.group(2) else None  # a página usa ponto: 74.80%
+    if pct is not None and pct > 200:
+        raise ValueError(f"percentual estranho em '{titulo}': {pct}")
+    return {"valor": num(g.group(1)), "pct": pct}
 
 
 def main() -> int:

@@ -379,6 +379,18 @@ d.addEventListener('close',function(){v.pause()})})();
 .vote{display:flex;justify-content:space-between;gap:8px;background:var(--tint);border-radius:8px;padding:8px 10px;font-size:14px}
 .vote b{color:var(--ca)}
 .vote.nv b{color:var(--soft);font-weight:500}
+.votes:has(.dep){grid-template-columns:repeat(auto-fill,minmax(min(100%,230px),1fr))}
+.dep{position:relative;text-decoration:none;color:inherit;align-items:center;min-height:44px}
+.dep .dn{text-decoration:underline;text-decoration-color:var(--soft);text-underline-offset:3px}
+.dep:hover,.dep:focus-visible{outline:2px solid var(--ap);outline-offset:0}
+.dep .dg{display:none;margin-top:3px;font-size:13px;color:var(--soft)}
+.dep .tip{position:absolute;z-index:30;left:0;bottom:calc(100% + 8px);width:290px;max-width:calc(100vw - 40px);padding:14px 16px;border-radius:14px;background:#121614;color:#fff;font-size:14px;line-height:1.4;box-shadow:0 12px 30px rgba(0,0,0,.3);visibility:hidden;opacity:0;transition:opacity .12s;pointer-events:none}
+.dep .tip strong{display:block;font-size:15px;margin-bottom:8px}
+.dep .tip em{display:flex;justify-content:space-between;gap:12px;font-style:normal;padding:6px 0;border-top:1px solid rgba(255,255,255,.18)}
+.dep .tip em i{font-style:normal;font-weight:700;color:#ffd23f;text-align:right;white-space:nowrap}
+.dep .tip small{display:block;margin-top:8px;font-size:12.5px;color:#cfd8d4}
+.dep:hover .tip,.dep:focus-visible .tip{visibility:visible;opacity:1}
+@media(hover:none){.dep .tip{display:none}.dep .dg{display:block}}
 .tipo{font-size:13px;font-weight:600;color:var(--ap)}
 .pausaHome h3{font-size:26px}
 .homeart{border-radius:12px;height:120px;display:grid;place-items:center}
@@ -390,6 +402,7 @@ d.addEventListener('close',function(){v.pause()})})();
       <div class="boxhead"><div><span class="sel" style="color:var(--ap)">Amapá em Brasília</span>
       <h2 style="margin-top:12px">Como a bancada votou</h2></div><svg class="mapa" viewBox="0 0 260 250" aria-hidden="true"><use href="#i-mapa-ap"/></svg></div>
       <p class="muted" id="homeMat" style="margin:0"></p>
+      <p class="note" id="homeDica" style="margin:0" hidden>Veja também quanto cada deputado gastou no ano. O nome leva à página dele na Câmara.</p>
       <div class="votes" id="homeVotes"></div>
       <a class="btn more" href="#amapa">Mais sobre o Amapá em Brasília</a>
     </div>
@@ -875,7 +888,19 @@ function pillHTML(p,key,data,showDate){store[key]=one(p);PILL[key]={p,data};retu
   <div><span class="sel" style="color:${color(p.selo)}">${esc(p.selo)}</span>${data===HOJE?'<span class="novo">Novo</span>':''}</div>
   <div><h3>${esc(p.titulo)}</h3><p>${esc(p.texto)}</p>${showDate&&p.simples?`<details class="simp"><summary>Notícia simplificada</summary><p>${esc(p.simples)}</p></details>`:''}<div class="src">${showDate?esc(shortDate(data))+' · ':''}Fonte: <a href="${esc(p.fonte_url)}" target="_blank" rel="noopener">${esc(p.fonte_nome)}</a></div></div>
   <div class="mini"><a class="wa" href="${esc(wa(one(p)))}" target="_blank" rel="noopener" aria-label="Enviar esta pílula no WhatsApp"><svg width="15" height="15"><use href="#i-zap"/></svg>WhatsApp</a><button class="st" type="button" data-status="${key}" aria-label="Criar imagem para o Status"><span class="dot"></span>Status</button><details class="mais"><summary aria-label="Mais opções para compartilhar" title="Mais opções"><svg width="18" height="18" viewBox="0 0 24 24"><circle cx="5" cy="12" r="2" fill="currentColor"/><circle cx="12" cy="12" r="2" fill="currentColor"/><circle cx="19" cy="12" r="2" fill="currentColor"/></svg></summary><div class="menu"><button type="button" data-insta="${key}"><span class="ic ig"><svg><use href="#i-ig"/></svg></span>Instagram</button><a href="${esc(xUrl(p,data))}" target="_blank" rel="noopener"><span class="ic xx"><svg><use href="#i-x"/></svg></span>X</a><a href="${esc(bsUrl(p,data))}" target="_blank" rel="noopener"><span class="ic bs"><svg><use href="#i-bsky"/></svg></span>Bluesky</a><button type="button" data-copy="${key}"><span class="ic cp"><svg><use href="#i-copia"/></svg></span>Copiar texto</button></div></details></div></div>`}
-function votesHTML(b){return b.votos.map(([n,p,v])=>`<div class="vote"><span>${esc(n)} (${esc(p)})</span><b>${esc(v)}</b></div>`).join('')+(b.sem_voto?`<div class="vote nv"><span>Outros ${b.sem_voto} deputados</span><b>sem voto registrado</b></div>`:'')}
+let BANC=null;
+const reais=v=>Number(v).toLocaleString('pt-BR',{style:'currency',currency:'BRL',maximumFractionDigits:0});
+const reaisCurto=v=>v>=1e6?'R$ '+(v/1e6).toLocaleString('pt-BR',{minimumFractionDigits:1,maximumFractionDigits:1})+' mi':'R$ '+Math.round(v/1e3)+' mil';
+function depHTML(d,voto){
+  const g=d.cota&&d.gabinete;
+  const dia=(d.lido_em||'').split('-').reverse().join('/');
+  return `<a class="vote dep${voto?'':' nv'}" href="${esc(d.url)}" target="_blank" rel="noopener"><span><span class="dn">${esc(d.nome)}</span> (${esc(d.partido)})${g?`<span class="dg">Gastos em ${d.ano}: cota ${reaisCurto(d.cota.valor)}, gabinete ${reaisCurto(d.gabinete.valor)}</span>`:''}</span><b>${esc(voto||'sem voto')}</b>${g?`<span class="tip" role="tooltip"><strong>Gastos de ${esc(d.nome)} em ${d.ano}</strong><em>Cota parlamentar<i>${reais(d.cota.valor)}</i></em><em>Verba de gabinete<i>${reais(d.gabinete.valor)}</i></em><small>Usou ${d.cota.pct!=null?Math.round(d.cota.pct)+'% da cota':'parte da cota'}${d.gabinete.pct!=null?' e '+Math.round(d.gabinete.pct)+'% da verba':''}. Lido na Câmara em ${dia}. Clique para abrir a página oficial.</small></span>`:''}</a>`}
+function votesHTML(b){
+  const ds=(BANC&&BANC.deputados)||[];
+  if(ds.length){const v=Object.fromEntries(b.votos.map(x=>[x[0],x[2]])),nomes=new Set(ds.map(d=>d.nome));
+    // só usa a lista completa se todos os que votaram ainda estão na bancada
+    if(b.votos.every(x=>nomes.has(x[0])))return [...ds].sort((x,y)=>(v[y.nome]?1:0)-(v[x.nome]?1:0)||x.nome.localeCompare(y.nome,'pt-BR')).map(d=>depHTML(d,v[d.nome])).join('')}
+  return b.votos.map(([n,p,v])=>`<div class="vote"><span>${esc(n)} (${esc(p)})</span><b>${esc(v)}</b></div>`).join('')+(b.sem_voto?`<div class="vote nv"><span>Outros ${b.sem_voto} deputados</span><b>sem voto registrado</b></div>`:'')}
 const manhaIdx=f=>{const ps=f.pilulas;let idx=(Array.isArray(f.manha)&&f.manha.length?f.manha:[0,1,2]).filter(i=>ps[i]).slice(0,3);
   if(idx.length&&!idx.some(i=>ps[i].selo==='Amapá')){const ap=ps.findIndex(p=>p.selo==='Amapá');if(ap>=0)idx=idx.length>=3?[...idx.slice(0,2),ap]:[...idx,ap]}return idx};
 const diaManha=f=>{const d=dt(f.data);if(!f.edicao)d.setDate(d.getDate()+1);return d};
@@ -924,7 +949,7 @@ function home(){
   const b=F.find(x=>x.bancada);
   if(b){$('homeMat').textContent=`${b.bancada.materia}. ${b.bancada.resultado} na ${shortDate(b.data).toLowerCase()}.`;$('homeVotes').innerHTML=votesHTML(b.bancada);
     $('apMat').textContent=`${b.bancada.materia}. ${b.bancada.resultado} em ${longDate(b.data).toLowerCase()}.`;$('apVotes').innerHTML=votesHTML(b.bancada);
-    $('apSrc').innerHTML=`Fonte: <a href="${esc(b.bancada.fonte_url)}" target="_blank" rel="noopener">Câmara, dados abertos</a>. A bancada do Amapá tem 8 deputados federais.`}
+    $('apSrc').innerHTML=`Fonte: <a href="${esc(b.bancada.fonte_url)}" target="_blank" rel="noopener">Câmara, dados abertos</a>. A bancada do Amapá tem 8 deputados federais.${BANC?' <b>Cota parlamentar</b> paga despesas do mandato, como passagens, combustível e divulgação. <b>Verba de gabinete</b> paga os salários da equipe. Quem exerceu o mandato só em parte do ano tem limite menor. Gastos: páginas oficiais dos deputados na Câmara.':''}`}
 }
 function justica(){
   for(const c of ['STF','STJ']){
@@ -1103,7 +1128,7 @@ function loadAds(c){
     el.querySelector('.wrap').innerHTML=`<ins class="adsbygoogle" style="display:block" data-ad-client="${esc(ad.cliente)}" data-ad-slot="${esc(id)}" data-ad-format="auto" data-full-width-responsive="true"></ins>`;
     try{window.adsbygoogle.push({})}catch(e){}});
 }
-Promise.all([fetch('data/fechamentos.json').then(r=>r.json()),fetch('data/cultura.json').then(r=>r.json()),fetch('data/config.json').then(r=>r.json()).catch(()=>({}))]).then(([a,b,c])=>{CFG=Object.assign(CFG,c);F=a.sort((x,y)=>y.data.localeCompare(x.data));D=b;applyConfig();home();archive();justica();pausa();editorialHome();trilha()}).catch(()=>{$('lastPills').innerHTML='<p class="muted">Não foi possível carregar as pílulas.</p>'});
+Promise.all([fetch('data/fechamentos.json').then(r=>r.json()),fetch('data/cultura.json').then(r=>r.json()),fetch('data/config.json').then(r=>r.json()).catch(()=>({})),fetch('data/bancada.json').then(r=>r.ok?r.json():null).catch(()=>null)]).then(([a,b,c,g])=>{BANC=g;if(g&&$('homeDica'))$('homeDica').hidden=false;CFG=Object.assign(CFG,c);F=a.sort((x,y)=>y.data.localeCompare(x.data));D=b;applyConfig();home();archive();justica();pausa();editorialHome();trilha()}).catch(()=>{$('lastPills').innerHTML='<p class="muted">Não foi possível carregar as pílulas.</p>'});
 }
 </script>
 <script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
