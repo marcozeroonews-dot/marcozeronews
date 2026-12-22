@@ -1,0 +1,43 @@
+{
+  "data": "2026-12-22",
+  "status": "rascunho",
+  "pilulas": [
+    {
+      "selo": "STF",
+      "titulo": "Moraes reduz pena de mais 50 condenados do 8 de janeiro",
+      "texto": "A decisão foi publicada nesta terça (22) e aplica a Lei da Dosimetria (Lei 15.402/2026). Já são 220 condenados com pena revisada para baixo por Moraes. A análise prioriza os presos e quem tem as menores penas.",
+      "simples": "O STF está recalculando as penas de quem foi condenado pelos ataques de 8 de janeiro de 2023, usando uma lei nova sobre como calcular a pena. Nesta terça, o ministro Moraes diminuiu a pena de mais 50 pessoas. Com isso, são 220 casos revisados, começando pelos presos e pelas penas menores.",
+      "fonte_nome": "Agência Brasil",
+      "fonte_url": "https://agenciabrasil.ebc.com.br/politica/noticia/2026-12/moraes-reduz-pena-de-mais-50-condenados-por-tentativa-de-golpe"
+    },
+    {
+      "selo": "Planalto",
+      "titulo": "Guimarães defende frente ampla, mas com lealdade a Lula",
+      "texto": "Na coletiva de despedida do ministério das Relações Institucionais, José Guimarães disse que quem está no governo deve votar com o governo. Ele chamou a falta desse compromisso de falha do terceiro mandato e espera corrigir isso no quarto.",
+      "fonte_nome": "Agência Brasil",
+      "fonte_url": "https://agenciabrasil.ebc.com.br/politica/noticia/2026-12/ministro-defende-frente-ampla-com-lealdade-lula-no-congresso"
+    },
+    {
+      "selo": "Câmara",
+      "titulo": "Recesso começa e Comissão Representativa assume o Congresso",
+      "texto": "A partir de quarta (23) e até 1º de fevereiro de 2027, o colegiado cuida das urgências que não podem esperar. Tem 16 deputados e 7 senadores titulares, além de suplentes. A Câmara aprovou a lista de deputados na segunda (21).",
+      "fonte_nome": "Agência Brasil",
+      "fonte_url": "https://agenciabrasil.ebc.com.br/politica/noticia/2026-12/recesso-parlamentar-comeca-nesta-quarta-feira"
+    },
+    {
+      "selo": "STF",
+      "titulo": "Mendonça pede vista e suspende julgamento sobre decisões solo",
+      "texto": "O STF discute os limites das decisões monocráticas, tomadas por um só ministro. Gilmar Mendes já votou contra a prática de suspender ou modificar individualmente decisões de colegas. O julgamento fica suspenso por até 90 dias, contados a partir de 1º de fevereiro.",
+      "simples": "O STF julga se um único ministro pode tomar certas decisões sem consultar os demais. O ministro André Mendonça pediu mais tempo para votar. O julgamento volta depois do recesso, em até 90 dias contados de 1º de fevereiro.",
+      "fonte_nome": "Agência Brasil",
+      "fonte_url": "https://agenciabrasil.ebc.com.br/justica/noticia/2026-12/andre-mendonca-suspende-julgamento-de-decisoes-monocraticas"
+    },
+    {
+      "selo": "Planalto",
+      "titulo": "SouGov, app dos servidores federais, ganha nova identidade visual",
+      "texto": "A mudança de marca começa nesta terça (22) no aplicativo, sem interromper os serviços. Segundo o MGI, a nova identidade também distingue o SouGov do Gov.Br, que atende todos os cidadãos.",
+      "fonte_nome": "Agência Brasil",
+      "fonte_url": "https://agenciabrasil.ebc.com.br/geral/noticia/2026-12/identidade-visual-da-plataforma-sougov-passa-por-mudanca"
+    }
+  ]
+}
