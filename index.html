@@ -972,7 +972,7 @@ function ultimas(){
   // dia cheio: mostra 5, sem repetir as 3 da Seleção da manhã, que já estão logo acima
   if(hSel==='Todos'&&total>5){const jaVistas=new Set(manhaIdx(f));const resto=ps.filter(([,i])=>!jaVistas.has(i));ps=(resto.length>=5?resto:ps).slice(0,5)}
   const r=CFG.redes||{};const canal=r.canal_whatsapp;
-  const segue=canal?`<div class="segue"><div><h3>Receba no seu WhatsApp</h3><p>As pílulas do dia no canal do Marco Zero. É de graça, e ninguém vê o seu número.</p></div><div class="acts"><a class="btn wa" href="${esc(canal)}" target="_blank" rel="noopener">Seguir o canal</a></div></div>`:'';
+  const segue=canal?`<div class="segue"><div><h3>Receba no seu WhatsApp</h3><p>As pílulas do dia no canal do Marco Zero. É de graça, e os outros seguidores não veem o seu número.</p></div><div class="acts"><a class="btn wa" href="${esc(canal)}" target="_blank" rel="noopener">Seguir o canal</a></div></div>`:'';
   $('lastPills').innerHTML=ps.map(([p,i],n)=>pillHTML(p,'h'+i,f.data)+(n===2&&hSel==='Todos'?segue:'')).join('')+(ps.length<3&&hSel==='Todos'?segue:'')+(total>ps.length?`<div class="vertodas"><a class="btn sun" href="#compartilhar">Ver todas as ${total} pílulas</a></div>`:'');
 }
 function home(){
@@ -1149,7 +1149,7 @@ function applyConfig(){
   const nomes={canal_whatsapp:'Canal no WhatsApp',instagram:'Instagram',x:'X',bluesky:'Bluesky',tiktok:'TikTok'};
   const r=Object.entries(CFG.redes||{}).filter(([k,v])=>v&&nomes[k]);
   const ICR={instagram:'i-ig',x:'i-x',bluesky:'i-bsky',canal_whatsapp:'i-zap'};
-  const arroba=v=>{try{const u=new URL(v);return u.hostname.includes('whatsapp')?'Canal no WhatsApp':'@'+u.pathname.replace(/^\/(profile\/)?/,'').replace(/\/$/,'')}catch(e){return v}};
+  const arroba=v=>{try{const u=new URL(v);return u.hostname.includes('whatsapp')?'Marco Zero News':'@'+u.pathname.replace(/^\/(profile\/)?/,'').replace(/\/$/,'')}catch(e){return v}};
   const ic=(k)=>ICR[k]?`<svg aria-hidden="true"><use href="#${ICR[k]}"/></svg>`:'♪';
   document.querySelectorAll('[data-redes]').forEach(el=>el.innerHTML=r.map(([k,v])=>`<a class="r-${k}" href="${esc(v)}" target="_blank" rel="noopener" aria-label="${nomes[k]} do Marco Zero" title="${nomes[k]}">${ic(k)}</a>`).join(''));
   if($('ctRedes'))$('ctRedes').innerHTML=r.map(([k,v])=>`<a href="${esc(v)}" target="_blank" rel="noopener"><span class="redes"><span class="rb r-${k}">${ic(k)}</span></span><span>${nomes[k]}<small>${esc(arroba(v))}</small></span></a>`).join('')||'<p class="muted">Em breve.</p>';
