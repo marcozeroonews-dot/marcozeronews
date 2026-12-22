@@ -1075,7 +1075,7 @@ const semAcento=t=>t.normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^
 function crc16(t){let c=0xFFFF;for(let i=0;i<t.length;i++){c^=t.charCodeAt(i)<<8;for(let j=0;j<8;j++)c=(c&0x8000)?((c<<1)^0x1021)&0xFFFF:(c<<1)&0xFFFF}return c.toString(16).toUpperCase().padStart(4,'0')}
 function pixPayload(chave,nome,cidade,v){
   const f=(id,x)=>id+String(x.length).padStart(2,'0')+x;
-  const base=f('00','01')+f('26',f('00','br.gov.bcb.pix')+f('01',chave))+f('52','0000')+f('53','986')+(v?f('54',Number(v).toFixed(2)):'')+f('58','BR')+f('59',semAcento(nome||'MARCO ZERO').slice(0,25))+f('60',semAcento(cidade||'BRASILIA').slice(0,15))+f('62',f('05','***'))+'6304';
+  const base=f('00','01')+f('26',f('00','br.gov.bcb.pix')+f('01',chave))+f('52','0000')+f('53','986')+(v?f('54',Number(v).toFixed(2)):'')+f('58','BR')+f('59',semAcento((nome||'MARCO ZERO').replace(/\s*\(.*\)/,'')).slice(0,25))+f('60',semAcento(cidade||'BRASILIA').slice(0,15))+f('62',f('05','***'))+'6304';
   return base+crc16(base);
 }
 let qrLib=null;
