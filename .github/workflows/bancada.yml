@@ -1,0 +1,37 @@
+# Gastos da bancada: toda noite, às 23h17 (Brasília), lê na página oficial da Câmara
+# quanto cada deputado do Amapá gastou no ano e atualiza data/bancada.json.
+# Roda à noite para não coincidir com as publicações das 08h.
+name: Gastos da bancada
+
+on:
+  schedule:
+    - cron: "17 2 * * *"   # 02h17 UTC = 23h17 em Brasília
+  workflow_dispatch:
+  push:
+    branches: [main, bancada-gastos]
+    paths: ["automacao/bancada.py"]
+
+permissions:
+  contents: write
+
+jobs:
+  gastos:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r automacao/requirements.txt
+      - name: Ler os gastos na Câmara
+        env:
+          TZ: America/Sao_Paulo
+        run: cd automacao && python bancada.py
+      - name: Salvar
+        run: |
+          git config user.name "robo-marco-zero"
+          git config user.email "robo@users.noreply.github.com"
+          git add data/bancada.json
+          git commit -m "Atualiza os gastos da bancada" || { echo "Nada novo"; exit 0; }
+          git pull -q --rebase
+          git push
