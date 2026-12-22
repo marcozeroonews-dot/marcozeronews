@@ -207,6 +207,34 @@ a{color:inherit}button,input{font:inherit}
 </div></section>
 
 <style>
+.vcomo{padding-block:26px}
+.vcomo .vbtn{display:flex;align-items:center;gap:20px;width:100%;max-width:620px;padding:12px;border:1px solid var(--line);border-radius:20px;background:var(--tint);color:inherit;font:inherit;text-align:left;cursor:pointer}
+.vcomo .vbtn:hover{border-color:#007a5e}
+.vcomo .vth{position:relative;flex:none;width:84px;height:112px;border-radius:12px;overflow:hidden;background:#007a5e}
+.vcomo .vth img{width:100%;height:100%;object-fit:cover;display:block}
+.vcomo .vth i{position:absolute;inset:0;margin:auto;width:42px;height:42px;border-radius:50%;background:#ffd23f;display:grid;place-items:center}
+.vcomo .vth i svg{width:18px;height:18px;margin-left:3px;fill:#121614}
+.vcomo strong{display:block;font-size:19px;line-height:1.25}
+.vcomo .vtx span{display:block;margin-top:6px;font-size:15px;opacity:.85}
+#vdlg{border:0;padding:0;margin:auto;background:transparent;overflow:visible;max-width:none;max-height:none}
+#vdlg::backdrop{background:rgba(0,0,0,.8)}
+#vdlg video{display:block;height:min(82vh,calc((100vw - 32px)*16/9));height:min(82dvh,calc((100vw - 32px)*16/9));aspect-ratio:9/16;border-radius:18px;background:#007a5e}
+#vdlg button{display:block;margin:0 0 10px auto;min-height:44px;padding:0 18px;border:0;border-radius:999px;background:#fff;color:#121614;font:600 15px Inter,Arial,sans-serif;cursor:pointer}
+:root.leitura .vcomo{display:none!important}
+</style>
+<section class="vcomo band" aria-label="Vídeo: como usar o Marco Zero"><div class="wrap">
+  <button type="button" class="vbtn" id="vabre"><span class="vth"><img src="video/como-usar.jpg" alt="" width="540" height="960" loading="lazy"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3v18l16-9Z"/></svg></i></span><span class="vtx"><strong>Primeira vez aqui? Veja como usar</strong><span>Vídeo de 47 segundos, com legenda.</span></span></button>
+</div></section>
+<dialog id="vdlg" aria-label="Vídeo: como usar o Marco Zero"><button type="button" id="vfecha">Fechar</button><video src="video/como-usar.mp4" poster="video/como-usar.jpg" controls playsinline preload="none"></video></dialog>
+<script>
+(function(){var d=document.getElementById('vdlg'),v=d.querySelector('video');
+document.getElementById('vabre').onclick=function(){if(!d.showModal){location.href='video/como-usar.mp4';return}d.showModal();var p=v.play();if(p&&p.catch)p.catch(function(){})};
+document.getElementById('vfecha').onclick=function(){d.close()};
+d.addEventListener('click',function(e){if(e.target===d)d.close()});
+d.addEventListener('close',function(){v.pause()})})();
+</script>
+
+<style>
 .manha{background:linear-gradient(120deg,#fff4c7,#ffe08a);color:#2a2410}
 :root[data-theme=dark] .manha{background:linear-gradient(120deg,#3a3010,#4a3a0c);color:#fff3c4}
 @media(prefers-color-scheme:dark){:root:not([data-theme=light]) .manha{background:linear-gradient(120deg,#3a3010,#4a3a0c);color:#fff3c4}}
