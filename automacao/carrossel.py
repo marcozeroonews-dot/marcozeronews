@@ -141,12 +141,14 @@ def capa(f: dict, total: int, cfg: dict) -> Image.Image:
         if sum(alturas) + 30 * (len(itens) - 1) <= limite_y - y or tam <= 26:
             break
         tam -= 2
+    # lista longa (edição especial): aperta o espaço entre os itens para não passar do rodapé
+    vao = min(30, max(8, (limite_y - y - sum(alturas)) // max(1, len(itens) - 1)))
     for p in itens:
         cor = SELO_CLARO.get(p["selo"], SOL)
         d.ellipse((PAD, y + 14, PAD + 16, y + 30), fill=cor)
         d.text((PAD + 26, y + 6), p["selo"].upper(), font=fonte("semi", 24), fill="#ffffff")
         linhas = quebrar(p["titulo"], ft, larg_txt)
-        y = escrever(d, (PAD + 192, y), linhas, ft, int(tam * 1.25), "#ffffff") + 30
+        y = escrever(d, (PAD + 192, y), linhas, ft, int(tam * 1.25), "#ffffff") + vao
 
     d.text((PAD, H - 108), host(cfg), font=fonte("semi", 28), fill=CLARO)
     fa = fonte("semi", 30)
