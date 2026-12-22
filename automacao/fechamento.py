@@ -340,7 +340,7 @@ def texto_whatsapp(dia: dt.date, pilulas: list[dict]) -> str:
     dias = ["Segunda", "Terça", "Quarta", "Quinta", "Sexta", "Sábado", "Domingo"]
     blocos = [f"*{p['selo'].upper()}* · {p['titulo']}\n{p['texto']}\nFonte: {p['fonte_url']}" for p in pilulas]
     return (f"*MARCO ZERO · Pílulas do dia*\n{dias[dia.weekday()]}, {dia.strftime('%d/%m/%Y')}\n\n"
-            + "\n\n".join(blocos) + "\n\nResumo da semana toda sexta: marcozero.com.br")
+            + "\n\n".join(blocos) + "\n\nResumo da semana toda sexta: marcozeronews.com.br")
 
 
 # ---------------------------------------------------------------- Bluesky
@@ -394,10 +394,10 @@ def cmd_bluesky(a) -> None:
         d = dt.date.fromisoformat(f["data"])
         ext = {"uri": url, "title": f"{(f.get('edicao') or {}).get('titulo') or 'Pílulas do dia'} · {data_longa(d)}",
                "description": " · ".join(p["titulo"] for p in f["pilulas"])[:290]}
-        img = SITE_DATA.parent / "og-image.png"
+        img = SITE_DATA.parent / "og" / f"{f['data']}.jpg"
         if img.exists():
             try:
-                ext["thumb"] = _post(f"{BSKY}/com.atproto.repo.uploadBlob", img.read_bytes(), "image/png", tok)["blob"]
+                ext["thumb"] = _post(f"{BSKY}/com.atproto.repo.uploadBlob", img.read_bytes(), "image/jpeg", tok)["blob"]
             except Exception as e:  # noqa: BLE001
                 aviso(f"Bluesky: imagem do cartão não enviada ({e})")
         rec["embed"] = {"$type": "app.bsky.embed.external", "external": ext}
@@ -501,6 +501,15 @@ CORES = {"Planalto": "#8a6400", "Economia": "#0e7490", "Trabalho": "#be185d", "C
          "Senado": "#1d4e89", "STF": "#7a1f3d", "STJ": "#5b3fb5", "Amapá": "#c2410c", "Cultura": "#9d174d"}
 
 
+CORES_ESCURO = {"Planalto": "#ffd45c", "Economia": "#67d3ea", "Trabalho": "#f78fbd", "Câmara": "#62d39a",
+                "Senado": "#86b6f2", "STF": "#f08fb0", "STJ": "#c9b8ff", "Amapá": "#ff9a62", "Cultura": "#f9a8d4"}
+
+
+def cor_selo(selo: str) -> str:
+    """Cor do selo no modo claro e no escuro."""
+    return f"light-dark({CORES.get(selo, '#8a6400')},{CORES_ESCURO.get(selo, '#ffd45c')})"
+
+
 def pagina_dia(f: dict, anterior: str | None, proximo: str | None, cfg: dict) -> str:
     e = html.escape
     d = dt.date.fromisoformat(f["data"])
@@ -508,17 +517,18 @@ def pagina_dia(f: dict, anterior: str | None, proximo: str | None, cfg: dict) ->
     url = f"{base}dia/{f['data']}.html" if base else ""
     titulo = f"{(f.get('edicao') or {}).get('titulo') or 'Pílulas do dia'} · {data_longa(d)} · {cfg.get('nome_do_site', 'Marco Zero')}"
     resumo = " · ".join(p["titulo"] for p in f["pilulas"][:3])
-    og_img = f"{base}og-image.png" if base else "../og-image.png"
+    og_img = f"{base}og/{f['data']}.jpg" if (SITE_DATA.parent / "og" / f"{f['data']}.jpg").exists() else f"{base}og-image.png"
     cards = []
     for n, p in enumerate(f["pilulas"], 1):
-        txt_wa = f"*{p['selo'].upper()}* · {p['titulo']}\n{p['texto']}\nFonte: {p['fonte_url']}"
-        curto = f"{p['titulo']}\n\n{url}" if url else p["titulo"]
+        purl = f"{base}pilula/{id_pilula(f, p)}.html"
+        txt_wa = f"*{p['selo'].upper()}* · {p['titulo']}\n{p['texto']}\n{purl}\nFonte: {p['fonte_url']}"
+        curto = f"{p['titulo']}\n\n{purl}"
         q = urllib.parse.quote
         simples = (f'<details><summary>Notícia simplificada</summary><p>{e(p["simples"])}</p></details>'
                    if p.get("simples") else "")
         cards.append(f"""<article id="p{n}">
-  <span class="sel" style="color:{CORES.get(p['selo'], '#8a6400')}">{e(p['selo'])}</span>
-  <h2>{e(p['titulo'])}</h2><p>{e(p['texto'])}</p>{simples}
+  <span class="sel" style="color:{cor_selo(p['selo'])}">{e(p['selo'])}</span>
+  <h2><a href="../pilula/{id_pilula(f, p)}.html" style="color:inherit;text-decoration:none">{e(p['titulo'])}</a></h2><p>{e(p['texto'])}</p>{simples}
   <p class="src">Fonte: <a href="{e(p['fonte_url'])}" rel="noopener">{e(p['fonte_nome'])}</a></p>
   <p class="acts"><a class="wa" href="https://wa.me/?text={q(txt_wa)}">WhatsApp</a>
   <a href="https://x.com/intent/post?text={q(curto)}">X</a>
@@ -550,6 +560,59 @@ def pagina_dia(f: dict, anterior: str | None, proximo: str | None, cfg: dict) ->
         corpo = (f'<section class="edit">'
                  f'<div class="k">{e(ed.get("rotulo") or "Editorial")}</div>'
                  f'<h2>{e(ed.get("titulo", ""))}</h2>{paras}{assin}</section>' + corpo)
+    topo = (f'<div style="color:var(--acc);font-weight:600">{e((f.get("edicao") or {}).get("titulo") or "Pílulas do dia")}</div>'
+            f'<h1>{e(data_longa(d).capitalize())}</h1>')
+    return moldura(titulo, resumo, url, og_img, topo, corpo, nav, cfg)
+
+
+def slug(t: str) -> str:
+    """Mesma regra do index.html (função slug). Se mudar uma, mude a outra."""
+    import unicodedata
+    t = unicodedata.normalize("NFD", t.lower())
+    t = "".join(c for c in t if not unicodedata.combining(c))
+    return re.sub(r"[^a-z0-9]+", "-", t).strip("-")[:70].strip("-")
+
+
+def id_pilula(f: dict, p: dict) -> str:
+    return f"{f['data']}-{slug(p['titulo'])}"
+
+
+def pagina_pilula(f: dict, p: dict, cfg: dict) -> str:
+    e, q = html.escape, urllib.parse.quote
+    d = dt.date.fromisoformat(f["data"])
+    base, pid = base_url(cfg), id_pilula(f, p)
+    url = f"{base}pilula/{pid}.html" if base else ""
+    og_img = f"{base}og/{pid}.jpg" if (SITE_DATA.parent / "og" / f"{pid}.jpg").exists() else f"{base}og-image.png"
+    txt_wa = f"*{p['selo'].upper()}* · {p['titulo']}\n{p['texto']}\n{url}\nFonte: {p['fonte_url']}"
+    curto = f"{p['titulo']}\n\n{url}"
+    topo = (f'<div class="pil"><span class="sel" style="color:{cor_selo(p["selo"])}">{e(p["selo"])}</span> '
+            f'<span class="src">{e(data_longa(d).capitalize())}</span><h1>{e(p["titulo"])}</h1></div>')
+    simples = (f'<details><summary>Notícia simplificada</summary><p>{e(p["simples"])}</p></details>' if p.get("simples") else "")
+    canal = (cfg.get("redes") or {}).get("canal_whatsapp")
+    convite = (f'<div class="canal"><span>Receba as pílulas no seu WhatsApp.</span><a class="wa" href="{e(canal)}" rel="noopener">Seguir o canal</a></div>'
+               if canal else '<div class="canal"><span>O resumo da semana, toda sexta no seu e-mail.</span><a href="../index.html#newsletter">Assinar de graça</a></div>')
+    outras = [x for x in f["pilulas"] if x is not p][:4]
+    mais = ""
+    if outras:
+        itens = "".join(f'<li><a href="{id_pilula(f, x)}.html"><span class="sel" style="color:{cor_selo(x["selo"])}">{e(x["selo"])}</span>{e(x["titulo"])}</a></li>' for x in outras)
+        mais = f'<h2>Do mesmo dia</h2><ul class="tb">{itens}</ul>'
+    corpo = (f'<div class="pil"><p class="tx">{e(p["texto"])}</p>{simples}'
+             f'<p class="src">Fonte: <a href="{e(p["fonte_url"])}" rel="noopener">{e(p["fonte_nome"])}</a></p>'
+             f'<p class="acts"><a class="wa" href="https://wa.me/?text={q(txt_wa)}">Enviar no WhatsApp</a>'
+             f'<a href="https://x.com/intent/post?text={q(curto)}">X</a>'
+             f'<a href="https://bsky.app/intent/compose?text={q(curto)}">Bluesky</a></p></div>{convite}{mais}')
+    nav = f'<a href="../dia/{f["data"]}.html">Todas as pílulas do dia</a><a href="../index.html">Página inicial</a>'
+    ld = json.dumps({"@context": "https://schema.org", "@type": "NewsArticle", "headline": p["titulo"][:110],
+                     "description": p["texto"], "datePublished": f["data"], "inLanguage": "pt-BR", "image": [og_img],
+                     "mainEntityOfPage": url, "author": {"@type": "Person", "name": "Thomaz Tavares"},
+                     "publisher": {"@type": "Organization", "name": "Marco Zero", "url": base}}, ensure_ascii=False).replace("<", "\\u003c")
+    return moldura(f"{p['titulo']} · Marco Zero", p["texto"], url, og_img, topo, corpo, nav, cfg,
+                   f'<script type="application/ld+json">{ld}</script>')
+
+
+def moldura(titulo: str, resumo: str, url: str, og_img: str, topo: str, corpo: str, nav: str, cfg: dict, extra: str = "") -> str:
+    """Página simples (dia ou pílula) com o cabeçalho, o rodapé e os dados para o link."""
+    e = html.escape
     contador = (f'<script data-goatcounter="https://{e(cfg["contador_goatcounter"])}.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>'
                 if cfg.get("contador_goatcounter") else "")
     return f"""<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8">
@@ -560,6 +623,8 @@ def pagina_dia(f: dict, anterior: str | None, proximo: str | None, cfg: dict) ->
 {f'<link rel="canonical" href="{e(url)}">' if url else ''}
 <meta property="og:title" content="{e(titulo)}"><meta property="og:description" content="{e(resumo)}">
 <meta property="og:image" content="{e(og_img)}"><meta property="og:type" content="article">
+<meta property="og:site_name" content="Marco Zero"><meta property="og:locale" content="pt_BR">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">{f'<meta property="og:url" content="{e(url)}">' if url else ""}
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 64 64%22%3E%3Ccircle cx=%2232%22 cy=%2232%22 r=%2232%22 fill=%22%23007a5e%22/%3E%3C/svg%3E">
 <style>
@@ -582,14 +647,37 @@ nav{{display:flex;gap:16px;flex-wrap:wrap;justify-content:space-between;margin-t
 footer{{background:var(--field);color:#fff;padding:20px max(5vw,16px);font-size:14px}}footer a{{color:#fff}}
 :root.leitura{{--lfs:19px}}:root.leitura main{{max-width:68ch}}:root.leitura p{{line-height:1.75}}
 :root.leitura .acts,:root.leitura .ad{{display:none}}:root.leitura [data-leitura]{{background:#fff;color:#007a5e}}
-</style>{contador}</head><body>
+.pil h1{{font-size:clamp(30px,6vw,44px);margin:12px 0 14px}}.pil .tx{{font-size:calc(var(--lfs) + 3px)}}.pil .acts{{margin:20px 0}}.pil .acts a{{padding:11px 18px;font-size:15px}}
+.tb{{list-style:none;padding:0;margin:8px 0 0}}.tb li{{border-top:1px solid var(--line);padding:12px 0}}.tb a{{color:var(--ink);font-weight:600;text-decoration:none}}.tb a:hover{{text-decoration:underline}}.tb .sel{{margin-right:8px;font-size:12px}}
+.canal{{display:flex;gap:14px;align-items:center;justify-content:space-between;flex-wrap:wrap;background:var(--tint);border-radius:16px;padding:16px 20px;margin:26px 0}}.canal a{{background:#ffd23f;color:#121614;border-radius:999px;padding:11px 18px;font-weight:600;font-size:15px;text-decoration:none}}.canal a.wa{{background:#25d366;color:#06301a}}
+:root.leitura .canal{{display:none}}
+</style>{extra}{contador}</head><body>
 <header><a href="../index.html">{e(cfg.get('nome_do_site', 'Marco Zero'))} <i>0°</i></a><div class="tools"><button type="button" data-leitura>Modo leitura</button><button type="button" data-tema aria-label="Alternar modo claro e escuro">◐</button></div></header>
-<main><div style="color:var(--acc);font-weight:600">{e((f.get("edicao") or {}).get("titulo") or "Pílulas do dia")}</div><h1>{e(data_longa(d).capitalize())}</h1>
+<main>{topo}
 {corpo}
 <nav>{nav}</nav></main>
 <script>document.addEventListener('click',function(e){{var r=document.documentElement;if(e.target.closest('[data-tema]')){{var d=r.dataset.theme?r.dataset.theme==='dark':matchMedia('(prefers-color-scheme: dark)').matches;r.dataset.theme=d?'light':'dark';try{{localStorage.setItem('mz-theme',r.dataset.theme)}}catch(x){{}}}}if(e.target.closest('[data-leitura]')){{var on=r.classList.toggle('leitura');try{{localStorage.setItem('mz-leitura',on?'1':'0')}}catch(x){{}}}}}})</script>
 <footer>Seu site de notícias para compartilhar no WhatsApp · <a href="../index.html#apoie">Apoie</a> · <a href="../index.html#sobre-privacidade">Privacidade</a></footer>
 </body></html>"""
+
+
+def imagens_do_link(todos: list[dict], cfg: dict) -> None:
+    """Imagem que aparece no WhatsApp ao mandar o link: uma por dia e uma por pílula."""
+    pasta = SITE_DATA.parent / "og"
+    pasta.mkdir(exist_ok=True)
+    try:
+        import carrossel
+        recente = max(f["data"] for f in todos)
+        for f in todos:
+            arq = pasta / f"{f['data']}.jpg"
+            if f["data"] == recente or not arq.exists():
+                carrossel.cartao_dia(f, cfg).save(arq, quality=86)
+            for p in f["pilulas"]:
+                arq = pasta / f"{id_pilula(f, p)}.jpg"
+                if not arq.exists():
+                    carrossel.cartao_pilula(p, cfg).save(arq, quality=86)
+    except Exception as e:  # noqa: BLE001  sem as imagens, vale a imagem geral do site
+        aviso(f"imagens do link não geradas ({e})")
 
 
 def cmd_paginas(_a=None) -> None:
@@ -599,13 +687,29 @@ def cmd_paginas(_a=None) -> None:
     pasta = SITE_DATA.parent / "dia"
     pasta.mkdir(exist_ok=True)
     por_data = {f["data"]: f for f in todos}
+    imagens_do_link(todos, cfg)
+    pp = SITE_DATA.parent / "pilula"
+    pp.mkdir(exist_ok=True)
+    atuais = set()
+    for f in todos:
+        for p in f["pilulas"]:
+            nome = f"{id_pilula(f, p)}.html"
+            atuais.add(nome)
+            (pp / nome).write_text(pagina_pilula(f, p, cfg), encoding="utf-8")
+    for velho in pp.glob("*.html"):  # título corrigido: o link antigo leva para a página do dia
+        if velho.name not in atuais:
+            alvo = f"../dia/{velho.name[:10]}.html" if velho.name[:10] in por_data else "../index.html"
+            velho.write_text(f'<!DOCTYPE html><html lang="pt-BR"><meta charset="utf-8"><meta name="robots" content="noindex">'
+                             f'<meta http-equiv="refresh" content="0;url={alvo}"><title>Marco Zero</title><a href="{alvo}">Ver a página do dia</a></html>', encoding="utf-8")
     for i, d in enumerate(datas):
         ant = datas[i - 1] if i > 0 else None
         prox = datas[i + 1] if i + 1 < len(datas) else None
         (pasta / f"{d}.html").write_text(pagina_dia(por_data[d], ant, prox, cfg), encoding="utf-8")
     base = base_url(cfg)
     if base:
-        urls = [f"{base}"] + [f"{base}dia/{d}.html" for d in reversed(datas)]
+        urls = [f"{base}"]
+        for d in reversed(datas):
+            urls += [f"{base}dia/{d}.html"] + [f"{base}pilula/{id_pilula(por_data[d], p)}.html" for p in por_data[d]["pilulas"]]
         xml = "".join(f"<url><loc>{html.escape(u)}</loc></url>" for u in urls)
         (SITE_DATA.parent / "sitemap.xml").write_text(
             f'<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">{xml}</urlset>',
@@ -716,6 +820,7 @@ def cmd_aprovar(a) -> None:
     todos = [x for x in todos if x["data"] != f["data"]] + [f]
     todos.sort(key=lambda x: x["data"], reverse=True)
     destino.write_text(json.dumps(todos, ensure_ascii=False, indent=2), encoding="utf-8")
+    (SITE_DATA.parent / "og" / f"{f['data']}.jpg").unlink(missing_ok=True)  # refaz a capa do link
     print(f"Publicado: {f['data']} com {len(f['pilulas'])} pílulas em {destino}")
     cmd_paginas()
     class _A: data = f["data"]

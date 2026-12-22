@@ -11,7 +11,11 @@
 <meta property="og:title" content="Marco Zero">
 <meta property="og:description" content="Pílulas curtas sobre o governo federal, o Congresso, o STF e o Amapá em Brasília, prontas para mandar no WhatsApp e postar no Status.">
 <meta property="og:type" content="website">
-<meta property="og:image" content="og-image.png">
+<meta property="og:image" content="https://marcozeronews.com.br/og-image.png?v=2">
+<meta property="og:url" content="https://marcozeronews.com.br/">
+<meta property="og:site_name" content="Marco Zero">
+<meta property="og:locale" content="pt_BR">
+<link rel="canonical" href="https://marcozeronews.com.br/">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
@@ -321,7 +325,6 @@ d.addEventListener('close',function(){v.pause()})})();
 @media(max-width:600px){.trilha .disco{width:64px;height:64px}}
 </style>
 <section class="edit band" id="homeEdit" hidden><div class="wrap"></div></section>
-<section class="trilha band" id="trilhaHome" hidden aria-label="Trilha do Marco Zero"></section>
 
 <style>
 .head{display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap;margin-bottom:22px}
@@ -329,6 +332,9 @@ d.addEventListener('close',function(){v.pause()})})();
 .pill{display:grid;grid-template-columns:minmax(0,8.5em) minmax(0,1fr) auto;gap:16px;align-items:start;padding:18px 0;border-bottom:1px solid var(--line)}
 .pill h3{font-size:21px;margin-bottom:4px}
 .pill p{margin:0}
+.plink{color:inherit;text-decoration:none}.plink:hover{text-decoration:underline}
+.vertodas{display:flex;justify-content:center;padding:22px 0 0}
+.busca{display:flex;align-items:center;gap:10px;border:1.5px solid var(--line);border-radius:999px;padding:0 18px;min-height:48px;background:var(--card);max-width:560px;margin-bottom:16px}.busca:focus-within{border-color:var(--field)}.busca input{flex:1;min-width:0;border:0;outline:0;background:transparent;color:var(--ink);font:inherit;font-size:16px;min-height:44px}
 .pill .src{font-size:14px;color:var(--soft);margin-top:6px}
 .pill .mini{display:flex;gap:8px}
 .pill .mini a,.pill .mini button{min-height:38px;min-width:38px;display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:0 13px;border-radius:999px;font-size:12.5px;transition:transform .15s;font-weight:600;text-decoration:none;cursor:pointer;border:1px solid var(--line);background:transparent;color:var(--ink)}
@@ -437,6 +443,8 @@ d.addEventListener('close',function(){v.pause()})})();
   </div>
 </section>
 
+<section class="trilha band" id="trilhaHome" hidden aria-label="Trilha do Marco Zero"></section>
+
 <style>
 .sup{background:#fff7d6;color:#2a2410}
 :root[data-theme=dark] .sup{background:#2a2410;color:#fff3c4}
@@ -450,7 +458,7 @@ d.addEventListener('close',function(){v.pause()})})();
 <section class="sup band">
   <div class="wrap">
     <svg viewBox="0 0 170 140" aria-hidden="true"><use href="#i-acai"/></svg>
-    <div><h2>Pague um açaí para a redação</h2><p>O Marco Zero é independente e de graça para quem lê. Com qualquer valor, você ajuda a manter o site, a newsletter e as pílulas de toda noite.</p></div>
+    <div><h2>Pague um açaí para a redação</h2><p>O Marco Zero é de graça e mantido por quem lê. Com qualquer valor, você ajuda a manter o site, a newsletter e as pílulas de toda noite.</p></div>
     <a class="btn sun" href="#apoie">Quero apoiar</a>
   </div>
 </section>
@@ -492,6 +500,8 @@ d.addEventListener('close',function(){v.pause()})})();
 </style>
 <section class="pagehead band phill"><div class="wrap"><svg class="headart" viewBox="0 0 120 130" style="width:150px" aria-hidden="true"><use href="#i-celular"/></svg><h1>Para compartilhar</h1><p>Todas as pílulas, dia a dia. Mande uma só, o dia inteiro de uma vez, ou gere a imagem para o seu Status.</p></div></section>
 <section class="band"><div class="wrap">
+  <label class="busca"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="m15.5 15.5 5 5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg><input type="search" id="busca" placeholder="Buscar uma notícia" aria-label="Buscar uma notícia" autocomplete="off"></label>
+  <p class="muted" id="buscaMsg" role="status" style="margin:0 0 12px" hidden></p>
   <div style="display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:flex-start"><div class="filters" id="filters" role="group" aria-label="Filtrar por selo"></div><button class="btn" type="button" data-leitura><svg width="16" height="16"><use href="#i-livro"/></svg><span>Modo leitura</span></button></div>
   <div id="archive"></div>
 </div></section>
@@ -636,7 +646,7 @@ d.addEventListener('close',function(){v.pause()})})();
   </div>
   <div class="stack">
     <div class="fact"><h3>Davi Alcolumbre preside o Senado</h3><p>O senador do Amapá (União) comanda o Senado e o Congresso, o que coloca o estado no centro das votações de Brasília.</p></div>
-    <div class="fact"><h3>Governo estadual muda em janeiro</h3><p>Dr. Furlan venceu a eleição de 2026 e toma posse em 6 de janeiro de 2027. A agenda do novo governo em Brasília entra no radar desde a primeira semana.</p><p class="note" style="margin-top:8px"><a href="https://pt.wikipedia.org/wiki/Elei%C3%A7%C3%B5es_estaduais_no_Amap%C3%A1_em_2026" target="_blank" rel="noopener">Fonte: Wikipédia, eleições no Amapá em 2026</a></p></div>
+    <div class="fact"><h3>Governo estadual muda em janeiro</h3><p>Dr. Furlan venceu a eleição de 2026 e toma posse em 6 de janeiro de 2027. A agenda do novo governo em Brasília entra no radar desde a primeira semana.</p><p class="note" style="margin-top:8px">Fontes: <a href="https://agenciabrasil.ebc.com.br/politica/noticia/2026-10/dr-furlan-e-eleito-governador-do-amapa-no-primeiro-turno" target="_blank" rel="noopener">Agência Brasil</a> e <a href="https://www.nsctotal.com.br/politica/dr-furlan-eleito-governador-amapa-2026" target="_blank" rel="noopener">NSC Total</a></p></div>
     <div class="fact"><div class="big">R$ 48 mi</div><p style="margin-top:6px">de FPM para Macapá no primeiro decêndio de dezembro. <a class="note" href="https://brasil61.com/n/macapa-recebera-cerca-de-r-48-milhoes-do-fpm-neste-decendio-fpmu260137.amp" target="_blank" rel="noopener">Brasil 61</a></p></div>
   </div>
 </div></section>
@@ -896,23 +906,27 @@ const dt=s=>{const[y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d)};
 const longDate=s=>{const d=dt(s);return `${DIAS[d.getDay()]}, ${d.getDate()} de ${MESES[d.getMonth()]} de ${d.getFullYear()}`};
 const shortDate=s=>{const d=dt(s);return `${DIAS[d.getDay()].replace('-feira','')}, ${String(d.getDate()).padStart(2,'0')}/${String(d.getMonth()+1).padStart(2,'0')}`};
 const color=s=>`var(--${SELO[s]||'pl'})`;
-const one=p=>`*${p.selo.toUpperCase()}* · ${p.titulo}\n${p.texto}\nFonte: ${p.fonte_url}`;
-const whole=f=>`*MARCO ZERO · ${(f.edicao&&f.edicao.titulo)||'Pílulas do dia'}*\n${shortDate(f.data)}/${f.data.slice(0,4)}\n\n${f.pilulas.map(one).join('\n\n')}\n\nLeia no site: ${diaUrl(f.data)}`;
+const one=(p,d)=>`*${p.selo.toUpperCase()}* · ${p.titulo}\n${p.texto}\n${d?pilUrl(p,d)+'\n':''}Fonte: ${p.fonte_url}`;
+// mesma regra da função slug() em automacao/fechamento.py: se mudar uma, mude a outra
+const sem=t=>String(t).toLowerCase().normalize('NFD').replace(/\p{M}/gu,'');
+const slug=t=>sem(t).replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,'').slice(0,70).replace(/-+$/,'');
+const pilUrl=(p,d)=>base()+'pilula/'+d+'-'+slug(p.titulo)+'.html';
+const whole=f=>`*MARCO ZERO · ${(f.edicao&&f.edicao.titulo)||'Pílulas do dia'}*\n${shortDate(f.data)}/${f.data.slice(0,4)}\nLeia no site: ${diaUrl(f.data)}\n\n${f.pilulas.map(p=>one(p)).join('\n\n')}`;
 const wa=t=>'https://wa.me/?text='+encodeURIComponent(t);
 // tudo o que você preenche fica em data/config.json
 let CFG={pix:{},redes:{},adsense:{}};
 const base=()=>CFG.site_url?CFG.site_url.replace(/\/?$/,'/'):location.href.replace(/[#?].*$/,'').replace(/[^/]*$/,'');
 const diaUrl=d=>base()+'dia/'+d+'.html';
 const host=()=>{try{return CFG.site_url?new URL(CFG.site_url).host.replace(/^www\./,''):'marcozero.com.br'}catch(e){return 'marcozero.com.br'}};
-const curto=(p,d)=>`${p.titulo}\n\n${diaUrl(d)}`;
+const curto=(p,d)=>`${p.titulo}\n\n${pilUrl(p,d)}`;
 const xUrl=(p,d)=>'https://x.com/intent/post?text='+encodeURIComponent(curto(p,d));
 const bsUrl=(p,d)=>'https://bsky.app/intent/compose?text='+encodeURIComponent(curto(p,d));
 let F=[],D=[];const store={};
 const PILL={};
-function pillHTML(p,key,data,showDate){store[key]=one(p);PILL[key]={p,data};return `<div class="pill">
+function pillHTML(p,key,data,showDate){store[key]=one(p,data);PILL[key]={p,data};return `<div class="pill">
   <div><span class="sel" style="color:${color(p.selo)}">${esc(p.selo)}</span>${data===HOJE?'<span class="novo">Novo</span>':''}</div>
-  <div><h3>${esc(p.titulo)}</h3><p>${esc(p.texto)}</p>${showDate&&p.simples?`<details class="simp"><summary>Notícia simplificada</summary><p>${esc(p.simples)}</p></details>`:''}<div class="src">${showDate?esc(shortDate(data))+' · ':''}Fonte: <a href="${esc(p.fonte_url)}" target="_blank" rel="noopener">${esc(p.fonte_nome)}</a></div></div>
-  <div class="mini"><a class="wa" href="${esc(wa(one(p)))}" target="_blank" rel="noopener" aria-label="Enviar esta pílula no WhatsApp"><svg width="15" height="15"><use href="#i-zap"/></svg>WhatsApp</a><button class="st" type="button" data-status="${key}" aria-label="Criar imagem para o Status"><span class="dot"></span>Status</button><details class="mais"><summary aria-label="Mais opções para compartilhar" title="Mais opções"><svg width="18" height="18" viewBox="0 0 24 24"><circle cx="5" cy="12" r="2" fill="currentColor"/><circle cx="12" cy="12" r="2" fill="currentColor"/><circle cx="19" cy="12" r="2" fill="currentColor"/></svg></summary><div class="menu"><button type="button" data-insta="${key}"><span class="ic ig"><svg><use href="#i-ig"/></svg></span>Instagram</button><a href="${esc(xUrl(p,data))}" target="_blank" rel="noopener"><span class="ic xx"><svg><use href="#i-x"/></svg></span>X</a><a href="${esc(bsUrl(p,data))}" target="_blank" rel="noopener"><span class="ic bs"><svg><use href="#i-bsky"/></svg></span>Bluesky</a><button type="button" data-copy="${key}"><span class="ic cp"><svg><use href="#i-copia"/></svg></span>Copiar texto</button></div></details></div></div>`}
+  <div><h3><a class="plink" href="${esc(pilUrl(p,data))}">${esc(p.titulo)}</a></h3><p>${esc(p.texto)}</p>${showDate&&p.simples?`<details class="simp"><summary>Notícia simplificada</summary><p>${esc(p.simples)}</p></details>`:''}<div class="src">${showDate?esc(shortDate(data))+' · ':''}Fonte: <a href="${esc(p.fonte_url)}" target="_blank" rel="noopener">${esc(p.fonte_nome)}</a></div></div>
+  <div class="mini"><a class="wa" href="${esc(wa(one(p,data)))}" target="_blank" rel="noopener" aria-label="Enviar esta pílula no WhatsApp"><svg width="15" height="15"><use href="#i-zap"/></svg>WhatsApp</a><button class="st" type="button" data-status="${key}" aria-label="Criar imagem para o Status"><span class="dot"></span>Status</button><details class="mais"><summary aria-label="Mais opções para compartilhar" title="Mais opções"><svg width="18" height="18" viewBox="0 0 24 24"><circle cx="5" cy="12" r="2" fill="currentColor"/><circle cx="12" cy="12" r="2" fill="currentColor"/><circle cx="19" cy="12" r="2" fill="currentColor"/></svg></summary><div class="menu"><button type="button" data-insta="${key}"><span class="ic ig"><svg><use href="#i-ig"/></svg></span>Instagram</button><a href="${esc(xUrl(p,data))}" target="_blank" rel="noopener"><span class="ic xx"><svg><use href="#i-x"/></svg></span>X</a><a href="${esc(bsUrl(p,data))}" target="_blank" rel="noopener"><span class="ic bs"><svg><use href="#i-bsky"/></svg></span>Bluesky</a><button type="button" data-copy="${key}"><span class="ic cp"><svg><use href="#i-copia"/></svg></span>Copiar texto</button></div></details></div></div>`}
 let BANC=null;
 const reais=v=>Number(v).toLocaleString('pt-BR',{style:'currency',currency:'BRL',maximumFractionDigits:0});
 const reaisCurto=v=>v>=1e6?'R$ '+(v/1e6).toLocaleString('pt-BR',{minimumFractionDigits:1,maximumFractionDigits:1})+' mi':'R$ '+Math.round(v/1e3)+' mil';
@@ -945,23 +959,25 @@ function hoje(f){
   const p=f.pilulas[0];if(!p){el.innerHTML='';return}el.className='hoje';
   el.innerHTML=`<div class="tag"><span>Hoje no Marco Zero</span>${f.data===HOJE?'<span class="novo">Novo</span>':''}</div>
   <div><span class="sel" style="color:${color(p.selo)}">${esc(p.selo)}</span></div>
-  <h2><a href="${esc(dia)}#p1">${esc(p.titulo)}</a></h2><p class="t">${esc(p.texto)}</p>
-  <div class="acts"><a class="btn sun" href="${esc(dia)}#p1">Ler</a><a class="btn wa" href="${esc(wa(one(p)))}" target="_blank" rel="noopener">Enviar no WhatsApp</a></div>
-  ${f.pilulas.length>1?`<ul>${f.pilulas.slice(1,3).map((q,i)=>`<li><a href="${esc(dia)}#p${i+2}"><span class="sel" style="color:${color(q.selo)}">${esc(q.selo)}</span><b>${esc(q.titulo)}</b></a></li>`).join('')}</ul>`:''}`;
+  <h2><a href="${esc(pilUrl(p,f.data))}">${esc(p.titulo)}</a></h2><p class="t">${esc(p.texto)}</p>
+  <div class="acts"><a class="btn sun" href="${esc(pilUrl(p,f.data))}">Ler</a><a class="btn wa" href="${esc(wa(one(p,f.data)))}" target="_blank" rel="noopener">Enviar no WhatsApp</a></div>
+  ${f.pilulas.length>1?`<ul>${f.pilulas.slice(1,3).map(q=>`<li><a href="${esc(pilUrl(q,f.data))}"><span class="sel" style="color:${color(q.selo)}">${esc(q.selo)}</span><b>${esc(q.titulo)}</b></a></li>`).join('')}</ul>`:''}`;
 }
 let hSel='Todos';
 function ultimas(){
   const f=F[0];if(!f)return;
   const selos=['Todos',...new Set(f.pilulas.map(p=>p.selo))];
   $('hFilters').innerHTML=selos.length>2?selos.map(x=>`<button type="button" data-hs="${esc(x)}" aria-pressed="${x===hSel}">${esc(x)}</button>`).join(''):'';
-  const ps=f.pilulas.map((p,i)=>[p,i]).filter(([p])=>hSel==='Todos'||p.selo===hSel);
+  let ps=f.pilulas.map((p,i)=>[p,i]).filter(([p])=>hSel==='Todos'||p.selo===hSel);const total=ps.length;
+  // dia cheio: mostra 5, sem repetir as 3 da Seleção da manhã, que já estão logo acima
+  if(hSel==='Todos'&&total>5){const jaVistas=new Set(manhaIdx(f));const resto=ps.filter(([,i])=>!jaVistas.has(i));ps=(resto.length>=5?resto:ps).slice(0,5)}
   const r=CFG.redes||{};const canal=r.canal_whatsapp;
-  const segue=`<div class="segue"><div><h3>Receba o Marco Zero</h3><p>${canal?'As pílulas no seu WhatsApp e o resumo da semana toda sexta no e-mail.':'O resumo da semana, toda sexta no seu e-mail. Cinco minutos de leitura.'}</p></div><div class="acts">${canal?`<a class="btn wa" href="${esc(canal)}" target="_blank" rel="noopener">Seguir o canal no WhatsApp</a>`:''}<div><form class="form" data-form><input type="email" required placeholder="seu@email.com" aria-label="Seu e-mail"><button type="submit">Assinar a newsletter</button></form><div class="msg" role="status"></div></div></div></div>`;
-  $('lastPills').innerHTML=ps.map(([p,i],n)=>pillHTML(p,'h'+i,f.data)+(n===2&&hSel==='Todos'?segue:'')).join('')+(ps.length<3&&hSel==='Todos'?segue:'');
+  const segue=canal?`<div class="segue"><div><h3>Receba no seu WhatsApp</h3><p>As pílulas do dia no canal do Marco Zero. É de graça, e ninguém vê o seu número.</p></div><div class="acts"><a class="btn wa" href="${esc(canal)}" target="_blank" rel="noopener">Seguir o canal</a></div></div>`:'';
+  $('lastPills').innerHTML=ps.map(([p,i],n)=>pillHTML(p,'h'+i,f.data)+(n===2&&hSel==='Todos'?segue:'')).join('')+(ps.length<3&&hSel==='Todos'?segue:'')+(total>ps.length?`<div class="vertodas"><a class="btn sun" href="#compartilhar">Ver todas as ${total} pílulas</a></div>`:'');
 }
 function home(){
   const f=F[0];if(!f)return;
-  $('mList').innerHTML=manhaIdx(f).map((i,n)=>{const p=f.pilulas[i];return `<li class="${p.selo==='Amapá'?'ap':''}"><span class="n">${n+1}</span><div><span class="selo">${esc(p.selo)}</span><a href="${esc(diaUrl(f.data))}#p${i+1}">${esc(p.titulo)}</a></div></li>`}).join('');
+  $('mList').innerHTML=manhaIdx(f).map((i,n)=>{const p=f.pilulas[i];return `<li class="${p.selo==='Amapá'?'ap':''}"><span class="n">${n+1}</span><div><span class="selo">${esc(p.selo)}</span><a href="${esc(pilUrl(p,f.data))}">${esc(p.titulo)}</a></div></li>`}).join('');
   const dm=diaManha(f);$('mDesc').textContent=longDate(isoD(dm));
   const ag=f.agenda||[];$('mAgenda').innerHTML=ag.length?ag.map(x=>`<li>${x.hora?`<b style="display:inline;font-size:inherit;letter-spacing:0;text-transform:none">${esc(x.hora)}</b> · `:''}${esc(x.texto)}</li>`).join(''):`<li>${esc(notaAgenda(dm))}</li>`;
   if(f.carrossel){const u='carrossel/'+f.data+'-bom-dia.png';$('mImg').href=u;$('mImg').setAttribute('download','marco-zero-bom-dia-'+isoD(dm)+'.png');$('mImg').hidden=false;$('mStory').href=u;$('mStoryImg').src=u;$('mStory').hidden=false}
@@ -982,14 +998,17 @@ function justica(){
     $('j'+c).innerHTML=list.length?list.map((x,i)=>pillHTML(x.p,'j'+c+i,x.data,true)).join(''):'<p class="muted">Nenhuma pílula ainda.</p>';
   }
 }
-let sel='Todos';
+let sel='Todos',termo='';
+const bate=p=>{if(!termo)return true;const t=sem([p.selo,p.titulo,p.texto,p.simples||'',p.fonte_nome].join(' '));return termo.split(/\s+/).every(w=>t.includes(w))};
+$('busca').addEventListener('input',e=>{termo=sem(e.target.value).trim();archive()});
 function archive(){
   const selos=['Todos',...new Set(F.flatMap(f=>f.pilulas.map(p=>p.selo)))];
   $('filters').innerHTML=selos.map(s=>`<button type="button" data-s="${esc(s)}" aria-pressed="${s===sel}">${esc(s)}</button>`).join('');
-  $('archive').innerHTML=F.map((f,di)=>{const ps=f.pilulas.filter(p=>sel==='Todos'||p.selo===sel);if(!ps.length)return'';store['d'+di]=whole(f);
+  let n=0;$('archive').innerHTML=F.map((f,di)=>{const ps=f.pilulas.filter(p=>(sel==='Todos'||p.selo===sel)&&bate(p));if(!ps.length)return'';n+=ps.length;store['d'+di]=whole(f);
     return `<div class="day"><div class="head"><div><h2>${esc((f.edicao&&f.edicao.titulo?f.edicao.titulo+' · ':'')+longDate(f.data))}</h2><div class="muted">${f.pilulas.length} pílulas</div></div>
     <div style="display:flex;gap:8px;flex-wrap:wrap"><a class="btn wa" href="${esc(wa(whole(f)))}" target="_blank" rel="noopener">Enviar o dia</a><a class="btn" href="${esc(diaUrl(f.data))}">Página do dia</a><button class="btn" type="button" data-copy="d${di}">Copiar o dia</button>${f.carrossel?`<a class="btn" href="carrossel/${esc(f.data)}.zip" download>Imagens p/ Instagram</a>`:''}</div></div>
-    ${f.editorial&&sel==='Todos'?edHTML(f,'e'+di):''}<div class="pills">${ps.map((p,i)=>pillHTML(p,'a'+di+'-'+i,f.data)).join('')}</div></div>`}).join('');
+    ${f.editorial&&sel==='Todos'&&!termo?edHTML(f,'e'+di):''}<div class="pills">${ps.map((p,i)=>pillHTML(p,'a'+di+'-'+i,f.data)).join('')}</div></div>`}).join('');
+  const m=$('buscaMsg');m.hidden=!termo;m.textContent=n?`${n} ${n===1?'notícia encontrada':'notícias encontradas'}`:'Nenhuma notícia encontrada. Tente outra palavra ou escolha “Todos” nos assuntos.';
 }
 
 // ---------- editorial do mês ----------

@@ -309,6 +309,53 @@ def bom_dia(f: dict, cfg: dict) -> Image.Image:
     return im
 
 
+# ------------------------------------------------ cartões do link (WhatsApp, X, Google)
+OW, OH = 1200, 630
+
+
+def _base_cartao(cfg: dict):
+    im = Image.new("RGB", (OW, OH), VERDE)
+    d = ImageDraw.Draw(im)
+    marca(d, 64, 52)
+    d.rectangle((0, OH - 96, OW, OH - 88), fill=SOL)
+    d.text((64, OH - 66), host(cfg), font=fonte("semi", 32), fill="#ffffff")
+    return im, d
+
+
+def cartao_pilula(p: dict, cfg: dict) -> Image.Image:
+    """Imagem que aparece quando alguém manda o link de uma pílula."""
+    im, d = _base_cartao(cfg)
+    fs = fonte("semi", 32)
+    selo = p["selo"].upper()
+    w = largura(selo, fs) + 44
+    d.rounded_rectangle((64, 132, 64 + w, 188), radius=28, fill=SELO_CLARO.get(p["selo"], SOL))
+    d.text((86, 140), selo, font=fs, fill=TINTA)
+    ft, linhas, lh = caber(p["titulo"], "black", 88, 48, OW - 128, 310, 1.06)
+    escrever(d, (64, 212), linhas, ft, lh, "#ffffff")
+    return im
+
+
+def cartao_dia(f: dict, cfg: dict) -> Image.Image:
+    """Imagem que aparece quando alguém manda o link da página do dia."""
+    im, d = _base_cartao(cfg)
+    esp = f.get("edicao") or {}
+    l1, l2 = data_longa(f["data"])
+    d.text((64, 128), (esp.get("rotulo") or "Pílulas do dia").upper(), font=fonte("semi", 30), fill=SOL)
+    ft, linhas, lh = caber(esp.get("titulo") or f"{l1} {l2}", "black", 84, 48, OW - 128, 170, 1.04)
+    y = escrever(d, (64, 168), linhas, ft, lh, "#ffffff") + 26
+    fi = fonte("semi", 32)
+    for i in _idx_manha(f):
+        p = f["pilulas"][i]
+        ls = quebrar(p["titulo"], fi, OW - 128 - 40)
+        t = ls[0] + ("…" if len(ls) > 1 else "")
+        if y + 44 > OH - 104:
+            break
+        d.ellipse((64, y + 12, 82, y + 30), fill=SELO_CLARO.get(p["selo"], SOL))
+        d.text((100, y), t, font=fi, fill="#ffffff")
+        y += 50
+    return im
+
+
 def gerar(f: dict, cfg: dict | None = None, raiz: Path = RAIZ) -> int:
     """Gera as imagens do dia `f` e devolve quantas foram feitas."""
     cfg = cfg or {}
