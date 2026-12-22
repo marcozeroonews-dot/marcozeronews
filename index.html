@@ -925,7 +925,7 @@ const one=(p,d)=>`*${p.selo.toUpperCase()}* · ${p.titulo}\n${p.texto}\n${d?pilU
 const sem=t=>String(t).toLowerCase().normalize('NFD').replace(/\p{M}/gu,'');
 const slug=t=>sem(t).replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,'').slice(0,70).replace(/-+$/,'');
 const pilUrl=(p,d)=>base()+'pilula/'+d+'-'+slug(p.titulo)+'.html';
-const whole=f=>`*MARCO ZERO · ${(f.edicao&&f.edicao.titulo)||'Pílulas do dia'}*\n${shortDate(f.data)}/${f.data.slice(0,4)}\nLeia no site: ${diaUrl(f.data)}\n\n${f.pilulas.map(p=>one(p)).join('\n\n')}`;
+const whole=f=>`*MARCO ZERO · ${(f.edicao&&f.edicao.titulo)||'Pílulas do dia'}*\n${shortDate(f.data)}/${f.data.slice(0,4)}\nLeia no site: ${diaUrl(f.data)}\n\n${f.pilulas.slice(0,f.frente||undefined).map(p=>one(p)).join('\n\n')}`;
 const wa=t=>'https://wa.me/?text='+encodeURIComponent(t);
 // tudo o que você preenche fica em data/config.json
 let CFG={pix:{},redes:{},adsense:{}};

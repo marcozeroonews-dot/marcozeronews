@@ -361,6 +361,8 @@ def cartao_dia(f: dict, cfg: dict) -> Image.Image:
 def gerar(f: dict, cfg: dict | None = None, raiz: Path = RAIZ) -> int:
     """Gera as imagens do dia `f` e devolve quantas foram feitas."""
     cfg = cfg or {}
+    if f.get("frente"):
+        f = {**f, "pilulas": f["pilulas"][: f["frente"]]}
     pilulas = f["pilulas"]
     total = len(pilulas) + 2
     pasta = raiz / "carrossel" / f["data"]

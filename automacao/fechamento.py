@@ -820,6 +820,12 @@ def cmd_aprovar(a) -> None:
         aviso(f"carrossel não gerado ({e})")
         f.pop("carrossel", None)
     antigo = next((x for x in todos if x["data"] == f["data"]), None)
+    if antigo and f.pop("no_topo", False):
+        # pílulas da noite num dia que já tem edição: as novas abrem o dia e as antigas ficam logo abaixo
+        vistos = {p["titulo"] for p in f["pilulas"]}
+        f["frente"] = len(f["pilulas"])  # só estas vão no texto "enviar o dia" e no carrossel
+        f["pilulas"] = f["pilulas"] + [p for p in antigo["pilulas"] if p["titulo"] not in vistos]
+        antigo = None
     if antigo and (antigo.get("edicao") or f.get("edicao")) and not (antigo.get("edicao") and f.get("edicao")):
         # edição especial e pílulas comuns no mesmo dia: junta as duas, a edição primeiro
         esp, comum = (f, antigo) if f.get("edicao") else (antigo, f)
@@ -831,6 +837,7 @@ def cmd_aprovar(a) -> None:
             f["carrossel"] = carrossel.gerar(f, config())
         except Exception:  # noqa: BLE001
             pass
+    f.pop("no_topo", None)
     todos = [x for x in todos if x["data"] != f["data"]] + [f]
     todos.sort(key=lambda x: x["data"], reverse=True)
     destino.write_text(json.dumps(todos, ensure_ascii=False, indent=2), encoding="utf-8")

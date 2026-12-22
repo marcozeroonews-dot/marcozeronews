@@ -3,12 +3,32 @@
   "status": "rascunho",
   "pilulas": [
     {
-      "selo": "STF",
-      "titulo": "Moraes reduz pena de mais 50 condenados do 8 de janeiro",
-      "texto": "A decisão foi publicada nesta terça (22) e aplica a Lei da Dosimetria (Lei 15.402/2026). Já são 220 condenados com pena revisada para baixo por Moraes. A análise prioriza os presos e quem tem as menores penas.",
-      "simples": "O STF está recalculando as penas de quem foi condenado pelos ataques de 8 de janeiro de 2023, usando uma lei nova sobre como calcular a pena. Nesta terça, o ministro Moraes diminuiu a pena de mais 50 pessoas. Com isso, são 220 casos revisados, começando pelos presos e pelas penas menores.",
-      "fonte_nome": "Agência Brasil",
-      "fonte_url": "https://agenciabrasil.ebc.com.br/politica/noticia/2026-12/moraes-reduz-pena-de-mais-50-condenados-por-tentativa-de-golpe"
+      "selo": "Economia",
+      "titulo": "Trabuco quer Santoro e Salto na equipe da Fazenda",
+      "texto": "Segundo a Folha, o futuro ministro quer George Santoro, hoje nos Transportes, como número dois da pasta. Felipe Salto iria para o Tesouro e Samuel Pessôa, para a Política Econômica. Os nomes ainda passam por Lula.",
+      "fonte_nome": "Brasil 247, com informações da Folha",
+      "fonte_url": "https://www.brasil247.com/economia/trabuco-discutira-com-lula-tres-nomes-para-integrar-a-equipe-economica-da-fazenda/"
+    },
+    {
+      "selo": "Planalto",
+      "titulo": "Quem fica e quem chega: os 8 ministros já anunciados",
+      "texto": "Ficam Alexandre Padilha (Saúde), Luiz Marinho (Trabalho), Esther Dweck (Gestão) e Margareth Menezes (Cultura). Os novos nomes são Luiz Carlos Trabuco (Fazenda), Geraldo Alckmin (Segurança Pública), Márcio Elias Rosa (Defesa) e Audo Faleiro (Relações Exteriores). A posse é em 5 de janeiro.",
+      "fonte_nome": "NSC Total",
+      "fonte_url": "https://www.nsctotal.com.br/politica/lula-define-oito-ministros-e-outras-31-pastas-estao-sem-nome-escolhido-a-nove-dias-de-acabar-o-ano"
+    },
+    {
+      "selo": "Planalto",
+      "titulo": "Moretti, Marina e Boulos devem continuar no governo",
+      "texto": "Aliados de Lula dão como provável a permanência de Bruno Moretti no Planejamento, Marina Silva no Meio Ambiente e Guilherme Boulos na Secretaria-Geral. Nenhum dos três foi anunciado oficialmente até agora.",
+      "fonte_nome": "ND Mais, com informações de O Globo",
+      "fonte_url": "https://ndmais.com.br/politica/lula-anuncia-ministros-2027-data-confirmados/"
+    },
+    {
+      "selo": "Planalto",
+      "titulo": "MDB acerta três ministérios com Lula",
+      "texto": "Isnaldo Bulhões vai para as Relações Institucionais, Renan Filho para os Transportes e Jader Filho para as Comunicações. O senador Marcelo Castro será líder do governo no Congresso. Quem confirmou foi o presidente do MDB, Baleia Rossi. Falta o anúncio oficial do Planalto.",
+      "fonte_nome": "BP Money",
+      "fonte_url": "https://bpmoney.com.br/politica/mdb-tres-ministerios-quarto-mandato-lula-isnaldo-jader-renan-filho/"
     },
     {
       "selo": "Planalto",
@@ -18,26 +38,60 @@
       "fonte_url": "https://agenciabrasil.ebc.com.br/politica/noticia/2026-12/ministro-defende-frente-ampla-com-lealdade-lula-no-congresso"
     },
     {
+      "selo": "Saúde",
+      "titulo": "Mpox: novos casos desaceleram nos estados mais afetados",
+      "texto": "O Brasil soma 3.379 casos e cinco mortes em 2026. Nas últimas dez semanas, o ritmo caiu onde havia mais casos, mas subiu um pouco em estados do Nordeste e do Centro-Oeste e no Rio Grande do Sul. Mais de 72 mil doses da vacina já foram aplicadas.",
+      "fonte_nome": "Agência Brasil",
+      "fonte_url": "https://agenciabrasil.ebc.com.br/saude/noticia/2026-12/brasil-com-3379-casos-de--mpox-em-2026-brasil-reforca-importancia-vacinacao"
+    },
+    {
+      "selo": "Amapá",
+      "titulo": "Amapá confirma o primeiro caso de mpox de 2026",
+      "texto": "A confirmação saiu no domingo (20). O paciente, de 28 anos, está internado em área isolada no Hospital de Emergências de Macapá, e quem teve contato com ele será monitorado. Ferida na pele com febre ou íngua? Procure uma unidade de saúde.",
+      "fonte_nome": "Seles Nafes",
+      "fonte_url": "https://selesnafes.com/2026/12/paciente-isolado-no-he-e-confirmado-com-mpox/"
+    },
+    {
+      "selo": "Amapá",
+      "titulo": "Os secretários que Dr. Furlan já anunciou",
+      "texto": "Casa Civil: Diego Santos. Saúde: Érica Aymoré. Fazenda: Leila Gomes. Planejamento: Ivo Melo. Administração: Mayla Carvalho. Segurança: delegado Estéfano Santos. Assistência Social: Pedro Filé. Trabalho: Adriano Costa. Transportes: Cássio Cruz. Cidades: Helson Freitas. Meio Ambiente: Valcir Marvulle. Desenvolvimento Rural: Binho Oliveira. Óleo, Gás e Energia: Rodrigo Vianna. Ciência e Tecnologia: Lana Patrícia. Cultura: Cristina Almeida. Turismo: Lidiane Pimentel. Desporto e Lazer: Bruno Igreja. Comunicação: Marciane Costa. Mulheres: Alessandra Mourão. Direitos Humanos: Raimundo Azevedo Costa. Mobilização: Ronildo Nobre. Defesa Civil: coronel Ivanete Monteiro. Representação em Brasília: Professora Goreth.",
+      "fonte_nome": "Diário do Amapá e anúncios de Furlan até 21/12",
+      "fonte_url": "https://www.diariodoamapa.com.br/cadernos/politica/dr-furlan-anuncia-lana-patricia-para-comandar-secretaria-de-ciencia-e-tecnologia-do-amapa/"
+    },
+    {
+      "selo": "Amapá",
+      "titulo": "Quem vai comandar os órgãos do estado com Furlan",
+      "texto": "Procuradoria-Geral: Julhiano Avelar. Controladoria: Pedro Paulo Costa. Polícia Civil: Fábio Araújo. Bombeiros: coronel Mateus Picanço. Iapen: Adilson Galvão. Detran: Jeandry Sá de Mendonça. Caesa: Caio Miranda. Amprev: Luciany Amaral. Junta Comercial: Francisco Barriga Neto. Hemoap: Liliane Albuquerque. Amapá Terras: Diogo Grunho. Rurap: Alan Cavalcante. Iepa: Nelson Souza. Ipem: Márcio Lima. A posse do governo é em 6 de janeiro.",
+      "fonte_nome": "Diário do Amapá e anúncios de Furlan até 21/12",
+      "fonte_url": "https://www.diariodoamapa.com.br/cadernos/politica/furlan-anuncia-policial-penal-de-carreira-adilson-galvao-para-comandar-iapen/"
+    },
+    {
+      "selo": "Amapá",
+      "titulo": "Lula quer espaço para Randolfe no novo governo",
+      "texto": "Segundo a Folha, o presidente disse a aliados que o tema é prioridade. O senador do Amapá não se reelegeu e é um dos cotados para presidir a ApexBrasil, agência que promove as exportações do país. Ainda não há decisão.",
+      "fonte_nome": "Diário do Amapá, com informações da Folha",
+      "fonte_url": "https://www.diariodoamapa.com.br/cadernos/politica/lula-trata-como-prioridade-espaco-para-randolfe-no-novo-governo/"
+    },
+    {
+      "selo": "STF",
+      "titulo": "Moraes reduz pena de mais 50 condenados do 8 de janeiro",
+      "texto": "A decisão foi publicada nesta terça (22) e aplica a Lei da Dosimetria (Lei 15.402/2026). Já são 220 condenados com pena revisada para baixo por Moraes. A análise prioriza os presos e quem tem as menores penas.",
+      "simples": "O STF está recalculando as penas de quem foi condenado pelos ataques de 8 de janeiro de 2023, usando uma lei nova sobre como calcular a pena. Nesta terça, o ministro Moraes diminuiu a pena de mais 50 pessoas. Com isso, são 220 casos revisados, começando pelos presos e pelas penas menores.",
+      "fonte_nome": "Agência Brasil",
+      "fonte_url": "https://agenciabrasil.ebc.com.br/politica/noticia/2026-12/moraes-reduz-pena-de-mais-50-condenados-por-tentativa-de-golpe"
+    },
+    {
       "selo": "Câmara",
       "titulo": "Recesso começa e Comissão Representativa assume o Congresso",
       "texto": "A partir de quarta (23) e até 1º de fevereiro de 2027, o colegiado cuida das urgências que não podem esperar. Tem 16 deputados e 7 senadores titulares, além de suplentes. A Câmara aprovou a lista de deputados na segunda (21).",
       "fonte_nome": "Agência Brasil",
       "fonte_url": "https://agenciabrasil.ebc.com.br/politica/noticia/2026-12/recesso-parlamentar-comeca-nesta-quarta-feira"
-    },
-    {
-      "selo": "STF",
-      "titulo": "Mendonça pede vista e suspende julgamento sobre decisões solo",
-      "texto": "O STF discute os limites das decisões monocráticas, tomadas por um só ministro. Gilmar Mendes já votou contra a prática de suspender ou modificar individualmente decisões de colegas. O julgamento fica suspenso por até 90 dias, contados a partir de 1º de fevereiro.",
-      "simples": "O STF julga se um único ministro pode tomar certas decisões sem consultar os demais. O ministro André Mendonça pediu mais tempo para votar. O julgamento volta depois do recesso, em até 90 dias contados de 1º de fevereiro.",
-      "fonte_nome": "Agência Brasil",
-      "fonte_url": "https://agenciabrasil.ebc.com.br/justica/noticia/2026-12/andre-mendonca-suspende-julgamento-de-decisoes-monocraticas"
-    },
-    {
-      "selo": "Planalto",
-      "titulo": "SouGov, app dos servidores federais, ganha nova identidade visual",
-      "texto": "A mudança de marca começa nesta terça (22) no aplicativo, sem interromper os serviços. Segundo o MGI, a nova identidade também distingue o SouGov do Gov.Br, que atende todos os cidadãos.",
-      "fonte_nome": "Agência Brasil",
-      "fonte_url": "https://agenciabrasil.ebc.com.br/geral/noticia/2026-12/identidade-visual-da-plataforma-sougov-passa-por-mudanca"
     }
+  ],
+  "no_topo": true,
+  "manha": [
+    0,
+    1,
+    7
   ]
 }
