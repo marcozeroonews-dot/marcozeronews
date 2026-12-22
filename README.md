@@ -219,3 +219,9 @@ Status e os Stories) com **3 coisas para saber hoje** e a caixa **Hoje em Brasí
   Sem agenda, aparece uma nota (recesso, fim de semana ou dia sem sessão).
 - Edição especial (com `"edicao"`) sai de manhã, então a seleção dela é do próprio dia; as pílulas da
   noite viram a seleção do dia seguinte.
+
+## Vídeo do dia
+
+A página inicial mostra o primeiro item de `data/videos.json`. Para trocar, ponha o vídeo
+(.mp4) e a capa (.jpg, 540×960) na pasta `video/` e acrescente um item no começo da lista.
+O link `/?v=id-do-video` abre o site com aquele vídeo pronto para tocar.

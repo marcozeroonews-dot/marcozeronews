@@ -208,6 +208,19 @@ a{color:inherit}button,input{font:inherit}
 
 <style>
 .vcomo{padding-block:26px}
+.vcomo .vgrid{display:grid;grid-template-columns:minmax(0,1fr);gap:18px;align-items:center}
+.vcomo .vgrid.com{grid-template-columns:minmax(0,1.45fr) minmax(0,1fr)}
+.vdia{display:grid;grid-template-columns:auto minmax(0,1fr);gap:clamp(18px,2.6vw,34px);align-items:center}
+.vdia[hidden]{display:none}
+.vdia .vcapa{position:relative;width:clamp(150px,17vw,214px);aspect-ratio:9/16;padding:0;border:0;border-radius:20px;overflow:hidden;background:#007a5e;cursor:pointer;box-shadow:0 14px 30px rgba(0,0,0,.18)}
+.vdia .vcapa img{width:100%;height:100%;object-fit:cover;display:block}
+.vdia .vcapa i{position:absolute;left:0;right:0;bottom:16px;margin:auto;width:58px;height:58px;border-radius:50%;background:#ffd23f;display:grid;place-items:center;box-shadow:0 6px 16px rgba(0,0,0,.3)}
+.vdia .vcapa i svg{width:24px;height:24px;margin-left:4px;fill:#121614}
+.vdia .kick3{font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:light-dark(#007a5e,#62d39a)}
+.vdia h2{font-size:clamp(24px,2.7vw,36px);margin:8px 0 10px}
+.vdia p{margin:0 0 6px}.vdia .acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+@media(max-width:860px){.vcomo .vgrid.com{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:460px){.vdia{grid-template-columns:132px minmax(0,1fr);gap:16px}.vdia .vcapa{width:132px}.vdia .acts .btn{width:100%}.vdia .vcapa i{width:48px;height:48px;bottom:12px}}
 .vcomo .vbtn{display:flex;align-items:center;gap:20px;width:100%;max-width:620px;padding:12px;border:1px solid var(--line);border-radius:20px;background:var(--tint);color:inherit;font:inherit;text-align:left;cursor:pointer}
 .vcomo .vbtn:hover{border-color:#007a5e}
 .vcomo .vth{position:relative;flex:none;width:84px;height:112px;border-radius:12px;overflow:hidden;background:#007a5e}
@@ -222,13 +235,24 @@ a{color:inherit}button,input{font:inherit}
 #vdlg button{display:block;margin:0 0 10px auto;min-height:44px;padding:0 18px;border:0;border-radius:999px;background:#fff;color:#121614;font:600 15px Inter,Arial,sans-serif;cursor:pointer}
 :root.leitura .vcomo{display:none!important}
 </style>
-<section class="vcomo band" aria-label="Vídeo: como usar o Marco Zero"><div class="wrap">
+<section class="vcomo band" aria-label="Vídeos do Marco Zero"><div class="wrap"><div class="vgrid" id="vgrid">
+  <div class="vdia" id="vdia" hidden></div>
   <button type="button" class="vbtn" id="vabre"><span class="vth"><img src="video/como-usar.jpg" alt="" width="540" height="960" loading="lazy"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3v18l16-9Z"/></svg></i></span><span class="vtx"><strong>Primeira vez aqui? Veja como usar</strong><span>Vídeo de 47 segundos, com legenda.</span></span></button>
-</div></section>
-<dialog id="vdlg" aria-label="Vídeo: como usar o Marco Zero"><button type="button" id="vfecha">Fechar</button><video src="video/como-usar.mp4" poster="video/como-usar.jpg" controls playsinline preload="none"></video></dialog>
+</div></div></section>
+<dialog id="vdlg" aria-label="Vídeo do Marco Zero"><button type="button" id="vfecha">Fechar</button><video src="video/como-usar.mp4" poster="video/como-usar.jpg" controls playsinline preload="none"></video></dialog>
 <script>
-(function(){var d=document.getElementById('vdlg'),v=d.querySelector('video');
-document.getElementById('vabre').onclick=function(){if(!d.showModal){location.href='video/como-usar.mp4';return}d.showModal();var p=v.play();if(p&&p.catch)p.catch(function(){})};
+(function(){var d=document.getElementById('vdlg'),v=d.querySelector('video'),$=function(i){return document.getElementById(i)};
+function abre(arq,capa,toca){if(!d.showModal){location.href=arq;return}if(v.getAttribute('src')!==arq){v.setAttribute('src',arq);v.poster=capa}d.showModal();if(toca){var p=v.play();if(p&&p.catch)p.catch(function(){})}}
+$('vabre').onclick=function(){abre('video/como-usar.mp4','video/como-usar.jpg',true)};
+/* Vídeo do dia: o primeiro item de data/videos.json. O link ?v=id já abre o vídeo. */
+fetch('data/videos.json').then(function(r){return r.ok?r.json():[]}).then(function(l){if(!l.length)return;
+var t=l[0],c=$('vdia'),e=function(x){var n=document.createElement('i');n.textContent=x;return n.innerHTML.replace(/"/g,'&quot;')};
+var link=location.origin+location.pathname+'?v='+encodeURIComponent(t.id);
+c.innerHTML='<button type="button" class="vcapa" aria-label="Assistir: '+e(t.titulo)+'"><img src="'+e(t.capa)+'" alt="" width="540" height="960"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3v18l16-9Z"/></svg></i></button><div><div class="kick3">'+(t.data===new Date().toLocaleDateString('en-CA',{timeZone:'America/Belem'})?'Vídeo do dia':'Último vídeo')+'</div><h2>'+e(t.titulo)+'</h2><p>'+e(t.texto)+'</p><p class="note">Vídeo de '+e(t.duracao)+', com legenda.</p><div class="acts"><button type="button" class="btn sun vver">Assistir</button><a class="btn wa" target="_blank" rel="noopener"><svg width="15" height="15"><use href="#i-zap"/></svg>Enviar no WhatsApp</a></div></div>';
+c.querySelector('a.wa').href='https://wa.me/?text='+encodeURIComponent('*'+t.titulo+'*\n'+t.texto+'\n\nAssista: '+link);
+var ver=function(){abre(t.arquivo,t.capa,true)};c.querySelector('.vcapa').onclick=ver;c.querySelector('.vver').onclick=ver;
+c.hidden=false;$('vgrid').classList.add('com');
+var q=new URLSearchParams(location.search).get('v'),x=l.filter(function(i){return i.id===q})[0];if(x)abre(x.arquivo,x.capa,false)}).catch(function(){});
 document.getElementById('vfecha').onclick=function(){d.close()};
 d.addEventListener('click',function(e){if(e.target===d)d.close()});
 d.addEventListener('close',function(){v.pause()})})();
