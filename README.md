@@ -68,7 +68,7 @@ as páginas dos dias, o `sitemap.xml`, o `robots.txt` e o `ads.txt`.
 | 18h–20h | você | abre o pedido no celular, edita o arquivo do rascunho se quiser, apaga os campos `"revisar"` conferidos e toca em **Merge** |
 | na hora | robô | publica o dia, gera a página do dia, o sitemap e a seleção da manhã; o Cloudflare Pages atualiza o site |
 | 21h–22h | você | no site: WhatsApp, Status, Instagram, X, Bluesky |
-| manhã | você | na página inicial, **Seleção da manhã › Enviar a seleção** |
+| manhã | você | na página inicial, **Bom dia, grupo! › Mandar no grupo** |
 | sexta | você | `python automacao/fechamento.py newsletter` e envio pelo serviço de e-mail |
 
 A seleção da manhã usa as três primeiras pílulas do dia. Para escolher outras,
@@ -206,10 +206,12 @@ Em `data/config.json`, preencha `trilha.spotify` com o link de uma playlist do S
 e em Cultura. Ele só carrega quando o leitor aperta **Tocar aqui**, para o site continuar leve.
 
 
-## Seleção da manhã ("Bom dia, Brasília")
+## "Bom dia, grupo!" e "Boa noite, grupo!"
+
+O bloco da página inicial troca sozinho: das 18h às 5h (horário de Belém) vira "Boa noite, grupo!". Os textos ficam em `SAUDA` (index.html) e `SAUDACAO` (automacao/carrossel.py). Há também a imagem `carrossel/AAAA-MM-DD-boa-noite.png`.
 
 Todo dia aprovado gera, além do carrossel, a imagem `carrossel/AAAA-MM-DD-bom-dia.png` (1080×1920, para o
-Status e os Stories) com **3 coisas para saber hoje** e a caixa **Hoje em Brasília**.
+Status e os Stories) com **3 notícias** e a caixa **Hoje em Brasília**.
 
 - Os 3 destaques vêm do campo `"manha"` do rascunho (posições das pílulas, começando em 0). Se nenhum for
   do Amapá e o dia tiver pílula do Amapá, a 3ª vaga vai para ela automaticamente.

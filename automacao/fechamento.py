@@ -482,7 +482,7 @@ def texto_manha(f: dict, cfg: dict) -> str:
     itens = []
     for n, i in enumerate(indices_manha(f), 1):
         p = f["pilulas"][i]
-        primeira = re.split(r"(?<=\.)\s", p["texto"], maxsplit=1)[0]
+        primeira = f"São {len(p['lista'])} nomes. Veja a lista no site." if p.get("lista") else re.split(r"(?<=\.)\s", p["texto"], maxsplit=1)[0]
         itens.append(f"{n}. *{p['titulo']}*\n{primeira}")
     link = f"\n\nTodas as pílulas: {base_url(cfg)}dia/{f['data']}.html" if base_url(cfg) else ""
     dia = DIAS_SEMANA[d.weekday()].replace("-feira", "")
@@ -492,7 +492,7 @@ def texto_manha(f: dict, cfg: dict) -> str:
         hoje = "\n\n*Hoje em Brasília*\n" + "\n".join(f"• {(x.get('hora') + ' · ') if x.get('hora') else ''}{x['texto']}" for x in ag)
     elif nota:
         hoje = f"\n\n*Hoje em Brasília*\n{nota}"
-    return (f"*Bom dia! ☀️ 3 coisas para saber hoje*\nMarco Zero · {dia}, {d.strftime('%d/%m')}\n\n"
+    return (f"*Bom dia, grupo!* ☀️☕\nPassa o café que as notícias já chegaram. São só 3, rapidinho.\n_Marco Zero · {dia}, {d.strftime('%d/%m')}_\n\n"
             + "\n\n".join(itens) + hoje + link)
 
 

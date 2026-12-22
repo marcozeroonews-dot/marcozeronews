@@ -296,9 +296,11 @@ d.addEventListener('close',function(){v.pause()})})();
 :root[data-theme=dark] .manha{background:linear-gradient(120deg,#3a3010,#4a3a0c);color:#fff3c4}
 @media(prefers-color-scheme:dark){:root:not([data-theme=light]) .manha{background:linear-gradient(120deg,#3a3010,#4a3a0c);color:#fff3c4}}
 .manha .wrap{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:clamp(20px,4vw,48px);align-items:center}
-.manha .kick2{display:flex;align-items:center;gap:10px;font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;opacity:.85}
-.manha .kick2 svg{width:30px;height:30px}
-.manha h2{font-size:clamp(28px,3.6vw,42px);margin:6px 0 4px}
+.manha h2{font-size:clamp(34px,4.6vw,56px);margin:0 0 6px;display:flex;align-items:center;gap:12px}
+.manha h2 svg{width:.95em;height:.95em;flex:none}.manha .g-lua,.manha.noite .g-sol{display:none}.manha.noite .g-lua{display:block}
+.manha .papo{font-size:clamp(17px,1.7vw,21px);font-weight:500;margin:0 0 6px;max-width:36ch}
+.manha.noite.noite.noite{background:linear-gradient(120deg,#101d3a,#24406e);color:#f3f6ff}
+.manha.noite .tres .n{background:#ffd23f;color:#121614}.manha.noite .hojeb.hojeb{background:rgba(255,255,255,.1)}
 .manha .dia{font-size:14px;opacity:.75;margin:0 0 14px}
 .tres{list-style:none;margin:0;padding:0;display:grid;gap:12px}
 .tres li{display:grid;grid-template-columns:44px minmax(0,1fr);gap:12px;align-items:start}
@@ -311,23 +313,23 @@ d.addEventListener('close',function(){v.pause()})})();
 .hojeb b{display:block;font-size:12px;letter-spacing:.08em;text-transform:uppercase;margin-bottom:6px}
 .hojeb ul{margin:0;padding:0;list-style:none;display:grid;gap:4px;font-size:15px}
 .manha .acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}
-.manha .btn:not(.wa){border-color:rgba(0,0,0,.2);color:inherit}
+.manha .btn:not(.wa){border-color:rgba(0,0,0,.2);color:inherit}.manha.noite .btn:not(.wa){border-color:rgba(255,255,255,.4)}
 .story{width:clamp(170px,17vw,230px);aspect-ratio:9/16;border-radius:22px;overflow:hidden;box-shadow:0 20px 40px rgba(0,0,0,.25);background:#007a5e;display:block}
 .story img{width:100%;height:100%;object-fit:cover;display:block}
 :root[data-theme=dark] .hojeb{background:rgba(255,255,255,.06)}
 @media(prefers-color-scheme:dark){:root:not([data-theme=light]) .hojeb{background:rgba(255,255,255,.06)}}
 @media(max-width:760px){.manha .wrap{grid-template-columns:minmax(0,1fr)}.story{display:none!important}}
 </style>
-<section class="manha band" aria-label="Seleção da manhã"><div class="wrap">
+<section class="manha band" id="grupo" aria-labelledby="mTit"><div class="wrap">
   <div>
-    <div class="kick2"><svg viewBox="0 0 80 80" aria-hidden="true"><g stroke="#f2a900" stroke-width="6" stroke-linecap="round"><path d="M40 4v10M40 66v10M4 40h10M66 40h10M14.5 14.5l7 7M58.5 58.5l7 7M14.5 65.5l7-7M58.5 21.5l7-7"/></g><circle cx="40" cy="40" r="17" fill="#ffd23f"/></svg>Bom dia, Brasília</div>
-    <h2>3 coisas para saber hoje</h2>
+    <h2><svg class="g-sol" viewBox="0 0 80 80" aria-hidden="true"><g stroke="#f2a900" stroke-width="6" stroke-linecap="round"><path d="M40 4v10M40 66v10M4 40h10M66 40h10M14.5 14.5l7 7M58.5 58.5l7 7M14.5 65.5l7-7M58.5 21.5l7-7"/></g><circle cx="40" cy="40" r="17" fill="#ffd23f"/></svg><svg class="g-lua" viewBox="0 0 80 80" aria-hidden="true"><path d="M52 8a33 33 0 1 0 20 46A29 29 0 0 1 52 8Z" fill="#ffd23f"/></svg><span id="mTit">Bom dia, grupo!</span></h2>
+    <p class="papo" id="mPapo">Passa o café que as notícias já chegaram. São só 3, rapidinho.</p>
     <p class="dia" id="mDesc"></p>
     <ol class="tres" id="mList"></ol>
-    <div class="hojeb"><b>Hoje em Brasília</b><ul id="mAgenda"></ul></div>
-    <div class="acts"><a class="btn wa" id="mWa" target="_blank" rel="noopener"><svg width="15" height="15"><use href="#i-zap"/></svg>Enviar a seleção</a><a class="btn" id="mImg" download hidden>Imagem para o Status</a><button class="btn" type="button" id="mCp">Copiar</button></div>
+    <div class="hojeb"><b id="mAgT">Hoje em Brasília</b><ul id="mAgenda"></ul></div>
+    <div class="acts"><a class="btn wa" id="mWa" target="_blank" rel="noopener"><svg width="15" height="15"><use href="#i-zap"/></svg>Mandar no grupo</a><a class="btn" id="mImg" download hidden>Imagem para o Status</a><button class="btn" type="button" id="mCp">Copiar</button></div>
   </div>
-  <a class="story" id="mStory" hidden target="_blank" rel="noopener" aria-label="Abrir a imagem da Seleção da manhã"><img id="mStoryImg" alt="Seleção da manhã em formato de Status"></a>
+  <a class="story" id="mStory" hidden target="_blank" rel="noopener" aria-label="Abrir a imagem para o Status"><img id="mStoryImg" alt="As 3 notícias em formato de Status"></a>
 </div></section>
 
 <style>
@@ -976,9 +978,17 @@ const diaManha=f=>{const d=dt(f.data);if(!f.edicao)d.setDate(d.getDate()+1);retu
 const isoD=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
 const recesso=d=>(d.getMonth()===11&&d.getDate()>=23)||d.getMonth()===0||(d.getMonth()===6&&d.getDate()>=18);
 const notaAgenda=d=>recesso(d)?'Congresso e STF em recesso. Os trabalhos voltam em fevereiro.':(d.getDay()===0||d.getDay()===6)?'Fim de semana, sem sessão no Congresso. Boa leitura!':'Sem sessão marcada no plenário. Acompanhe as pílulas da noite.';
-const manhaText=f=>{const d=diaManha(f);const ag=f.agenda||[];
-  const hoje=ag.length?'\n\n*Hoje em Brasília*\n'+ag.map(x=>'• '+(x.hora?x.hora+' · ':'')+x.texto).join('\n'):'\n\n*Hoje em Brasília*\n'+notaAgenda(d);
-  return `*Bom dia! ☀️ 3 coisas para saber hoje*\nMarco Zero · ${shortDate(isoD(d)).toLowerCase()}\n\n${manhaIdx(f).map((i,n)=>`${n+1}. *${f.pilulas[i].titulo}*\n${f.pilulas[i].texto.split(/(?<=\.)\s/)[0]}`).join('\n\n')}${hoje}\n\nTodas as pílulas: ${diaUrl(f.data)}`};
+// das 18h às 5h (horário de Belém) o "Bom dia, grupo!" vira "Boa noite, grupo!", sozinho, todo dia
+const horaBelem=()=>+new Date().toLocaleString('en-US',{timeZone:'America/Belem',hour:'numeric',hourCycle:'h23'});
+const ehNoite=()=>{const x=horaBelem();return x>=18||x<5};
+const SAUDA={dia:{t:'Bom dia, grupo!',e:'☀️☕',p:'Passa o café que as notícias já chegaram. São só 3, rapidinho.'},
+  noite:{t:'Boa noite, grupo!',e:'🌙',p:'Antes de dormir, 3 notícias pra você não ficar por fora.'}};
+const sauda=()=>SAUDA[ehNoite()?'noite':'dia'];
+const agTit=f=>{const a=isoD(diaManha(f)),h=dt(HOJE);h.setDate(h.getDate()+1);return a===isoD(h)?'Amanhã em Brasília':'Hoje em Brasília'};
+const diaGrupo=f=>{const a=isoD(diaManha(f));return a>HOJE?HOJE:ehNoite()?HOJE:a};
+const manhaText=f=>{const ag=f.agenda||[],s=sauda();
+  const hoje='\n\n*'+agTit(f)+'*\n'+(ag.length?ag.map(x=>'• '+(x.hora?x.hora+' · ':'')+x.texto).join('\n'):notaAgenda(diaManha(f)));
+  return `*${s.t}* ${s.e}\n${s.p}\n_Marco Zero · ${shortDate(diaGrupo(f)).toLowerCase()}_\n\n${manhaIdx(f).map((i,n)=>{const p=f.pilulas[i];return `${n+1}. *${p.titulo}*\n${p.lista?'São '+p.lista.length+' nomes. Veja a lista: '+pilUrl(p,f.data):p.texto.split(/(?<=\.)\s/)[0]}`}).join('\n\n')}${hoje}\n\nTodas as notícias: ${diaUrl(f.data)}\n\nGostou? Passa pra frente! 📲`};
 const HOJE=new Date().toLocaleDateString('en-CA',{timeZone:'America/Belem'});
 function hoje(f){
   const el=$('hoje');if(!el)return;const dia=diaUrl(f.data);
@@ -1029,13 +1039,22 @@ function alerta(a){
   el.innerHTML=`<div class="wrap">${v?`<button class="cap" type="button" aria-label="Assistir ao vídeo: ${esc(a.titulo)}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3v18l16-9Z"/></svg>${esc(v.duracao)}</button>`:''}<div class="tit"><div class="rot">${esc(a.rotulo)}</div><h2>${esc(a.titulo)}</h2></div><div class="acts"><a class="btn" href="${esc(u)}">Tire suas dúvidas</a><a class="btn wa" href="${esc(wa(t))}" target="_blank" rel="noopener" aria-label="Enviar o aviso no WhatsApp"><svg width="15" height="15"><use href="#i-zap"/></svg>Enviar</a></div></div>`;
   const cb=el.querySelector('.cap');if(cb)cb.onclick=()=>window.mzVideo?window.mzVideo(v.arquivo,v.capa,true):location.assign(v.arquivo);
   el.hidden=false}
+let modoGrupo=null;
+function grupo(){
+  const f=F[0];if(!f)return;const n=ehNoite(),s=sauda(),dm=diaManha(f);modoGrupo=n;
+  $('grupo').classList.toggle('noite',n);$('mTit').textContent=s.t;$('mPapo').textContent=s.p;
+  $('mDesc').textContent=longDate(diaGrupo(f));$('mAgT').textContent=agTit(f);
+  const ag=f.agenda||[];$('mAgenda').innerHTML=ag.length?ag.map(x=>`<li>${x.hora?`<b style="display:inline;font-size:inherit;letter-spacing:0;text-transform:none">${esc(x.hora)}</b> · `:''}${esc(x.texto)}</li>`).join(''):`<li>${esc(notaAgenda(dm))}</li>`;
+  // à noite, a imagem só aparece quando as notícias são de hoje (ela traz a data)
+  const tem=!!f.carrossel&&(!n||f.data===HOJE);
+  if(tem){const q=n?'boa-noite':'bom-dia',u='carrossel/'+f.data+'-'+q+'.png';$('mImg').href=u;$('mImg').setAttribute('download','marco-zero-'+q+'-'+diaGrupo(f)+'.png');$('mStory').href=u;$('mStoryImg').src=u}
+  $('mImg').hidden=$('mStory').hidden=!tem;
+  $('mWa').href=wa(manhaText(f));store.manha=manhaText(f)}
+setInterval(()=>{if(modoGrupo!==null&&modoGrupo!==ehNoite())grupo()},60000);
 function home(){
   const f=F[0];if(!f)return;
   $('mList').innerHTML=manhaIdx(f).map((i,n)=>{const p=f.pilulas[i];return `<li class="${p.selo==='Amapá'?'ap':''}"><span class="n">${n+1}</span><div><span class="selo">${esc(p.selo)}</span><a href="${esc(pilUrl(p,f.data))}">${esc(p.titulo)}</a></div></li>`}).join('');
-  const dm=diaManha(f);$('mDesc').textContent=longDate(isoD(dm));
-  const ag=f.agenda||[];$('mAgenda').innerHTML=ag.length?ag.map(x=>`<li>${x.hora?`<b style="display:inline;font-size:inherit;letter-spacing:0;text-transform:none">${esc(x.hora)}</b> · `:''}${esc(x.texto)}</li>`).join(''):`<li>${esc(notaAgenda(dm))}</li>`;
-  if(f.carrossel){const u='carrossel/'+f.data+'-bom-dia.png';$('mImg').href=u;$('mImg').setAttribute('download','marco-zero-bom-dia-'+isoD(dm)+'.png');$('mImg').hidden=false;$('mStory').href=u;$('mStoryImg').src=u;$('mStory').hidden=false}
-  $('mWa').href=wa(manhaText(f));store.manha=manhaText(f);
+  grupo();
   $('heroDate').textContent=((f.edicao&&f.edicao.titulo)||'Pílulas do dia')+' · '+longDate(f.data);
   $('heroWa').href=wa(whole(f));$('mbWa').href=wa(whole(f));store.hero=whole(f);
   hoje(f);assuntos();

@@ -257,18 +257,29 @@ def sol(d: ImageDraw.ImageDraw, cx: int, cy: int, r: int):
     d.ellipse((cx - r, cy - r, cx + r, cy + r), fill=SOL)
 
 
-def bom_dia(f: dict, cfg: dict) -> Image.Image:
-    """Imagem vertical da Seleção da manhã: 3 destaques (um do Amapá) e a agenda de hoje."""
-    im = Image.new("RGB", (SW, SH), VERDE)
+def lua(d: ImageDraw.ImageDraw, cx: int, cy: int, r: int):
+    d.ellipse((cx - r, cy - r, cx + r, cy + r), fill=SOL)
+    d.ellipse((cx - r + 30, cy - r - 14, cx + r + 30, cy + r - 14), fill=NOITE)
+
+
+NOITE = "#14244a"
+SAUDACAO = {False: ("Bom dia,", "Passa o café que as notícias já chegaram"),
+            True: ("Boa noite,", "Antes de dormir, 3 notícias pra você")}
+
+
+def bom_dia(f: dict, cfg: dict, noite: bool = False) -> Image.Image:
+    """Imagem vertical do "Bom dia, grupo!" (ou "Boa noite, grupo!"): 3 destaques (um do Amapá) e a agenda de hoje."""
+    im = Image.new("RGB", (SW, SH), NOITE if noite else VERDE)
     d = ImageDraw.Draw(im)
     marca(d, PAD, 96)
-    sol(d, SW - PAD - 40, 120, 30)
+    lua(d, SW - PAD - 50, 124, 46) if noite else sol(d, SW - PAD - 40, 120, 30)
     amanha = dia_da_manha(f)
-    d.text((PAD, 210), "BOM DIA, BRASÍLIA", font=fonte("semi", 34), fill=SOL)
-    l1, l2 = data_longa(amanha.isoformat())
-    d.text((PAD, 258), f"{l1} {l2}", font=fonte("med", 34), fill=CLARO)
-    fl = fonte("black", 92)
-    y = escrever(d, (PAD, 322), ["3 coisas para", "saber hoje"], fl, 98, "#ffffff") + 26
+    saud, papo = SAUDACAO[noite]
+    l1, l2 = data_longa(f["data"] if noite else amanha.isoformat())
+    d.text((PAD, 196), f"{l1} {l2}", font=fonte("med", 34), fill=CLARO)
+    y = escrever(d, (PAD, 246), [saud, "grupo!"], fonte("black", 116), 116, "#ffffff") + 18
+    d.text((PAD, y), papo, font=fonte("semi", 38), fill=SOL)
+    y += 72
     d.rectangle((0, y, SW, y + 10), fill=SOL)
     y += 60
     ps = f["pilulas"]
@@ -290,8 +301,8 @@ def bom_dia(f: dict, cfg: dict) -> Image.Image:
     # Hoje em Brasília
     ag = f.get("agenda") or []
     caixa_y = max(y + 10, SH - 560)
-    d.rounded_rectangle((PAD - 24, caixa_y, SW - PAD + 24, SH - 210), radius=36, fill="#00664f")
-    d.text((PAD + 8, caixa_y + 34), "HOJE EM BRASÍLIA", font=fonte("semi", 30), fill=SOL)
+    d.rounded_rectangle((PAD - 24, caixa_y, SW - PAD + 24, SH - 210), radius=36, fill="#22365f" if noite else "#00664f")
+    d.text((PAD + 8, caixa_y + 34), "AMANHÃ EM BRASÍLIA" if noite and amanha.isoformat() != f["data"] else "HOJE EM BRASÍLIA", font=fonte("semi", 30), fill=SOL)
     yy = caixa_y + 92
     fa = fonte("med", 34)
     if ag:
@@ -381,6 +392,7 @@ def gerar(f: dict, cfg: dict | None = None, raiz: Path = RAIZ) -> int:
     nomes.append(nome)
     try:  # imagem da Seleção da manhã para o Status (não entra no carrossel)
         bom_dia(f, cfg).save(raiz / "carrossel" / f"{f['data']}-bom-dia.png", optimize=True)
+        bom_dia(f, cfg, noite=True).save(raiz / "carrossel" / f"{f['data']}-boa-noite.png", optimize=True)
     except Exception as e:  # noqa: BLE001
         print(f"aviso: imagem do Bom dia não gerada ({e})")
     with zipfile.ZipFile(raiz / "carrossel" / f"{f['data']}.zip", "w", zipfile.ZIP_STORED) as z:
