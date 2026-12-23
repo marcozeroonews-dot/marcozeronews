@@ -62,7 +62,8 @@
       }
     ],
     "carrossel": 3,
-    "frente": 1
+    "frente": 1,
+    "de_manha": true
   },
   {
     "data": "2026-12-22",

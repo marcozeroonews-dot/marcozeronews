@@ -233,7 +233,7 @@ def _idx_manha(f: dict) -> list[int]:
 def dia_da_manha(f: dict) -> dt.date:
     """Edição especial sai de manhã no próprio dia; as pílulas da noite viram a seleção do dia seguinte."""
     d = dt.date.fromisoformat(f["data"])
-    return d if f.get("edicao") else d + dt.timedelta(days=1)
+    return d if (f.get("edicao") or f.get("de_manha")) else d + dt.timedelta(days=1)
 
 
 def nota_sem_agenda(d: dt.date) -> str:

@@ -859,6 +859,13 @@ def cmd_aprovar(a) -> None:
         except Exception:  # noqa: BLE001
             pass
     f.pop("no_topo", None)
+    if f.get("frente"):  # refaz as imagens do "Bom dia/Boa noite, grupo!" com o dia já completo
+        try:
+            import carrossel
+            for noite, nome in ((False, "bom-dia"), (True, "boa-noite")):
+                carrossel.bom_dia(f, config(), noite=noite).save(SITE_DATA.parent / "carrossel" / f"{f['data']}-{nome}.png", optimize=True)
+        except Exception as e:  # noqa: BLE001
+            aviso(f"imagem do grupo não refeita ({e})")
     todos = [x for x in todos if x["data"] != f["data"]] + [f]
     todos.sort(key=lambda x: x["data"], reverse=True)
     destino.write_text(json.dumps(todos, ensure_ascii=False, indent=2), encoding="utf-8")

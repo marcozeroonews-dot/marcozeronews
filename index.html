@@ -990,7 +990,7 @@ function votesHTML(b){
   return b.votos.map(([n,p,v])=>`<div class="vote"><span>${esc(n)} (${esc(p)})</span><b>${esc(v)}</b></div>`).join('')+(b.sem_voto?`<div class="vote nv"><span>Outros ${b.sem_voto} deputados</span><b>sem voto registrado</b></div>`:'')}
 const manhaIdx=f=>{const ps=f.pilulas;let idx=(Array.isArray(f.manha)&&f.manha.length?f.manha:[0,1,2]).filter(i=>ps[i]).slice(0,3);
   if(idx.length&&!idx.some(i=>ps[i].selo==='Amapá')){const ap=ps.findIndex(p=>p.selo==='Amapá');if(ap>=0)idx=idx.length>=3?[...idx.slice(0,2),ap]:[...idx,ap]}return idx};
-const diaManha=f=>{const d=dt(f.data);if(!f.edicao)d.setDate(d.getDate()+1);return d};
+const diaManha=f=>{const d=dt(f.data);if(!f.edicao&&!f.de_manha)d.setDate(d.getDate()+1);return d};
 const isoD=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
 const recesso=d=>(d.getMonth()===11&&d.getDate()>=23)||d.getMonth()===0||(d.getMonth()===6&&d.getDate()>=18);
 const notaAgenda=d=>recesso(d)?'Congresso e STF em recesso. Os trabalhos voltam em fevereiro.':(d.getDay()===0||d.getDay()===6)?'Fim de semana, sem sessão no Congresso. Boa leitura!':'Sem sessão marcada no plenário. Acompanhe as pílulas da noite.';
