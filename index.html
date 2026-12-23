@@ -174,7 +174,7 @@ a{color:inherit}button,input{font:inherit}
 .nomes{list-style:none;margin:8px 0;padding:0;columns:2 230px;column-gap:28px}.nomes li{break-inside:avoid;padding:3px 0}.nomes b{display:block;font-size:13px;color:var(--soft);font-weight:600}
 :root.leitura .assuntos{display:none!important}
 .promo{display:grid;grid-template-columns:84px minmax(0,1fr) auto;gap:18px;align-items:center;margin-top:18px;padding:14px 18px 14px 14px;border-radius:18px;background:var(--card);border:1px solid var(--line)}
-.promo img{display:block;width:100%;height:auto;border-radius:12px}.promo small{font-size:12px;color:var(--soft)}.promo h3{font-size:18px;line-height:1.2;margin:2px 0 4px}.promo p{margin:0;font-size:14px;color:var(--soft)}
+.promo+.promo{margin-top:12px}.promo img{display:block;width:100%;height:auto;border-radius:12px}.promo small{font-size:12px;color:var(--soft)}.promo h3{font-size:18px;line-height:1.2;margin:2px 0 4px}.promo p{margin:0;font-size:14px;color:var(--soft)}
 @media(max-width:620px){.promo{grid-template-columns:72px minmax(0,1fr);gap:12px 14px}.promo p{display:none}.promo .btn{grid-column:1/-1;justify-content:center;text-align:center}}
 .segue{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:20px;align-items:center;margin:18px 0;padding:22px 24px;border-radius:20px;background:var(--tint);border:1px solid var(--line)}
 .segue h3{font-size:22px;margin:0 0 6px}.segue p{margin:0;color:var(--soft)}
@@ -1031,10 +1031,9 @@ function assuntos(){
     const t=`*MARCO ZERO · ${a.titulo}*\n${shortDate(AS.data)}/${AS.data.slice(0,4)}\n\n${ps.map(p=>one(p,AS.data)).join('\n\n')}`;
     return `<div class="as"><h3>${esc(a.titulo)}</h3><p>${esc(a.texto)}</p><div class="acts"><button class="btn sun" type="button" data-hs="@${i}">Ver</button><a class="btn wa" href="${esc(wa(t))}" target="_blank" rel="noopener"><svg width="15" height="15" aria-hidden="true"><use href="#i-zap"/></svg>Enviar tudo</a></div></div>`}).join('');
   $('assuntos').hidden=false}
-// anúncio próprio: preencha "anuncio" em data/config.json. Com "ativo": false ele some
-function promo(){const a=CFG.anuncio;if(!a||!a.ativo||!a.link)return '';
-  return `<aside class="promo" aria-label="Publicidade"><img src="${esc(a.imagem)}" alt="${esc(a.imagem_alt||'')}" width="560" height="560" loading="lazy"><div><small>${esc(a.rotulo)}</small><h3>${esc(a.titulo)}</h3><p>${esc(a.texto)}</p></div><a class="btn" data-promo href="${esc(a.link)}" target="_blank" rel="noopener sponsored">Ver o e-book · ${esc(a.preco)}</a></aside>`}
-document.addEventListener('click',e=>{if(e.target.closest('[data-promo]'))try{window.goatcounter.count({path:'anuncio-ebook-inicio',title:'Clique no anúncio do e-book (início)',event:true})}catch(x){}});
+// anúncio próprio: preencha "anuncios" em data/config.json. Com "ativo": false ele some
+function promo(){return (CFG.anuncios||[]).filter(a=>a.ativo&&a.link).map(a=>`<aside class="promo" aria-label="Publicidade"><img src="${esc(a.imagem)}" alt="${esc(a.imagem_alt||'')}" width="560" height="560" loading="lazy"><div><small>${esc(a.rotulo)}</small><h3>${esc(a.titulo)}</h3><p>${esc(a.texto)}</p></div><a class="btn" data-promo="${esc(a.id)}" href="${esc(a.link)}" target="_blank" rel="noopener sponsored">Ver o e-book · ${esc(a.preco)}</a></aside>`).join('')}
+document.addEventListener('click',e=>{const l=e.target.closest('[data-promo]');if(l)try{window.goatcounter.count({path:'anuncio-'+l.dataset.promo+'-inicio',title:'Clique no anúncio '+l.dataset.promo+' (início)',event:true})}catch(x){}});
 function ultimas(){
   const f=F[0];if(!f)return;
   if(hSel[0]==='@'&&AS){const a=AS.assuntos[+hSel.slice(1)];

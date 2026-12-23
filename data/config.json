@@ -19,18 +19,30 @@
   "newsletter_buttondown_usuario": "marcozero",
   "apoio_mensal_url": "",
   "contador_goatcounter": "marcozero",
-  "anuncio": {
-    "ativo": true,
-    "rotulo": "Publicidade · E-book do editor",
-    "titulo": "Saiba onde o dinheiro do seu projeto parou",
-    "texto": "Transforme suas planilhas em painéis claros com o Power BI, mesmo sem saber programar.",
-    "itens": ["10 módulos passo a passo", "3 painéis: projetos, ONGs e orçamento público", "Planilha para praticar e exercícios com respostas"],
-    "preco": "R$ 56,90",
-    "nota": "Compra pela Hotmart, com garantia de 7 dias",
-    "link": "https://go.hotmart.com/A108757363U",
-    "imagem": "anuncios/power-bi-na-pratica.jpg",
-    "imagem_alt": "Capa do e-book Power BI na Prática, de Thomaz Tavares"
-  },
+  "anuncios": [
+    {
+      "ativo": true,
+      "id": "ebook",
+      "rotulo": "Publicidade · E-book do editor",
+      "titulo": "Saiba onde o dinheiro do seu projeto parou",
+      "texto": "Transforme suas planilhas em painéis claros com o Power BI, mesmo sem saber programar.",
+      "preco": "R$ 56,90",
+      "link": "https://go.hotmart.com/A108757363U",
+      "imagem": "anuncios/power-bi-na-pratica.jpg",
+      "imagem_alt": "Capa do e-book Power BI na Prática, de Thomaz Tavares"
+    },
+    {
+      "ativo": true,
+      "id": "projetos",
+      "rotulo": "Publicidade · E-book do editor",
+      "titulo": "Tire o projeto da sua ONG do papel",
+      "texto": "Do edital à prestação de contas, em 9 módulos, com planilha de orçamento pronta para usar.",
+      "preco": "R$ 49,90",
+      "link": "https://hotmart.com/pt-br/marketplace/produtos/elaboracao-de-projetos-para-o-terceiro-setor-do-edital-a-prestacao-de-contas/D108758389R",
+      "imagem": "anuncios/elaboracao-de-projetos.jpg",
+      "imagem_alt": "Capa do e-book Elaboração de Projetos para o Terceiro Setor, de Thomaz Tavares"
+    }
+  ],
   "adsense": {
     "ativo": false,
     "cliente": "ca-pub-9813918810119486",

@@ -605,11 +605,11 @@ def pagina_pilula(f: dict, p: dict, cfg: dict) -> str:
     canal = (cfg.get("redes") or {}).get("canal_whatsapp")
     convite = (f'<div class="canal"><span>Receba as pílulas no seu WhatsApp.</span><a class="wa" href="{e(canal)}" rel="noopener">Seguir o canal</a></div>'
                if canal else '<div class="canal"><span>O resumo da semana, toda sexta no seu e-mail.</span><a href="../index.html#newsletter">Assinar de graça</a></div>')
-    promo, a = "", cfg.get("anuncio") or {}
-    if a.get("ativo") and a.get("link"):  # anúncio próprio, preenchido em data/config.json
+    promo, a = "", next((x for x in cfg.get("anuncios") or [] if x.get("ativo") and x.get("link")), None)
+    if a:  # na notícia entra só o primeiro anúncio ativo de data/config.json
         promo = (f'<aside class="promo" aria-label="Publicidade"><img src="../{e(a["imagem"])}" alt="{e(a.get("imagem_alt", ""))}" width="560" height="560" loading="lazy">'
                  f'<div><small>{e(a["rotulo"])}</small><b>{e(a["titulo"])}</b></div>'
-                 f'<a href="{e(a["link"])}" target="_blank" rel="noopener sponsored" data-goatcounter-click="anuncio-ebook-noticia" data-goatcounter-title="Clique no anúncio do e-book (notícia)">Ver o e-book · {e(a["preco"])}</a></aside>')
+                 f'<a href="{e(a["link"])}" target="_blank" rel="noopener sponsored" data-goatcounter-click="anuncio-{e(a["id"])}-noticia" data-goatcounter-title="Clique no anúncio do e-book (notícia)">Ver o e-book · {e(a["preco"])}</a></aside>')
     outras = [x for x in f["pilulas"] if x is not p][:4]
     mais = ""
     if outras:
