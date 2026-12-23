@@ -1,0 +1,20 @@
+{
+  "data": "2026-12-23",
+  "status": "rascunho",
+  "pilulas": [
+    {
+      "selo": "Planalto",
+      "titulo": "Lula anuncia Rui Costa como ministro de Minas e Energia em 2027",
+      "texto": "O senador eleito pela Bahia assume o MME a partir de janeiro de 2027. O anúncio saiu após reunião no Alvorada com Costa e o atual ministro, Alexandre Silveira. Costa foi chefe da Casa Civil de 2023 a meados de 2026.",
+      "fonte_nome": "Agência Brasil",
+      "fonte_url": "https://agenciabrasil.ebc.com.br/politica/noticia/2026-12/lula-anuncia-rui-costa-no-ministerio-de-minas-e-energia"
+    },
+    {
+      "selo": "Economia",
+      "titulo": "PF indicia Paulo Guedes por oferta irregular de valores mobiliários",
+      "texto": "O ex-ministro da Economia é alvo da Operação Iznop, que apura captação fraudulenta de recursos de investidores em criptomoedas. Ele foi indiciado com outras 14 pessoas. Indiciamento não é condenação: o caso segue em investigação.",
+      "fonte_nome": "Agência Brasil",
+      "fonte_url": "https://agenciabrasil.ebc.com.br/justica/noticia/2026-12/pf-indicia-paulo-guedes-por-suspeita-de-fraude-com-criptomoedas"
+    }
+  ]
+}
