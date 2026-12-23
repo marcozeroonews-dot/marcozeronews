@@ -1,5 +1,720 @@
 [
   {
+    "data": "2026-12-23",
+    "manha": [
+      0,
+      1,
+      3
+    ],
+    "assuntos": [
+      {
+        "titulo": "Novos ministros",
+        "texto": "Os dez nomes anunciados nesta quarta",
+        "pilulas": [
+          "Lula anuncia mais dez ministros e já tem 18 nomes"
+        ]
+      },
+      {
+        "titulo": "Plano de ataques",
+        "texto": "O que a polícia já disse sobre o caso",
+        "pilulas": [
+          "Grupo falava em matar ministros do STF, diz polícia",
+          "Polícia investiga plano de ataques em Brasília perto da posse"
+        ]
+      },
+      {
+        "titulo": "Secretariado do Dr. Furlan",
+        "texto": "Três nomes novos e a lista atualizada",
+        "pilulas": [
+          "Furlan anuncia três nomes: veja a lista atualizada"
+        ]
+      },
+      {
+        "titulo": "Calor no Amapá",
+        "texto": "El Niño, recorde e o que fazer",
+        "pilulas": [
+          "Calor recorde no Amapá: o que o El Niño tem a ver com isso"
+        ]
+      }
+    ],
+    "pilulas": [
+      {
+        "selo": "Planalto",
+        "titulo": "Lula anuncia mais dez ministros e já tem 18 nomes",
+        "texto": "Chegam Camilo Santana (Casa Civil), Rui Costa (Minas e Energia), Gleisi Hoffmann (Desenvolvimento Social), Reginaldo Lopes (Comunicação), Benedita da Silva (Pessoa Idosa) e Jack Rocha (Igualdade Racial). Miriam Belchior muda de pasta. Boulos, Messias e Vinícius Carvalho ficam.",
+        "lista": [
+          [
+            "Casa Civil",
+            "Camilo Santana"
+          ],
+          [
+            "Minas e Energia",
+            "Rui Costa"
+          ],
+          [
+            "Desenvolvimento Social",
+            "Gleisi Hoffmann"
+          ],
+          [
+            "Comunicação Social",
+            "Reginaldo Lopes"
+          ],
+          [
+            "Projetos Estratégicos (nova)",
+            "Miriam Belchior"
+          ],
+          [
+            "Pessoa Idosa (nova)",
+            "Benedita da Silva"
+          ],
+          [
+            "Igualdade Racial",
+            "Jack Rocha"
+          ],
+          [
+            "Secretaria-Geral",
+            "Guilherme Boulos"
+          ],
+          [
+            "Advocacia-Geral da União",
+            "Jorge Messias"
+          ],
+          [
+            "Controladoria-Geral da União",
+            "Vinícius Carvalho"
+          ]
+        ],
+        "fonte_nome": "Jornal Grande Bahia e Preto no Branco",
+        "fonte_url": "https://jornalgrandebahia.com.br/2026/12/lula-anuncia-10-ministros-2027-rui-costa-minas-energia-camilo-gleisi/"
+      },
+      {
+        "selo": "STF",
+        "titulo": "Grupo falava em matar ministros do STF, diz polícia",
+        "texto": "Segundo a Polícia Civil do DF, o grupo investigado por planejar ataques perto da posse também discutia incendiar a sede do STF. Em nota, o presidente do tribunal, Edson Fachin, disse que nenhuma ameaça vai afastar o STF de sua missão.",
+        "fonte_nome": "CNN Brasil e Agora RN",
+        "fonte_url": "https://www.cnnbrasil.com.br/politica/nenhuma-tentativa-de-intimidacao-afastara-o-stf-de-sua-missao-constitucional-diz-fachin-apos-ameacas/",
+        "simples": "A polícia diz que o grupo combinava atacar o STF e matar ministros perto da posse de Lula. O caso está em investigação, e ninguém foi condenado.",
+        "perguntas": [
+          [
+            "O que a polícia encontrou?",
+            "Quatro grupos em aplicativos de mensagem, com tarefas divididas. Nas buscas, apreendeu explosivos, armas, rádios e celulares."
+          ],
+          [
+            "O grupo é de algum partido?",
+            "A polícia diz que, até agora, não identificou uma orientação política explícita."
+          ],
+          [
+            "Quantas pessoas foram presas?",
+            "Duas, em flagrante: uma em Diadema (SP) e outra em Pernambuco. A polícia pediu a prisão de todos os investigados, mas a Justiça Federal autorizou só as buscas nos endereços dos 15 alvos."
+          ],
+          [
+            "O que dizem os suspeitos?",
+            "As reportagens consultadas não trazem a versão deles nem da defesa. Todos são investigados e têm direito de se defender."
+          ]
+        ],
+        "perguntas_fonte": [
+          "Agora RN, com informações da CNN Brasil",
+          "https://agorarn.com.br/brasil/operacao-ante-impetum-grupo-planejava-incendiar-stf-matar-ministros/"
+        ]
+      },
+      {
+        "selo": "Amapá",
+        "titulo": "Furlan anuncia três nomes: veja a lista atualizada",
+        "texto": "O governador eleito anunciou nesta quarta (23) o vereador Alexandre Azevedo na Infraestrutura e o ex-vereador Pastor Davi, da aldeia Kumarumã, nos Povos Indígenas. O cacique Gilberto, da aldeia Kumenê, será o adjunto.",
+        "lista": [
+          [
+            "Infraestrutura (novo)",
+            "Alexandre Azevedo"
+          ],
+          [
+            "Povos Indígenas (novo)",
+            "Pastor Davi"
+          ],
+          [
+            "Adjunto dos Povos Indígenas (novo)",
+            "cacique Gilberto"
+          ],
+          [
+            "Casa Civil",
+            "Diego Santos"
+          ],
+          [
+            "Saúde",
+            "Érica Aymoré"
+          ],
+          [
+            "Fazenda",
+            "Leila Gomes"
+          ],
+          [
+            "Planejamento",
+            "Ivo Melo"
+          ],
+          [
+            "Administração",
+            "Mayla Carvalho"
+          ],
+          [
+            "Segurança",
+            "delegado Estéfano Santos"
+          ],
+          [
+            "Assistência Social",
+            "Pedro Filé"
+          ],
+          [
+            "Trabalho",
+            "Adriano Costa"
+          ],
+          [
+            "Transportes",
+            "Cássio Cruz"
+          ],
+          [
+            "Cidades",
+            "Helson Freitas"
+          ],
+          [
+            "Meio Ambiente",
+            "Valcir Marvulle"
+          ],
+          [
+            "Desenvolvimento Rural",
+            "Binho Oliveira"
+          ],
+          [
+            "Óleo, Gás e Energia",
+            "Rodrigo Vianna"
+          ],
+          [
+            "Ciência e Tecnologia",
+            "Lana Patrícia"
+          ],
+          [
+            "Cultura",
+            "Cristina Almeida"
+          ],
+          [
+            "Turismo",
+            "Lidiane Pimentel"
+          ],
+          [
+            "Desporto e Lazer",
+            "Bruno Igreja"
+          ],
+          [
+            "Comunicação",
+            "Marciane Costa"
+          ],
+          [
+            "Mulheres",
+            "Alessandra Mourão"
+          ],
+          [
+            "Direitos Humanos",
+            "Raimundo Azevedo Costa"
+          ],
+          [
+            "Mobilização",
+            "Ronildo Nobre"
+          ],
+          [
+            "Defesa Civil",
+            "coronel Ivanete Monteiro"
+          ],
+          [
+            "Representação em Brasília",
+            "Professora Goreth"
+          ]
+        ],
+        "fonte_nome": "Diário do Amapá",
+        "fonte_url": "https://www.diariodoamapa.com.br/cadernos/politica/furlan-anuncia-pastor-davi-e-cacique-gilberto-para-secretaria-dos-povos-indigenas/"
+      },
+      {
+        "selo": "Amapá",
+        "titulo": "Calor recorde no Amapá: o que o El Niño tem a ver com isso",
+        "texto": "O estado teve o novembro mais quente desde 1968, com máxima média de 34,6 °C. O El Niño reforça a seca, e a ação humana também pesa nas queimadas. O Amapá passou de 3,6 mil focos de fogo até 18/12, o maior número anual já registrado.",
+        "fonte_nome": "Chico Terra",
+        "fonte_url": "https://chicoterra.com/2026/12/21/amapa-em-2026-recorde-de-queimadas-incendios-e-impactos-ambientais-marcaram-o-ano/",
+        "simples": "O El Niño esquenta as águas do oceano Pacífico e muda o clima. No Amapá, ele traz menos chuva e mais calor. O mato seco pega fogo com facilidade.",
+        "perguntas": [
+          [
+            "Até quando vai o El Niño?",
+            "Ele está no pico, segundo a Climatempo, e deve influenciar o tempo durante todo o verão."
+          ],
+          [
+            "Vai chover em Macapá?",
+            "O Inmet prevê pancadas de chuva para esta quinta (24). Mesmo assim, no início do mês a previsão para dezembro era de cerca de 50 mm, bem menos que a média de 140 mm."
+          ],
+          [
+            "Posso queimar lixo ou folhas no quintal?",
+            "Não. O uso do fogo está proibido em todo o Amapá até 31 de dezembro. Viu um incêndio? Ligue 193, dos Bombeiros."
+          ],
+          [
+            "Como se proteger do calor?",
+            "Beba água mesmo sem sede, evite o sol forte e não deixe crianças, idosos ou animais em carro fechado. Se alguém ficar confuso ou desmaiar, ligue 192."
+          ]
+        ],
+        "perguntas_fonte": [
+          "Chico Terra, Climatempo e Inmet",
+          "https://chicoterra.com/2026/12/02/amapa-registra-recorde-de-calor-e-queimadas-e-previsao-indica-dezembro-com-pouca-chuva/"
+        ]
+      },
+      {
+        "selo": "Planalto",
+        "titulo": "Polícia investiga plano de ataques em Brasília perto da posse",
+        "texto": "Operação da Polícia Civil do DF fez buscas contra 15 alvos em oito estados nesta quarta (23). Segundo a polícia, conversas do grupo citavam o Congresso, o Planalto, o aeroporto e o metrô. Dois suspeitos foram presos em flagrante, um em São Paulo e outro em Pernambuco.",
+        "fonte_nome": "Correio Braziliense e Metrópoles",
+        "fonte_url": "https://www.correiobraziliense.com.br/cidades-df/2026/12/7558686-conversas-citam-congresso-planalto-aeroporto-e-metro-em-plano-de-ataques-no-df.html",
+        "simples": "A polícia diz que um grupo combinava pela internet atos violentos em Brasília, perto da posse de 5 de janeiro. O caso ainda está em investigação, e ninguém foi condenado.",
+        "perguntas": [
+          [
+            "Por que o caso é grave?",
+            "Porque a suspeita vai além de mensagens. Em Diadema (SP), a polícia encontrou uma bomba de cano já montada, com pregos dentro. Em Pernambuco, achou uma arma caseira. E entre os locais citados estão o aeroporto e o metrô, usados por milhares de pessoas todos os dias."
+          ],
+          [
+            "O ataque ia mesmo acontecer?",
+            "Ainda não se sabe. A polícia fala em planejamento e divisão de tarefas, mas as reportagens não mostram data marcada nem ataque em andamento. A Polícia Civil pediu a prisão dos investigados, e a Justiça Federal autorizou só as buscas. As duas prisões foram pelo que os policiais encontraram na hora."
+          ],
+          [
+            "O que dizem os suspeitos?",
+            "As reportagens consultadas não trazem a versão deles nem da defesa. Todos são investigados e têm direito de se defender."
+          ],
+          [
+            "Recebeu mensagem combinando violência?",
+            "Não repasse. Guarde a mensagem e denuncie à polícia do seu estado. Em caso de risco imediato, ligue 190."
+          ]
+        ],
+        "perguntas_fonte": [
+          "Folha de Curitiba, com informações do Metrópoles",
+          "https://folhadecuritiba.com.br/operacao-ante-impetum-posse-lula/"
+        ]
+      },
+      {
+        "selo": "Amapá",
+        "titulo": "Dr. Furlan é eleito governador no primeiro turno",
+        "texto": "Dr. Furlan (PSD) teve 281.595 votos, 62,75% dos válidos, contra 36,97% de Clécio Luís (União). A vice é Luciana Gurgel. Foi diplomado em 11/12, mas o TSE ainda julga um recurso contra o registro da candidatura.",
+        "fonte_nome": "TSE",
+        "fonte_url": "https://www.tse.jus.br/comunicacao/noticias/2026/Outubro/no-amapa-dr-furlan-psd-e-o-novo-governador-do-estado"
+      },
+      {
+        "selo": "Senado",
+        "titulo": "Rayssa Furlan e Lucas Barreto vão ao Senado",
+        "texto": "Rayssa Furlan (Podemos) foi a mais votada, com 264.799 votos (30%). Lucas Barreto (PSD) foi reeleito, com 213.948 (24,2%). Os dois ficam de 2027 a 2035. Randolfe Rodrigues (PT) não se reelegeu e deixa o Senado em janeiro.",
+        "fonte_nome": "Agência Senado",
+        "fonte_url": "https://www12.senado.leg.br/noticias/materias/2026/10/04/amapa-elege-rayssa-furlan-e-lucas-barreto-para-o-senado"
+      },
+      {
+        "selo": "Câmara",
+        "titulo": "Os 8 deputados federais do Amapá",
+        "texto": "Pela ordem de votos: Felipe Show (União), Josenildo (PDT), Aline Gurgel (União), Márcio Serrão (União), Vinicius Gurgel (PL), Dorinaldo Malafaia (eleito pelo PDT, hoje no PT), Professora Marcivânia (PCdoB) e Dra. Erica (Podemos). Mandato de 2027 a 2031.",
+        "fonte_nome": "Portal Amazônia",
+        "fonte_url": "https://portalamazonia.com/politica/deputados-federais-amazonia-26/"
+      },
+      {
+        "selo": "Amapá",
+        "titulo": "Os 24 deputados estaduais, por partido",
+        "texto": "União (5): Rodolfo Vale, Bia Pombo, Jorge Amanajás, Roberto Góes e Aparecida Salomão. Republicanos (5): Hildegard Gurgel, Kinovak, Telma Nery, Jaime Perez e Coronel Flexa. PDT (3): João Pedro, Jack JK e Aldilene Souza. Podemos: R Nelson e João Mendonça. MDB: Diogo Senior e Junior Favacho. Rede: Dr. Victor Amoras e Fabricio Furlan. PSD: Franco e Lorran Barreto. PT: Socorro Nogueira. PP: Joselyo Mais Saúde. PL: Alex.",
+        "fonte_nome": "Portal Amazônia e Congresso em Foco",
+        "fonte_url": "https://portalamazonia.com/politica/deputados-estaduais-amazonia-26/"
+      }
+    ],
+    "carrossel": 6,
+    "frente": 4
+  },
+  {
+    "data": "2026-12-22",
+    "pilulas": [
+      {
+        "selo": "Economia",
+        "titulo": "Trabuco quer Santoro e Salto na equipe da Fazenda",
+        "texto": "Segundo a Folha, o futuro ministro quer George Santoro, hoje nos Transportes, como número dois da pasta. Felipe Salto iria para o Tesouro e Samuel Pessôa, para a Política Econômica. Os nomes ainda passam por Lula.",
+        "fonte_nome": "Brasil 247, com informações da Folha",
+        "fonte_url": "https://www.brasil247.com/economia/trabuco-discutira-com-lula-tres-nomes-para-integrar-a-equipe-economica-da-fazenda/"
+      },
+      {
+        "selo": "Planalto",
+        "titulo": "Quem fica e quem chega: os 8 ministros já anunciados",
+        "texto": "Ficam Alexandre Padilha (Saúde), Luiz Marinho (Trabalho), Esther Dweck (Gestão) e Margareth Menezes (Cultura). Os novos nomes são Luiz Carlos Trabuco (Fazenda), Geraldo Alckmin (Segurança Pública), Márcio Elias Rosa (Defesa) e Audo Faleiro (Relações Exteriores). A posse é em 5 de janeiro.",
+        "fonte_nome": "NSC Total",
+        "fonte_url": "https://www.nsctotal.com.br/politica/lula-define-oito-ministros-e-outras-31-pastas-estao-sem-nome-escolhido-a-nove-dias-de-acabar-o-ano"
+      },
+      {
+        "selo": "Planalto",
+        "titulo": "Moretti, Marina e Boulos devem continuar no governo",
+        "texto": "Aliados de Lula dão como provável a permanência de Bruno Moretti no Planejamento, Marina Silva no Meio Ambiente e Guilherme Boulos na Secretaria-Geral. Nenhum dos três foi anunciado oficialmente até agora.",
+        "fonte_nome": "ND Mais, com informações de O Globo",
+        "fonte_url": "https://ndmais.com.br/politica/lula-anuncia-ministros-2027-data-confirmados/"
+      },
+      {
+        "selo": "Planalto",
+        "titulo": "MDB acerta três ministérios com Lula",
+        "texto": "Isnaldo Bulhões vai para as Relações Institucionais, Renan Filho para os Transportes e Jader Filho para as Comunicações. O senador Marcelo Castro será líder do governo no Congresso. Quem confirmou foi o presidente do MDB, Baleia Rossi. Falta o anúncio oficial do Planalto.",
+        "fonte_nome": "BP Money",
+        "fonte_url": "https://bpmoney.com.br/politica/mdb-tres-ministerios-quarto-mandato-lula-isnaldo-jader-renan-filho/"
+      },
+      {
+        "selo": "Planalto",
+        "titulo": "Guimarães defende frente ampla, mas com lealdade a Lula",
+        "texto": "Na coletiva de despedida do ministério das Relações Institucionais, José Guimarães disse que quem está no governo deve votar com o governo. Ele chamou a falta desse compromisso de falha do terceiro mandato e espera corrigir isso no quarto.",
+        "fonte_nome": "Agência Brasil",
+        "fonte_url": "https://agenciabrasil.ebc.com.br/politica/noticia/2026-12/ministro-defende-frente-ampla-com-lealdade-lula-no-congresso"
+      },
+      {
+        "selo": "Saúde",
+        "titulo": "Mpox: novos casos desaceleram nos estados mais afetados",
+        "texto": "O Brasil soma 3.379 casos e cinco mortes em 2026. Nas últimas dez semanas, o ritmo caiu onde havia mais casos, mas subiu um pouco em estados do Nordeste e do Centro-Oeste e no Rio Grande do Sul. Mais de 72 mil doses da vacina já foram aplicadas.",
+        "fonte_nome": "Agência Brasil",
+        "fonte_url": "https://agenciabrasil.ebc.com.br/saude/noticia/2026-12/brasil-com-3379-casos-de--mpox-em-2026-brasil-reforca-importancia-vacinacao"
+      },
+      {
+        "selo": "Amapá",
+        "titulo": "Amapá confirma o primeiro caso de mpox de 2026",
+        "texto": "A confirmação saiu no domingo (20). O paciente, de 28 anos, está internado em área isolada no Hospital de Emergências de Macapá, e quem teve contato com ele será monitorado. Ferida na pele com febre ou íngua? Procure uma unidade de saúde.",
+        "fonte_nome": "Seles Nafes",
+        "fonte_url": "https://selesnafes.com/2026/12/paciente-isolado-no-he-e-confirmado-com-mpox/"
+      },
+      {
+        "selo": "Amapá",
+        "titulo": "Os secretários que Dr. Furlan já anunciou",
+        "texto": "Casa Civil: Diego Santos. Saúde: Érica Aymoré. Fazenda: Leila Gomes. Planejamento: Ivo Melo. Administração: Mayla Carvalho. Segurança: delegado Estéfano Santos. Assistência Social: Pedro Filé. Trabalho: Adriano Costa. Transportes: Cássio Cruz. Cidades: Helson Freitas. Meio Ambiente: Valcir Marvulle. Desenvolvimento Rural: Binho Oliveira. Óleo, Gás e Energia: Rodrigo Vianna. Ciência e Tecnologia: Lana Patrícia. Cultura: Cristina Almeida. Turismo: Lidiane Pimentel. Desporto e Lazer: Bruno Igreja. Comunicação: Marciane Costa. Mulheres: Alessandra Mourão. Direitos Humanos: Raimundo Azevedo Costa. Mobilização: Ronildo Nobre. Defesa Civil: coronel Ivanete Monteiro. Representação em Brasília: Professora Goreth.",
+        "fonte_nome": "Diário do Amapá e anúncios de Furlan até 21/12",
+        "fonte_url": "https://www.diariodoamapa.com.br/cadernos/politica/dr-furlan-anuncia-lana-patricia-para-comandar-secretaria-de-ciencia-e-tecnologia-do-amapa/",
+        "lista": [
+          [
+            "Casa Civil",
+            "Diego Santos"
+          ],
+          [
+            "Saúde",
+            "Érica Aymoré"
+          ],
+          [
+            "Fazenda",
+            "Leila Gomes"
+          ],
+          [
+            "Planejamento",
+            "Ivo Melo"
+          ],
+          [
+            "Administração",
+            "Mayla Carvalho"
+          ],
+          [
+            "Segurança",
+            "delegado Estéfano Santos"
+          ],
+          [
+            "Assistência Social",
+            "Pedro Filé"
+          ],
+          [
+            "Trabalho",
+            "Adriano Costa"
+          ],
+          [
+            "Transportes",
+            "Cássio Cruz"
+          ],
+          [
+            "Cidades",
+            "Helson Freitas"
+          ],
+          [
+            "Meio Ambiente",
+            "Valcir Marvulle"
+          ],
+          [
+            "Desenvolvimento Rural",
+            "Binho Oliveira"
+          ],
+          [
+            "Óleo, Gás e Energia",
+            "Rodrigo Vianna"
+          ],
+          [
+            "Ciência e Tecnologia",
+            "Lana Patrícia"
+          ],
+          [
+            "Cultura",
+            "Cristina Almeida"
+          ],
+          [
+            "Turismo",
+            "Lidiane Pimentel"
+          ],
+          [
+            "Desporto e Lazer",
+            "Bruno Igreja"
+          ],
+          [
+            "Comunicação",
+            "Marciane Costa"
+          ],
+          [
+            "Mulheres",
+            "Alessandra Mourão"
+          ],
+          [
+            "Direitos Humanos",
+            "Raimundo Azevedo Costa"
+          ],
+          [
+            "Mobilização",
+            "Ronildo Nobre"
+          ],
+          [
+            "Defesa Civil",
+            "coronel Ivanete Monteiro"
+          ],
+          [
+            "Representação em Brasília",
+            "Professora Goreth"
+          ]
+        ]
+      },
+      {
+        "selo": "Amapá",
+        "titulo": "Quem vai comandar os órgãos do estado com Furlan",
+        "texto": "Procuradoria-Geral: Julhiano Avelar. Controladoria: Pedro Paulo Costa. Polícia Civil: Fábio Araújo. Bombeiros: coronel Mateus Picanço. Iapen: Adilson Galvão. Detran: Jeandry Sá de Mendonça. Caesa: Caio Miranda. Amprev: Luciany Amaral. Junta Comercial: Francisco Barriga Neto. Hemoap: Liliane Albuquerque. Amapá Terras: Diogo Grunho. Rurap: Alan Cavalcante. Iepa: Nelson Souza. Ipem: Márcio Lima. A posse do governo é em 6 de janeiro.",
+        "fonte_nome": "Diário do Amapá e anúncios de Furlan até 21/12",
+        "fonte_url": "https://www.diariodoamapa.com.br/cadernos/politica/furlan-anuncia-policial-penal-de-carreira-adilson-galvao-para-comandar-iapen/",
+        "lista": [
+          [
+            "Procuradoria-Geral",
+            "Julhiano Avelar"
+          ],
+          [
+            "Controladoria",
+            "Pedro Paulo Costa"
+          ],
+          [
+            "Polícia Civil",
+            "Fábio Araújo"
+          ],
+          [
+            "Bombeiros",
+            "coronel Mateus Picanço"
+          ],
+          [
+            "Iapen",
+            "Adilson Galvão"
+          ],
+          [
+            "Detran",
+            "Jeandry Sá de Mendonça"
+          ],
+          [
+            "Caesa",
+            "Caio Miranda"
+          ],
+          [
+            "Amprev",
+            "Luciany Amaral"
+          ],
+          [
+            "Junta Comercial",
+            "Francisco Barriga Neto"
+          ],
+          [
+            "Hemoap",
+            "Liliane Albuquerque"
+          ],
+          [
+            "Amapá Terras",
+            "Diogo Grunho"
+          ],
+          [
+            "Rurap",
+            "Alan Cavalcante"
+          ],
+          [
+            "Iepa",
+            "Nelson Souza"
+          ],
+          [
+            "Ipem",
+            "Márcio Lima"
+          ]
+        ]
+      },
+      {
+        "selo": "Amapá",
+        "titulo": "Lula quer espaço para Randolfe no novo governo",
+        "texto": "Segundo a Folha, o presidente disse a aliados que o tema é prioridade. O senador do Amapá não se reelegeu e é um dos cotados para presidir a ApexBrasil, agência que promove as exportações do país. Ainda não há decisão.",
+        "fonte_nome": "Diário do Amapá, com informações da Folha",
+        "fonte_url": "https://www.diariodoamapa.com.br/cadernos/politica/lula-trata-como-prioridade-espaco-para-randolfe-no-novo-governo/"
+      },
+      {
+        "selo": "STF",
+        "titulo": "Moraes reduz pena de mais 50 condenados do 8 de janeiro",
+        "texto": "A decisão foi publicada nesta terça (22) e aplica a Lei da Dosimetria (Lei 15.402/2026). Já são 220 condenados com pena revisada para baixo por Moraes. A análise prioriza os presos e quem tem as menores penas.",
+        "simples": "O STF está recalculando as penas de quem foi condenado pelos ataques de 8 de janeiro de 2023, usando uma lei nova sobre como calcular a pena. Nesta terça, o ministro Moraes diminuiu a pena de mais 50 pessoas. Com isso, são 220 casos revisados, começando pelos presos e pelas penas menores.",
+        "fonte_nome": "Agência Brasil",
+        "fonte_url": "https://agenciabrasil.ebc.com.br/politica/noticia/2026-12/moraes-reduz-pena-de-mais-50-condenados-por-tentativa-de-golpe"
+      },
+      {
+        "selo": "Câmara",
+        "titulo": "Recesso começa e Comissão Representativa assume o Congresso",
+        "texto": "A partir de quarta (23) e até 1º de fevereiro de 2027, o colegiado cuida das urgências que não podem esperar. Tem 16 deputados e 7 senadores titulares, além de suplentes. A Câmara aprovou a lista de deputados na segunda (21).",
+        "fonte_nome": "Agência Brasil",
+        "fonte_url": "https://agenciabrasil.ebc.com.br/politica/noticia/2026-12/recesso-parlamentar-comeca-nesta-quarta-feira"
+      },
+      {
+        "selo": "Trabalho",
+        "titulo": "Fim da escala 6x1: duas folgas por semana viraram regra",
+        "texto": "A Câmara aprovou a PEC em maio, por 461 a 19, e o Senado em outubro, por 75 a 1. Promulgada em 16/10, a escala 5x2 vale desde 16/12, com jornada de 42 horas. Em dezembro de 2027 ela cai para 40, sem corte de salário.",
+        "fonte_nome": "Agência Senado",
+        "fonte_url": "https://www12.senado.leg.br/noticias/materias/2026/10/14/senado-aprova-fim-da-escala-6x1-1"
+      },
+      {
+        "selo": "Economia",
+        "titulo": "Quem ganha até R$ 5 mil deixou de pagar Imposto de Renda",
+        "texto": "A isenção vale desde 1º de janeiro e alcança 10 milhões de pessoas. Outros 5 milhões, com renda de até R$ 7.350, passaram a pagar menos. Na declaração, o efeito aparece em 2027.",
+        "fonte_nome": "Agência Gov",
+        "fonte_url": "https://agenciagov.ebc.com.br/noticias/202601/isencao-total-do-ir-passa-a-valer-oficialmente-para-10-milhoes-de-brasileiros-que-ganham-ate-r-5-mil"
+      },
+      {
+        "selo": "Senado",
+        "titulo": "PEC da Segurança vira emenda constitucional",
+        "texto": "Aprovada no Senado por 75 a 0 em novembro, a emenda foi promulgada em 3/12. Põe o Sistema Único de Segurança Pública na Constituição, endurece regras contra facções e abre caminho para o Ministério da Segurança Pública.",
+        "fonte_nome": "Agência Gov",
+        "fonte_url": "https://agenciagov.ebc.com.br/noticias/202611/pec-da-seguranca-publica-e-aprovada-por-unanimidade-no-senado-federal"
+      },
+      {
+        "selo": "Planalto",
+        "titulo": "Licença-paternidade vai subir de 5 para 20 dias",
+        "texto": "Lula sancionou a lei em 31 de março. A licença passa a 10 dias em 2027, 15 em 2028 e 20 em 2029, e o pai ganha o salário-paternidade, pago pela Previdência.",
+        "fonte_nome": "Agência Senado",
+        "fonte_url": "https://www12.senado.leg.br/noticias/materias/2026/04/01/sancionado-o-aumento-gradual-da-licenca-paternidade"
+      },
+      {
+        "selo": "Planalto",
+        "titulo": "Lula é reeleito e começa o quarto mandato em janeiro",
+        "texto": "No segundo turno, em 25 de outubro, Lula teve 51,8% dos votos válidos, contra 48,2% de Flávio Bolsonaro (PL). A posse do novo mandato é em 5 de janeiro de 2027.",
+        "fonte_nome": "Agência Senado",
+        "fonte_url": "https://www12.senado.leg.br/noticias/materias/2026/10/25/lula-e-reeleito-para-quarto-mandato-de-presidente"
+      },
+      {
+        "selo": "STF",
+        "titulo": "STF mantém a escala 5x2 valendo desde 16 de dezembro",
+        "texto": "Por 8 votos a 2, o plenário virtual manteve a entrada em vigor da nova jornada em 16 de dezembro: cinco dias de trabalho e dois de folga.",
+        "fonte_nome": "Agência Brasil, via Sul21",
+        "fonte_url": "https://sul21.com.br/noticias/politica/2026/12/stf-conclui-julgamento-sobre-escala-5x2-com-flexibilizacao-de-regra/",
+        "simples": "Agora a regra é trabalhar cinco dias e folgar dois por semana. Algumas entidades de empresas pediram mais tempo para se adaptar, mas o STF disse que não: a mudança já está valendo."
+      },
+      {
+        "selo": "Amapá",
+        "titulo": "Oiapoque ganha universidade federal",
+        "texto": "A Lei 15.520/2026 cria a Universidade Federal da Fronteira Norte a partir do Campus Binacional da Unifap em Oiapoque, na fronteira com a Guiana Francesa. Uma primeira versão tinha sido vetada em julho; a nova passou em setembro.",
+        "fonte_nome": "Agência Senado",
+        "fonte_url": "https://www12.senado.leg.br/noticias/materias/2026/09/03/senado-aprova-criacao-da-universidade-federal-da-fronteira-norte-no-amapa"
+      },
+      {
+        "selo": "Amapá",
+        "titulo": "Petróleo: três descobertas na costa do Amapá",
+        "texto": "A Petrobras achou petróleo três vezes no poço Morpho, na bacia da Foz do Amazonas, na Margem Equatorial: em agosto, no início de outubro e em 29/10. A perfuração foi concluída, e ainda há etapas pela frente.",
+        "fonte_nome": "Agência Senado",
+        "fonte_url": "https://www12.senado.leg.br/noticias/materias/2026/10/29/davi-celebra-terceira-descoberta-de-petroleo-em-poco-no-litoral-do-amapa"
+      },
+      {
+        "selo": "Amapá",
+        "titulo": "PMs e bombeiros do ex-território têm reajuste de 24,32%",
+        "texto": "A Lei 15.395/2026, sancionada em abril, confirmou o aumento em duas parcelas, pagas em dezembro de 2025 e janeiro de 2026. O relator no Senado foi Randolfe Rodrigues (PT-AP).",
+        "fonte_nome": "Agência Senado",
+        "fonte_url": "https://www12.senado.leg.br/noticias/materias/2026/04/28/sancionada-lei-que-reajusta-salarios-da-seguranca-do-df"
+      },
+      {
+        "selo": "Amapá",
+        "titulo": "Amapá lidera a alta do emprego com carteira em 2026",
+        "texto": "De janeiro a outubro, as vagas formais cresceram 7,94% no estado, a maior alta proporcional do país. O Piauí veio em seguida, com 4,84%, e a média do Brasil foi de 2,68%. Em outubro, o saldo do Amapá ficou perto de zero: 60 vagas a menos.",
+        "fonte_nome": "Ministério do Trabalho",
+        "fonte_url": "https://www.gov.br/trabalho-e-emprego/pt-br/noticias-e-conteudo/2026/novembro/brasil-gera-1-26-milhao-de-empregos-formais-de-janeiro-a-outubro-de-2026"
+      },
+      {
+        "selo": "Amapá",
+        "titulo": "Santana ganha obra de nova maternidade",
+        "texto": "O investimento federal é de R$ 103 milhões, pelo Novo PAC, somando obra e equipamentos. A ordem de serviço saiu em março, e a construção está em andamento.",
+        "fonte_nome": "ConectAmapá",
+        "fonte_url": "https://conectamapa.com/ministerio-da-saude-autoriza-inicio-das-obras-da-maternidade-de-santana-ap-com-r-103-milhoes-do-novo-pac/"
+      },
+      {
+        "selo": "Saúde",
+        "titulo": "Mpox: vacinar todo mundo não é a recomendação, diz Padilha",
+        "texto": "O ministro da Saúde chamou de desinformação, nesta terça (22), a defesa da vacinação em massa contra a doença. Segundo ele, o Brasil segue a OMS, que orienta proteger os grupos de maior risco. A vacina reduz a chance de caso grave, mas não impede toda a transmissão.",
+        "fonte_nome": "Estadão, no Diário do Grande ABC",
+        "fonte_url": "https://www.dgabc.com.br/Noticia/4375901/-e-um-desservico-falar-em-vacinacao-em-massa-contra-mpox-afirma-padilha-ministro-da-saude",
+        "simples": "A vacina contra a mpox é para quem corre mais risco de ficar em estado grave. Ela protege, mas quem tomou ainda precisa se cuidar. Se aparecer ferida na pele com febre ou íngua, procure uma unidade de saúde.",
+        "perguntas": [
+          [
+            "Todo mundo precisa se vacinar?",
+            "Não. A vacina é para grupos definidos pelo Ministério da Saúde, como pessoas com HIV, usuários de PrEP e quem teve contato com um caso. Os critérios e as doses dependem da sua cidade."
+          ],
+          [
+            "Só se pega no sexo?",
+            "Não. O vírus passa pelo contato próximo com feridas e secreções, o que inclui o sexo, e também por roupas, toalhas e lençóis contaminados."
+          ],
+          [
+            "Quem se vacinou está livre?",
+            "Não totalmente. Ainda pode pegar e transmitir, mas corre menos risco de ter um caso grave."
+          ],
+          [
+            "Desconfiou? O que fazer",
+            "Procure uma unidade de saúde se tiver feridas na pele com febre ou ínguas, ou se teve contato próximo com um caso. Até a avaliação, evite contato próximo e não divida objetos pessoais."
+          ]
+        ],
+        "perguntas_fonte": [
+          "Ministério da Saúde",
+          "https://www.gov.br/saude/pt-br/assuntos/saude-de-a-a-z/m/mpox"
+        ],
+        "video": {
+          "id": "mpox",
+          "arquivo": "video/mpox.mp4",
+          "capa": "video/mpox.jpg"
+        }
+      }
+    ],
+    "manha": [
+      0,
+      1,
+      7
+    ],
+    "assuntos": [
+      {
+        "titulo": "Ministros de Lula",
+        "texto": "Quem fica, quem chega e a equipe da Fazenda",
+        "pilulas": [
+          "Trabuco quer Santoro e Salto na equipe da Fazenda",
+          "Quem fica e quem chega: os 8 ministros já anunciados",
+          "Moretti, Marina e Boulos devem continuar no governo",
+          "MDB acerta três ministérios com Lula",
+          "Guimarães defende frente ampla, mas com lealdade a Lula"
+        ]
+      },
+      {
+        "titulo": "Mpox",
+        "texto": "Os números de hoje, o caso do Amapá e a vacina",
+        "pilulas": [
+          "Mpox: novos casos desaceleram nos estados mais afetados",
+          "Amapá confirma o primeiro caso de mpox de 2026",
+          "Mpox: vacinar todo mundo não é a recomendação, diz Padilha"
+        ]
+      },
+      {
+        "titulo": "Secretariado do Dr. Furlan",
+        "texto": "A lista de quem já foi anunciado",
+        "pilulas": [
+          "Os secretários que Dr. Furlan já anunciou",
+          "Quem vai comandar os órgãos do estado com Furlan"
+        ]
+      }
+    ],
+    "carrossel": 14,
+    "frente": 12
+  },
+  {
     "data": "2026-12-20",
     "pilulas": [
       {
@@ -80,7 +795,7 @@
       {
         "selo": "Trabalho",
         "titulo": "Escala 5x2 começa a valer hoje",
-        "texto": "Cinco dias de trabalho, dois de folga e semana de 40 horas. O STF manteve a entrada em vigor imediata por 8 votos a 2.",
+        "texto": "Cinco dias de trabalho, dois de folga e semana de até 42 horas, que cai para 40 em dezembro de 2027. O STF manteve a entrada em vigor imediata por 8 votos a 2.",
         "fonte_nome": "Agência Brasil, via Sul21",
         "fonte_url": "https://sul21.com.br/noticias/politica/2026/12/stf-conclui-julgamento-sobre-escala-5x2-com-flexibilizacao-de-regra/"
       },
