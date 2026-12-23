@@ -605,6 +605,11 @@ def pagina_pilula(f: dict, p: dict, cfg: dict) -> str:
     canal = (cfg.get("redes") or {}).get("canal_whatsapp")
     convite = (f'<div class="canal"><span>Receba as pílulas no seu WhatsApp.</span><a class="wa" href="{e(canal)}" rel="noopener">Seguir o canal</a></div>'
                if canal else '<div class="canal"><span>O resumo da semana, toda sexta no seu e-mail.</span><a href="../index.html#newsletter">Assinar de graça</a></div>')
+    promo, a = "", cfg.get("anuncio") or {}
+    if a.get("ativo") and a.get("link"):  # anúncio próprio, preenchido em data/config.json
+        promo = (f'<aside class="promo" aria-label="Publicidade"><img src="../{e(a["imagem"])}" alt="{e(a.get("imagem_alt", ""))}" width="560" height="560" loading="lazy">'
+                 f'<div><small>{e(a["rotulo"])}</small><b>{e(a["titulo"])}</b>'
+                 f'<a href="{e(a["link"])}" target="_blank" rel="noopener sponsored" data-goatcounter-click="anuncio-ebook-noticia" data-goatcounter-title="Clique no anúncio do e-book (notícia)">Quero o e-book por {e(a["preco"])}</a></div></aside>')
     outras = [x for x in f["pilulas"] if x is not p][:4]
     mais = ""
     if outras:
@@ -624,7 +629,7 @@ def pagina_pilula(f: dict, p: dict, cfg: dict) -> str:
              f'<p class="src">Fonte: <a href="{e(p["fonte_url"])}" rel="noopener">{e(p["fonte_nome"])}</a></p>'
              f'<p class="acts"><a class="wa" href="https://wa.me/?text={q(txt_wa)}">Enviar no WhatsApp</a>'
              f'<a href="https://x.com/intent/post?text={q(curto)}">X</a>'
-             f'<a href="https://bsky.app/intent/compose?text={q(curto)}">Bluesky</a></p></div>{duvidas}{convite}{mais}')
+             f'<a href="https://bsky.app/intent/compose?text={q(curto)}">Bluesky</a></p></div>{duvidas}{convite}{mais}{promo}')
     nav = f'<a href="../dia/{f["data"]}.html">Todas as pílulas do dia</a><a href="../index.html">Página inicial</a>'
     ld = json.dumps({"@context": "https://schema.org", "@type": "NewsArticle", "headline": p["titulo"][:110],
                      "description": p["texto"], "datePublished": f["data"], "inLanguage": "pt-BR", "image": [og_img],
@@ -678,7 +683,9 @@ footer{{background:var(--field);color:#fff;padding:20px max(5vw,16px);font-size:
 .dv{{margin:0 0 12px}}.dv dt{{font-weight:700;margin-top:14px}}.dv dd{{margin:2px 0 0}}
 .tb{{list-style:none;padding:0;margin:8px 0 0}}.tb li{{border-top:1px solid var(--line);padding:12px 0}}.tb a{{color:var(--ink);font-weight:600;text-decoration:none}}.tb a:hover{{text-decoration:underline}}.tb .sel{{margin-right:8px;font-size:12px}}
 .canal{{display:flex;gap:14px;align-items:center;justify-content:space-between;flex-wrap:wrap;background:var(--tint);border-radius:16px;padding:16px 20px;margin:26px 0}}.canal a{{background:#ffd23f;color:#121614;border-radius:999px;padding:11px 18px;font-weight:600;font-size:15px;text-decoration:none}}.canal a.wa{{background:#25d366;color:#06301a}}
-:root.leitura .canal{{display:none}}
+.promo{{display:grid;grid-template-columns:minmax(0,130px) minmax(0,1fr);gap:18px;align-items:center;background:var(--field);color:#fff;border-radius:16px;padding:18px;margin:26px 0}}.promo img{{display:block;width:100%;height:auto;border-radius:10px}}.promo small{{display:block;font-size:12px;font-weight:600}}.promo b{{display:block;font:800 20px/1.2 Arial,sans-serif;margin:6px 0 12px}}.promo a{{display:inline-block;background:#ffd23f;color:#121614;border-radius:999px;padding:11px 18px;font-weight:600;font-size:15px;line-height:1.3;text-align:center;text-decoration:none}}
+@media(max-width:480px){{.promo{{grid-template-columns:92px minmax(0,1fr);gap:14px;padding:16px}}.promo b{{font-size:17px}}}}
+:root.leitura .canal,:root.leitura .promo{{display:none}}
 </style>{extra}{contador}</head><body>
 <header><a href="../index.html">{e(cfg.get('nome_do_site', 'Marco Zero'))} <i>0°</i></a><div class="tools"><button type="button" data-leitura>Modo leitura</button><button type="button" data-tema aria-label="Alternar modo claro e escuro">◐</button></div></header>
 <main>{topo}

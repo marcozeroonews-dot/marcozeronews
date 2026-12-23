@@ -19,6 +19,18 @@
   "newsletter_buttondown_usuario": "marcozero",
   "apoio_mensal_url": "",
   "contador_goatcounter": "marcozero",
+  "anuncio": {
+    "ativo": true,
+    "rotulo": "Publicidade · E-book do editor",
+    "titulo": "Saiba onde o dinheiro do seu projeto parou",
+    "texto": "Transforme suas planilhas em painéis claros com o Power BI, mesmo sem saber programar.",
+    "itens": ["10 módulos passo a passo", "3 painéis: projetos, ONGs e orçamento público", "Planilha para praticar e exercícios com respostas"],
+    "preco": "R$ 56,90",
+    "nota": "Compra pela Hotmart, com garantia de 7 dias",
+    "link": "https://go.hotmart.com/A108757363U",
+    "imagem": "anuncios/power-bi-na-pratica.jpg",
+    "imagem_alt": "Capa do e-book Power BI na Prática, de Thomaz Tavares"
+  },
   "adsense": {
     "ativo": false,
     "cliente": "ca-pub-9813918810119486",
