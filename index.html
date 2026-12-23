@@ -1000,12 +1000,12 @@ const horaBelem=()=>+new Date().toLocaleString('en-US',{timeZone:'America/Belem'
 const ehNoite=()=>{const x=horaBelem();return x>=18||x<5};
 const SAUDA={dia:{t:'Bom dia, grupo!',e:'☀️☕',p:'Passa o café que as notícias já chegaram. São só 3, rapidinho.'},
   noite:{t:'Boa noite, grupo!',e:'🌙',p:'Antes de dormir, 3 notícias pra você não ficar por fora.'}};
-const sauda=()=>SAUDA[ehNoite()?'noite':'dia'];
+const sauda=f=>{const s=SAUDA[ehNoite()?'noite':'dia'],e=f&&f.edicao;return e&&e.papo?{...s,p:e.papo}:s};
 const agTit=f=>{const a=isoD(diaManha(f)),h=dt(HOJE);h.setDate(h.getDate()+1);return a===isoD(h)?'Amanhã em Brasília':'Hoje em Brasília'};
 const diaGrupo=f=>{const a=isoD(diaManha(f));return a>HOJE?HOJE:ehNoite()?HOJE:a};
-const manhaText=f=>{const ag=f.agenda||[],s=sauda();
+const manhaText=f=>{const ag=f.agenda||[],s=sauda(f);
   const hoje='\n\n*'+agTit(f)+'*\n'+(ag.length?ag.map(x=>'• '+(x.hora?x.hora+' · ':'')+x.texto).join('\n'):notaAgenda(diaManha(f)));
-  return `*${s.t}* ${s.e}\n${s.p}\n_Marco Zero · ${shortDate(diaGrupo(f)).toLowerCase()}_\n\n${manhaIdx(f).map((i,n)=>{const p=f.pilulas[i];return `${n+1}. *${p.titulo}*\n${p.lista?'São '+p.lista.length+' nomes. Veja a lista: '+pilUrl(p,f.data):p.texto.split(/(?<!\b(?:Dr|Dra|Sr|Sra|Prof|Profa|Cel|art|n)\.)(?<=\.)\s/)[0]}`}).join('\n\n')}${hoje}\n\nTodas as notícias: ${diaUrl(f.data)}\n\nGostou? Passa pra frente! 📲`};
+  return `*${s.t}* ${s.e}\n${s.p}\n_Marco Zero · ${shortDate(diaGrupo(f)).toLowerCase()}_\n\n${manhaIdx(f).map((i,n)=>{const p=f.pilulas[i];return `${n+1}. *${p.titulo}*\n${p.lista?'São '+p.lista.length+' nomes. Veja a lista: '+pilUrl(p,f.data):f.edicao&&f.edicao.papo?p.texto:p.texto.split(/(?<!\b(?:Dr|Dra|Sr|Sra|Prof|Profa|Cel|art|n)\.)(?<=\.)\s/)[0]}`}).join('\n\n')}${hoje}\n\nTodas as notícias: ${diaUrl(f.data)}\n\nGostou? Passa pra frente! 📲`};
 const HOJE=new Date().toLocaleDateString('en-CA',{timeZone:'America/Belem'});
 function hoje(f){
   const el=$('hoje');if(!el)return;const dia=diaUrl(f.data);
@@ -1061,7 +1061,7 @@ function alerta(a){
   el.hidden=false}
 let modoGrupo=null;
 function grupo(){
-  const f=F[0];if(!f)return;const n=ehNoite(),s=sauda(),dm=diaManha(f);modoGrupo=n;
+  const f=F[0];if(!f)return;const n=ehNoite(),s=sauda(f),dm=diaManha(f);modoGrupo=n;
   $('grupo').classList.toggle('noite',n);$('mTit').textContent=s.t;$('mPapo').textContent=s.p;
   $('mDesc').textContent=longDate(diaGrupo(f));$('mAgT').textContent=agTit(f);
   const ag=f.agenda||[];$('mAgenda').innerHTML=ag.length?ag.map(x=>`<li>${x.hora?`<b style="display:inline;font-size:inherit;letter-spacing:0;text-transform:none">${esc(x.hora)}</b> · `:''}${esc(x.texto)}</li>`).join(''):`<li>${esc(notaAgenda(dm))}</li>`;

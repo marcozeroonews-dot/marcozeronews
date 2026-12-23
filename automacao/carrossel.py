@@ -275,6 +275,7 @@ def bom_dia(f: dict, cfg: dict, noite: bool = False) -> Image.Image:
     lua(d, SW - PAD - 50, 124, 46) if noite else sol(d, SW - PAD - 40, 120, 30)
     amanha = dia_da_manha(f)
     saud, papo = SAUDACAO[noite]
+    papo = (f.get("edicao") or {}).get("papo") or papo  # edição com recado próprio, como o Natal
     l1, l2 = data_longa(f["data"] if noite else amanha.isoformat())
     d.text((PAD, 196), f"{l1} {l2}", font=fonte("med", 34), fill=CLARO)
     y = escrever(d, (PAD, 246), [saud, "grupo!"], fonte("black", 116), 116, "#ffffff") + 18
