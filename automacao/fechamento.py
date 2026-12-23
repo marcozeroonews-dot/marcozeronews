@@ -482,7 +482,7 @@ def texto_manha(f: dict, cfg: dict) -> str:
     itens = []
     for n, i in enumerate(indices_manha(f), 1):
         p = f["pilulas"][i]
-        primeira = f"São {len(p['lista'])} nomes. Veja a lista no site." if p.get("lista") else re.split(r"(?<=\.)\s", p["texto"], maxsplit=1)[0]
+        primeira = f"São {len(p['lista'])} nomes. Veja a lista no site." if p.get("lista") else re.split(r"(?<!\bDr\.)(?<!\bDra\.)(?<!\bSr\.)(?<!\bSra\.)(?<!\bProf\.)(?<!\bProfa\.)(?<=\.)\s", p["texto"], maxsplit=1)[0]
         itens.append(f"{n}. *{p['titulo']}*\n{primeira}")
     link = f"\n\nTodas as pílulas: {base_url(cfg)}dia/{f['data']}.html" if base_url(cfg) else ""
     dia = DIAS_SEMANA[d.weekday()].replace("-feira", "")

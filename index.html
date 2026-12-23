@@ -1004,7 +1004,7 @@ const agTit=f=>{const a=isoD(diaManha(f)),h=dt(HOJE);h.setDate(h.getDate()+1);re
 const diaGrupo=f=>{const a=isoD(diaManha(f));return a>HOJE?HOJE:ehNoite()?HOJE:a};
 const manhaText=f=>{const ag=f.agenda||[],s=sauda();
   const hoje='\n\n*'+agTit(f)+'*\n'+(ag.length?ag.map(x=>'• '+(x.hora?x.hora+' · ':'')+x.texto).join('\n'):notaAgenda(diaManha(f)));
-  return `*${s.t}* ${s.e}\n${s.p}\n_Marco Zero · ${shortDate(diaGrupo(f)).toLowerCase()}_\n\n${manhaIdx(f).map((i,n)=>{const p=f.pilulas[i];return `${n+1}. *${p.titulo}*\n${p.lista?'São '+p.lista.length+' nomes. Veja a lista: '+pilUrl(p,f.data):p.texto.split(/(?<=\.)\s/)[0]}`}).join('\n\n')}${hoje}\n\nTodas as notícias: ${diaUrl(f.data)}\n\nGostou? Passa pra frente! 📲`};
+  return `*${s.t}* ${s.e}\n${s.p}\n_Marco Zero · ${shortDate(diaGrupo(f)).toLowerCase()}_\n\n${manhaIdx(f).map((i,n)=>{const p=f.pilulas[i];return `${n+1}. *${p.titulo}*\n${p.lista?'São '+p.lista.length+' nomes. Veja a lista: '+pilUrl(p,f.data):p.texto.split(/(?<!\b(?:Dr|Dra|Sr|Sra|Prof|Profa|Cel|art|n)\.)(?<=\.)\s/)[0]}`}).join('\n\n')}${hoje}\n\nTodas as notícias: ${diaUrl(f.data)}\n\nGostou? Passa pra frente! 📲`};
 const HOJE=new Date().toLocaleDateString('en-CA',{timeZone:'America/Belem'});
 function hoje(f){
   const el=$('hoje');if(!el)return;const dia=diaUrl(f.data);
