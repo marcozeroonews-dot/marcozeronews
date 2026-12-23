@@ -1,7 +1,7 @@
 # Publica o que você aprovou.
 # • Você aprova um rascunho clicando em "Merge" no pedido do GitHub.
 # • Se a data do rascunho é hoje (ou já passou), ele vai para o site na hora.
-# • Se a data é futura, ele fica guardado e sai sozinho às 08h (Brasília) do dia dele.
+# • Se a data é futura, ele fica guardado e sai sozinho às 06h30 (Brasília) do dia dele.
 # Ao publicar: atualiza o site, gera a página do dia, o carrossel do Instagram,
 # o sitemap, o feed e a seleção da manhã, e posta no Bluesky.
 # Depois de publicado, o rascunho vai para automacao/rascunhos/publicados/.
@@ -13,7 +13,7 @@ on:
     paths:
       - "automacao/rascunhos/*.json"
   schedule:
-    - cron: "17 10 * * *"   # 07h17 em Brasília; espera até as 08h em ponto
+    - cron: "37 8 * * *"   # 05h37 em Brasília (o GitHub costuma atrasar); espera até as 06h30 em ponto
   workflow_dispatch:
 
 permissions:
@@ -34,10 +34,10 @@ jobs:
         with:
           python-version: "3.12"
       - run: pip install pillow
-      - name: Esperar até as 08h
+      - name: Esperar até as 06h30
         if: github.event_name == 'schedule'
         run: |
-          alvo=$(date -u -d "$(date -u +%F) 11:00:00" +%s); agora=$(date -u +%s)
+          alvo=$(date -u -d "$(date -u +%F) 09:30:00" +%s); agora=$(date -u +%s)
           if [ "$agora" -lt "$alvo" ]; then sleep $((alvo - agora)); fi
       - name: Publicar o que está aprovado e na data
         env:
@@ -56,7 +56,7 @@ jobs:
             [ "$(basename "$A")" = "retrospectiva-2026.json" ] && continue
             DATA=$(python -c "import json,sys;print(json.load(open(sys.argv[1]))['data'])" "$A")
             if [[ "$DATA" > "$HOJE" ]]; then
-              echo "Aprovado e agendado: $A sai em $DATA às 08h."
+              echo "Aprovado e agendado: $A sai em $DATA às 06h30."
               continue
             fi
             if ! python fechamento.py aprovar "$A"; then

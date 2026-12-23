@@ -1,5 +1,5 @@
 # Todo dia 25, às 17h (Brasília), rascunha o resumo do mês com editorial e abre um pedido para você revisar.
-# Ele sai no último dia do mês, às 08h, depois que você aprovar (Merge).
+# Ele sai no último dia do mês, às 06h30, depois que você aprovar (Merge).
 name: Resumo do mês
 
 on:
@@ -48,5 +48,5 @@ jobs:
             1. Em "Files changed", edite `automacao/rascunhos/resumo-${{ steps.r.outputs.mes }}.json`.
             2. Reescreva o editorial com a sua voz e coloque seu nome em "assinatura".
             3. Apague o campo "revisar" do editorial.
-            4. Clique em "Merge": ele sai no último dia do mês, às 08h.
+            4. Clique em "Merge": ele sai no último dia do mês, às 06h30.
           add-paths: automacao/rascunhos/*

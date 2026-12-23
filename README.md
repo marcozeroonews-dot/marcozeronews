@@ -187,7 +187,7 @@ troca a data da capa por esse título.
 
 Tudo o que sai no site passa por você: o robô (ou eu) abre um pedido no GitHub e você aprova com **Merge**.
 - Rascunho com a data de hoje (ou passada): vai ao ar na hora.
-- Rascunho com data futura: fica guardado e sai sozinho às **08h** (Brasília) do dia dele.
+- Rascunho com data futura: fica guardado e sai sozinho às **06h30** (Brasília) do dia dele.
 - Depois de publicado, o rascunho vai para `automacao/rascunhos/publicados/`.
 - Pílula ou editorial com o campo `"revisar"` não sai: apague o campo quando tiver conferido.
 

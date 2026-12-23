@@ -1,6 +1,6 @@
 # Gastos da bancada: toda noite, às 23h17 (Brasília), lê na página oficial da Câmara
 # quanto cada deputado do Amapá gastou no ano e atualiza data/bancada.json.
-# Roda à noite para não coincidir com as publicações das 08h.
+# Roda à noite para não coincidir com as publicações das 06h30.
 name: Gastos da bancada
 
 on:
