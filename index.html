@@ -173,12 +173,9 @@ a{color:inherit}button,input{font:inherit}
 @media(max-width:760px){.asg{grid-template-columns:minmax(0,1fr);gap:10px}.as{padding:14px 16px}.as p{margin-bottom:8px}}
 .nomes{list-style:none;margin:8px 0;padding:0;columns:2 230px;column-gap:28px}.nomes li{break-inside:avoid;padding:3px 0}.nomes b{display:block;font-size:13px;color:var(--soft);font-weight:600}
 :root.leitura .assuntos{display:none!important}
-.promo{display:grid;grid-template-columns:minmax(0,220px) minmax(0,1fr);gap:28px;align-items:center;margin:24px 0;padding:26px;border-radius:20px;background:var(--field);color:#fff}
-.promo img{display:block;width:100%;height:auto;border-radius:14px}
-.promo small{font-size:12px;font-weight:600}.promo h3{font-size:28px;line-height:1.12;margin:8px 0 10px;color:#fff}.promo p{margin:0}
-.promo ul{list-style:none;margin:14px 0 18px;padding:0}.promo li{margin:6px 0;padding-left:24px;position:relative}.promo li::before{content:"✓";position:absolute;left:0;color:var(--sun);font-weight:700}
-.promo .cta{display:inline-block;background:var(--sun);color:#121614;font-weight:600;padding:14px 24px;border-radius:999px;text-decoration:none;text-align:center}.promo .nt{font-size:13px;margin-top:10px}
-@media(max-width:760px){.promo{grid-template-columns:104px minmax(0,1fr);gap:14px;padding:20px}.promo .cp1{display:contents}.promo .cp1 small{grid-column:1/-1;order:-2}.promo img{order:-1;border-radius:10px}.promo h3{font-size:21px;margin:0;order:-1;align-self:center}.promo .cp1>p,.promo ul,.promo .cta{grid-column:1/-1;margin:0}.promo .cta{display:block}.promo .nt{text-align:center}}
+.promo{display:grid;grid-template-columns:84px minmax(0,1fr) auto;gap:18px;align-items:center;margin-top:18px;padding:14px 18px 14px 14px;border-radius:18px;background:var(--card);border:1px solid var(--line)}
+.promo img{display:block;width:100%;height:auto;border-radius:12px}.promo small{font-size:12px;color:var(--soft)}.promo h3{font-size:18px;line-height:1.2;margin:2px 0 4px}.promo p{margin:0;font-size:14px;color:var(--soft)}
+@media(max-width:620px){.promo{grid-template-columns:72px minmax(0,1fr);gap:12px 14px}.promo p{display:none}.promo .btn{grid-column:1/-1;justify-content:center;text-align:center}}
 .segue{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:20px;align-items:center;margin:18px 0;padding:22px 24px;border-radius:20px;background:var(--tint);border:1px solid var(--line)}
 .segue h3{font-size:22px;margin:0 0 6px}.segue p{margin:0;color:var(--soft)}
 .segue .acts{display:grid;gap:10px}
@@ -432,6 +429,7 @@ d.addEventListener('close',function(){v.pause()})})();
     <a class="tile" href="#cultura"><div class="art2 t4"><svg viewBox="0 0 210 110" aria-hidden="true"><use href="#i-vinil" x="0" y="10" width="100" height="100"/><use href="#i-claquete" x="96" y="4" width="100" height="100"/></svg></div><b>Cultura</b><span>Música, filme e mais</span></a>
     <a class="tile" href="#apoie"><div class="art2 t5"><svg viewBox="0 0 170 140" aria-hidden="true"><use href="#i-acai"/></svg></div><b>Apoie</b><span>Pague um açaí para a redação</span></a>
   </div>
+  <div id="promoHome"></div>
 </div></section>
 
 <style>
@@ -1035,7 +1033,7 @@ function assuntos(){
   $('assuntos').hidden=false}
 // anúncio próprio: preencha "anuncio" em data/config.json. Com "ativo": false ele some
 function promo(){const a=CFG.anuncio;if(!a||!a.ativo||!a.link)return '';
-  return `<aside class="promo" aria-label="Publicidade"><img src="${esc(a.imagem)}" alt="${esc(a.imagem_alt||'')}" width="560" height="560" loading="lazy"><div class="cp1"><small>${esc(a.rotulo)}</small><h3>${esc(a.titulo)}</h3><p>${esc(a.texto)}</p><ul>${(a.itens||[]).map(x=>`<li>${esc(x)}</li>`).join('')}</ul><a class="cta" data-promo href="${esc(a.link)}" target="_blank" rel="noopener sponsored">Quero o e-book por ${esc(a.preco)}</a><p class="nt">${esc(a.nota)}</p></div></aside>`}
+  return `<aside class="promo" aria-label="Publicidade"><img src="${esc(a.imagem)}" alt="${esc(a.imagem_alt||'')}" width="560" height="560" loading="lazy"><div><small>${esc(a.rotulo)}</small><h3>${esc(a.titulo)}</h3><p>${esc(a.texto)}</p></div><a class="btn" data-promo href="${esc(a.link)}" target="_blank" rel="noopener sponsored">Ver o e-book · ${esc(a.preco)}</a></aside>`}
 document.addEventListener('click',e=>{if(e.target.closest('[data-promo]'))try{window.goatcounter.count({path:'anuncio-ebook-inicio',title:'Clique no anúncio do e-book (início)',event:true})}catch(x){}});
 function ultimas(){
   const f=F[0];if(!f)return;
@@ -1049,7 +1047,7 @@ function ultimas(){
   if(hSel==='Todos'&&total>5){const jaVistas=new Set(manhaIdx(f));const resto=ps.filter(([,i])=>!jaVistas.has(i));ps=(resto.length>=5?resto:ps).slice(0,5)}
   const r=CFG.redes||{};const canal=r.canal_whatsapp;
   const segue=canal?`<div class="segue"><div><h3>Receba no seu WhatsApp</h3><p>As pílulas do dia no canal do Marco Zero. É de graça, e os outros seguidores não veem o seu número.</p></div><div class="acts"><a class="btn wa" href="${esc(canal)}" target="_blank" rel="noopener">Seguir o canal</a></div></div>`:'';
-  $('lastPills').innerHTML=ps.map(([p,i],n)=>pillHTML(p,'h'+i,f.data)+(n===2&&hSel==='Todos'?promo():'')).join('')+(hSel==='Todos'?(ps.length<3?promo():'')+segue:'')+(total>ps.length?`<div class="vertodas"><a class="btn sun" href="#compartilhar">Ver todas as ${total} pílulas</a></div>`:'');
+  $('lastPills').innerHTML=ps.map(([p,i],n)=>pillHTML(p,'h'+i,f.data)+(n===2&&hSel==='Todos'?segue:'')).join('')+(ps.length<3&&hSel==='Todos'?segue:'')+(total>ps.length?`<div class="vertodas"><a class="btn sun" href="#compartilhar">Ver todas as ${total} pílulas</a></div>`:'');
 }
 // aviso no topo: preencha data/alerta.json. Some sozinho depois da data "ate" e só aparece quando a pílula dele está publicada
 function alerta(a){
@@ -1079,7 +1077,7 @@ function home(){
   grupo();
   $('heroDate').textContent=((f.edicao&&f.edicao.titulo)||'Pílulas do dia')+' · '+longDate(f.data);
   $('heroWa').href=wa(whole(f));$('mbWa').href=wa(whole(f));store.hero=whole(f);
-  hoje(f);assuntos();
+  hoje(f);assuntos();$('promoHome').innerHTML=promo();
   $('lastDate').textContent=longDate(f.data)+' · '+f.pilulas.length+' pílulas';
   ultimas();
   const b=F.find(x=>x.bancada);
