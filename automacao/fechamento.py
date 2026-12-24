@@ -99,6 +99,18 @@ sempre que houver votos da bancada do Amapá no material. Ignore esporte, clima 
 Entregue as pílulas chamando a ferramenta entregar_pilulas (não responda em texto)."""
 
 
+# Recesso: sem pílulas de decisões judiciais até esta data (inclusive). Depois dela, tudo volta sozinho.
+RECESSO_JURIDICO_ATE = "2027-01-31"
+INSTRUCOES_RECESSO = """
+
+FASE ATUAL (recesso do Judiciário), vale acima do que foi dito antes: NÃO escreva pílulas sobre decisões, julgamentos
+ou teses do STF, do STJ ou de outros tribunais. Dê prioridade, nesta ordem, à formação do novo governo federal
+(ministros, equipe, posse) e ao Amapá, inclusive o novo governo do estado. Se faltar material, entregue menos pílulas."""
+
+
+def recesso_juridico(dia: str) -> bool:
+    return dia <= RECESSO_JURIDICO_ATE
+
 def config() -> dict:
     arq = SITE_DATA / "config.json"
     return json.loads(arq.read_text(encoding="utf-8")) if arq.exists() else {}
@@ -251,6 +263,8 @@ def coletar_rss(dia: dt.date) -> list[dict]:
                 continue
             if quando != dia or not any(s in link for s in feed["secoes"]):
                 continue
+            if "/justica/" in link and recesso_juridico(dia.isoformat()):
+                continue
             itens.append({
                 "casa": "Notícia",
                 "titulo": (it.findtext("title") or "").strip(),
@@ -285,7 +299,7 @@ def rascunho_com_ia(material: list[dict]) -> list[dict]:
     resp = cliente.messages.create(
         model=MODELO_IA,
         max_tokens=4000,
-        system=INSTRUCOES_IA,
+        system=INSTRUCOES_IA + (INSTRUCOES_RECESSO if recesso_juridico(dt.date.today().isoformat()) else ""),
         tools=[ferramenta],
         messages=[{"role": "user", "content": "Material do dia:\n" + json.dumps(material, ensure_ascii=False, indent=1)}],
     )
