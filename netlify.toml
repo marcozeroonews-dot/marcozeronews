@@ -1,8 +1,11 @@
+# O site mudou para o Cloudflare Pages. Este arquivo só vale no Netlify:
+# manda quem abrir o endereço antigo para o novo, na mesma página.
 [build]
   publish = "."
   command = ""
 
-[[headers]]
-  for = "/data/*"
-  [headers.values]
-    Cache-Control = "public, max-age=300"
+[[redirects]]
+  from = "/*"
+  to = "https://marcozeronews.com.br/:splat"
+  status = 301
+  force = true

@@ -45,8 +45,9 @@ as páginas dos dias, o `sitemap.xml`, o `robots.txt` e o `ads.txt`.
 
 1. **Domínio** no registro.br.
 2. **GitHub**: crie um repositório e suba esta pasta.
-3. **Netlify**: *Add new site › Import from Git*, escolha o repositório. Não precisa
-   de comando de build. Em *Domain management*, ligue o domínio.
+3. **Cloudflare Pages** (grátis): *Workers & Pages › Create › Pages › Import an
+   existing Git repository*, escolha o repositório. Sem comando de build e com a
+   pasta de saída vazia. O site fica em `marcozeronews.pages.dev` e no domínio `marcozeronews.com.br`.
 4. **Segredos do robô**: no GitHub, *Settings › Secrets and variables › Actions*,
    crie `ANTHROPIC_API_KEY` e, para o Bluesky, `BLUESKY_HANDLE` e `BLUESKY_SENHA_APP`.
 5. **Newsletter**: crie a conta no Buttondown (veja abaixo).
@@ -65,9 +66,9 @@ as páginas dos dias, o `sitemap.xml`, o `robots.txt` e o `ads.txt`.
 |---|---|---|
 | 17h | robô | coleta Câmara, Senado, votos da bancada do Amapá e notícias; escreve o rascunho; abre um pedido de alteração no GitHub |
 | 18h–20h | você | abre o pedido no celular, edita o arquivo do rascunho se quiser, apaga os campos `"revisar"` conferidos e toca em **Merge** |
-| na hora | robô | publica o dia, gera a página do dia, o sitemap e a seleção da manhã; o Netlify atualiza o site |
+| na hora | robô | publica o dia, gera a página do dia, o sitemap e a seleção da manhã; o Cloudflare Pages atualiza o site |
 | 21h–22h | você | no site: WhatsApp, Status, Instagram, X, Bluesky |
-| manhã | você | na página inicial, **Seleção da manhã › Enviar a seleção** |
+| manhã | você | na página inicial, **Bom dia, grupo! › Mandar no grupo** |
 | sexta | você | `python automacao/fechamento.py newsletter` e envio pelo serviço de e-mail |
 
 A seleção da manhã usa as três primeiras pílulas do dia. Para escolher outras,
@@ -102,10 +103,10 @@ nos posts. Ela tem a prévia com imagem, que aparece no WhatsApp quando o
 
 1. Em registro.br, pesquise `marcozeronews.com.br` › **Registrar**. Você entra
    com a sua conta (ou cria uma, com CPF) e paga R$ 40 por ano.
-2. No Netlify, abra o projeto **marcozeronews** › *Domain management* ›
-   *Add a domain* › `marcozeronews.com.br`. O Netlify mostra os servidores de DNS
-   (algo como `dns1.p0X.nsone.net`).
-3. No registro.br, em *DNS* do domínio, troque os servidores pelos do Netlify.
+2. No Cloudflare, use *Add a domain* com `marcozeronews.com.br` (plano Free). Ele
+   mostra dois servidores de DNS (algo como `xxx.ns.cloudflare.com`). Depois, no
+   projeto **marcozeronews** do Pages, abra *Custom domains* e adicione o domínio.
+3. No registro.br, em *DNS* do domínio, troque os servidores pelos do Cloudflare.
    A troca leva algumas horas; o cadeado (HTTPS) vem sozinho depois.
 4. No `config.json`, coloque `"site_url": "https://marcozeronews.com.br"` e rode
    `python automacao/fechamento.py paginas`.
@@ -186,7 +187,7 @@ troca a data da capa por esse título.
 
 Tudo o que sai no site passa por você: o robô (ou eu) abre um pedido no GitHub e você aprova com **Merge**.
 - Rascunho com a data de hoje (ou passada): vai ao ar na hora.
-- Rascunho com data futura: fica guardado e sai sozinho às **08h** (Brasília) do dia dele.
+- Rascunho com data futura: fica guardado e sai sozinho às **06h30** (Brasília) do dia dele.
 - Depois de publicado, o rascunho vai para `automacao/rascunhos/publicados/`.
 - Pílula ou editorial com o campo `"revisar"` não sai: apague o campo quando tiver conferido.
 
@@ -203,3 +204,26 @@ Comando manual: `python fechamento.py resumo-mes --mes AAAA-MM --assinatura "Seu
 Em `data/config.json`, preencha `trilha.spotify` com o link de uma playlist do Spotify
 (ou `trilha.youtube` com o link de uma playlist do YouTube). O tocador aparece na página inicial
 e em Cultura. Ele só carrega quando o leitor aperta **Tocar aqui**, para o site continuar leve.
+
+
+## "Bom dia, grupo!" e "Boa noite, grupo!"
+
+O bloco da página inicial troca sozinho: das 18h às 5h (horário de Belém) vira "Boa noite, grupo!". Os textos ficam em `SAUDA` (index.html) e `SAUDACAO` (automacao/carrossel.py). Há também a imagem `carrossel/AAAA-MM-DD-boa-noite.png`.
+
+Todo dia aprovado gera, além do carrossel, a imagem `carrossel/AAAA-MM-DD-bom-dia.png` (1080×1920, para o
+Status e os Stories) com **3 notícias** e a caixa **Hoje em Brasília**.
+
+- Os 3 destaques vêm do campo `"manha"` do rascunho (posições das pílulas, começando em 0). Se nenhum for
+  do Amapá e o dia tiver pílula do Amapá, a 3ª vaga vai para ela automaticamente.
+- "Hoje em Brasília" vem do campo `"agenda"` do rascunho, que o robô tenta preencher com as sessões do
+  plenário da Câmara e do Senado do dia seguinte. Dá para editar à mão:
+  `"agenda": [{"hora": "9h", "texto": "Câmara: sessão para votar o PL tal"}]`.
+  Sem agenda, aparece uma nota (recesso, fim de semana ou dia sem sessão).
+- Edição especial (com `"edicao"`) sai de manhã, então a seleção dela é do próprio dia; as pílulas da
+  noite viram a seleção do dia seguinte.
+
+## Vídeo do dia
+
+A página inicial mostra o primeiro item de `data/videos.json`. Para trocar, ponha o vídeo
+(.mp4) e a capa (.jpg, 540×960) na pasta `video/` e acrescente um item no começo da lista.
+O link `/?v=id-do-video` abre o site com aquele vídeo pronto para tocar.

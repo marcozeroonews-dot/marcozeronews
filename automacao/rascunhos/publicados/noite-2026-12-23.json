@@ -1,0 +1,265 @@
+{
+  "data": "2026-12-23",
+  "status": "rascunho",
+  "no_topo": true,
+  "manha": [
+    0,
+    1,
+    3
+  ],
+  "assuntos": [
+    {
+      "titulo": "Novos ministros",
+      "texto": "Os dez nomes anunciados nesta quarta",
+      "pilulas": [
+        "Lula anuncia mais dez ministros e já tem 18 nomes"
+      ]
+    },
+    {
+      "titulo": "Plano de ataques",
+      "texto": "O que a polícia já disse sobre o caso",
+      "pilulas": [
+        "Grupo falava em matar ministros do STF, diz polícia",
+        "Polícia investiga plano de ataques em Brasília perto da posse"
+      ]
+    },
+    {
+      "titulo": "Secretariado do Dr. Furlan",
+      "texto": "Três nomes novos e a lista atualizada",
+      "pilulas": [
+        "Furlan anuncia três nomes: veja a lista atualizada"
+      ]
+    },
+    {
+      "titulo": "Calor no Amapá",
+      "texto": "El Niño, recorde e o que fazer",
+      "pilulas": [
+        "Calor recorde no Amapá: o que o El Niño tem a ver com isso"
+      ]
+    }
+  ],
+  "pilulas": [
+    {
+      "selo": "Planalto",
+      "titulo": "Lula anuncia mais dez ministros e já tem 18 nomes",
+      "texto": "Chegam Camilo Santana (Casa Civil), Rui Costa (Minas e Energia), Gleisi Hoffmann (Desenvolvimento Social), Reginaldo Lopes (Comunicação), Benedita da Silva (Pessoa Idosa) e Jack Rocha (Igualdade Racial). Miriam Belchior muda de pasta. Boulos, Messias e Vinícius Carvalho ficam.",
+      "lista": [
+        [
+          "Casa Civil",
+          "Camilo Santana"
+        ],
+        [
+          "Minas e Energia",
+          "Rui Costa"
+        ],
+        [
+          "Desenvolvimento Social",
+          "Gleisi Hoffmann"
+        ],
+        [
+          "Comunicação Social",
+          "Reginaldo Lopes"
+        ],
+        [
+          "Projetos Estratégicos (nova)",
+          "Miriam Belchior"
+        ],
+        [
+          "Pessoa Idosa (nova)",
+          "Benedita da Silva"
+        ],
+        [
+          "Igualdade Racial",
+          "Jack Rocha"
+        ],
+        [
+          "Secretaria-Geral",
+          "Guilherme Boulos"
+        ],
+        [
+          "Advocacia-Geral da União",
+          "Jorge Messias"
+        ],
+        [
+          "Controladoria-Geral da União",
+          "Vinícius Carvalho"
+        ]
+      ],
+      "fonte_nome": "Jornal Grande Bahia e Preto no Branco",
+      "fonte_url": "https://jornalgrandebahia.com.br/2026/12/lula-anuncia-10-ministros-2027-rui-costa-minas-energia-camilo-gleisi/"
+    },
+    {
+      "selo": "STF",
+      "titulo": "Grupo falava em matar ministros do STF, diz polícia",
+      "texto": "Segundo a Polícia Civil do DF, o grupo investigado por planejar ataques perto da posse também discutia incendiar a sede do STF. Em nota, o presidente do tribunal, Edson Fachin, disse que nenhuma ameaça vai afastar o STF de sua missão.",
+      "fonte_nome": "CNN Brasil e Agora RN",
+      "fonte_url": "https://www.cnnbrasil.com.br/politica/nenhuma-tentativa-de-intimidacao-afastara-o-stf-de-sua-missao-constitucional-diz-fachin-apos-ameacas/",
+      "simples": "A polícia diz que o grupo combinava atacar o STF e matar ministros perto da posse de Lula. O caso está em investigação, e ninguém foi condenado.",
+      "perguntas": [
+        [
+          "O que a polícia encontrou?",
+          "Quatro grupos em aplicativos de mensagem, com tarefas divididas. Nas buscas, apreendeu explosivos, armas, rádios e celulares."
+        ],
+        [
+          "O grupo é de algum partido?",
+          "A polícia diz que, até agora, não identificou uma orientação política explícita."
+        ],
+        [
+          "Quantas pessoas foram presas?",
+          "Duas, em flagrante: uma em Diadema (SP) e outra em Pernambuco. A polícia pediu a prisão de todos os investigados, mas a Justiça Federal autorizou só as buscas nos endereços dos 15 alvos."
+        ],
+        [
+          "O que dizem os suspeitos?",
+          "As reportagens consultadas não trazem a versão deles nem da defesa. Todos são investigados e têm direito de se defender."
+        ]
+      ],
+      "perguntas_fonte": [
+        "Agora RN, com informações da CNN Brasil",
+        "https://agorarn.com.br/brasil/operacao-ante-impetum-grupo-planejava-incendiar-stf-matar-ministros/"
+      ]
+    },
+    {
+      "selo": "Amapá",
+      "titulo": "Furlan anuncia três nomes: veja a lista atualizada",
+      "texto": "O governador eleito anunciou nesta quarta (23) o vereador Alexandre Azevedo na Infraestrutura e o ex-vereador Pastor Davi, da aldeia Kumarumã, nos Povos Indígenas. O cacique Gilberto, da aldeia Kumenê, será o adjunto.",
+      "lista": [
+        [
+          "Infraestrutura (novo)",
+          "Alexandre Azevedo"
+        ],
+        [
+          "Povos Indígenas (novo)",
+          "Pastor Davi"
+        ],
+        [
+          "Adjunto dos Povos Indígenas (novo)",
+          "cacique Gilberto"
+        ],
+        [
+          "Casa Civil",
+          "Diego Santos"
+        ],
+        [
+          "Saúde",
+          "Érica Aymoré"
+        ],
+        [
+          "Fazenda",
+          "Leila Gomes"
+        ],
+        [
+          "Planejamento",
+          "Ivo Melo"
+        ],
+        [
+          "Administração",
+          "Mayla Carvalho"
+        ],
+        [
+          "Segurança",
+          "delegado Estéfano Santos"
+        ],
+        [
+          "Assistência Social",
+          "Pedro Filé"
+        ],
+        [
+          "Trabalho",
+          "Adriano Costa"
+        ],
+        [
+          "Transportes",
+          "Cássio Cruz"
+        ],
+        [
+          "Cidades",
+          "Helson Freitas"
+        ],
+        [
+          "Meio Ambiente",
+          "Valcir Marvulle"
+        ],
+        [
+          "Desenvolvimento Rural",
+          "Binho Oliveira"
+        ],
+        [
+          "Óleo, Gás e Energia",
+          "Rodrigo Vianna"
+        ],
+        [
+          "Ciência e Tecnologia",
+          "Lana Patrícia"
+        ],
+        [
+          "Cultura",
+          "Cristina Almeida"
+        ],
+        [
+          "Turismo",
+          "Lidiane Pimentel"
+        ],
+        [
+          "Desporto e Lazer",
+          "Bruno Igreja"
+        ],
+        [
+          "Comunicação",
+          "Marciane Costa"
+        ],
+        [
+          "Mulheres",
+          "Alessandra Mourão"
+        ],
+        [
+          "Direitos Humanos",
+          "Raimundo Azevedo Costa"
+        ],
+        [
+          "Mobilização",
+          "Ronildo Nobre"
+        ],
+        [
+          "Defesa Civil",
+          "coronel Ivanete Monteiro"
+        ],
+        [
+          "Representação em Brasília",
+          "Professora Goreth"
+        ]
+      ],
+      "fonte_nome": "Diário do Amapá",
+      "fonte_url": "https://www.diariodoamapa.com.br/cadernos/politica/furlan-anuncia-pastor-davi-e-cacique-gilberto-para-secretaria-dos-povos-indigenas/"
+    },
+    {
+      "selo": "Amapá",
+      "titulo": "Calor recorde no Amapá: o que o El Niño tem a ver com isso",
+      "texto": "O estado teve o novembro mais quente desde 1968, com máxima média de 34,6 °C. O El Niño reforça a seca, e a ação humana também pesa nas queimadas. O Amapá passou de 3,6 mil focos de fogo até 18/12, o maior número anual já registrado.",
+      "fonte_nome": "Chico Terra",
+      "fonte_url": "https://chicoterra.com/2026/12/21/amapa-em-2026-recorde-de-queimadas-incendios-e-impactos-ambientais-marcaram-o-ano/",
+      "simples": "O El Niño esquenta as águas do oceano Pacífico e muda o clima. No Amapá, ele traz menos chuva e mais calor. O mato seco pega fogo com facilidade.",
+      "perguntas": [
+        [
+          "Até quando vai o El Niño?",
+          "Ele está no pico, segundo a Climatempo, e deve influenciar o tempo durante todo o verão."
+        ],
+        [
+          "Vai chover em Macapá?",
+          "O Inmet prevê pancadas de chuva para esta quinta (24). Mesmo assim, no início do mês a previsão para dezembro era de cerca de 50 mm, bem menos que a média de 140 mm."
+        ],
+        [
+          "Posso queimar lixo ou folhas no quintal?",
+          "Não. O uso do fogo está proibido em todo o Amapá até 31 de dezembro. Viu um incêndio? Ligue 193, dos Bombeiros."
+        ],
+        [
+          "Como se proteger do calor?",
+          "Beba água mesmo sem sede, evite o sol forte e não deixe crianças, idosos ou animais em carro fechado. Se alguém ficar confuso ou desmaiar, ligue 192."
+        ]
+      ],
+      "perguntas_fonte": [
+        "Chico Terra, Climatempo e Inmet",
+        "https://chicoterra.com/2026/12/02/amapa-registra-recorde-de-calor-e-queimadas-e-previsao-indica-dezembro-com-pouca-chuva/"
+      ]
+    }
+  ]
+}

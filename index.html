@@ -3,21 +3,34 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="google-adsense-account" content="ca-pub-9813918810119486">
+<script>try{var t=localStorage.getItem("mz-theme");if(t)document.documentElement.dataset.theme=t;if(localStorage.getItem("mz-leitura")==="1")document.documentElement.classList.add("leitura");var f=localStorage.getItem("mz-lfs");if(f)document.documentElement.style.setProperty("--lfs",f+"px")}catch(e){}</script>
 <title>Marco Zero</title>
 <meta name="claude:search" content="Site do Marco Zero, canal de notícias políticas em pílulas curtas para WhatsApp sobre governo federal, Congresso, STF e o Amapá em Brasília. Tem as pílulas do dia com botões de copiar, enviar e gerar imagem para o Status, uma página de STF e STJ, arquivo de edições, prévia da newsletter de sexta, página do Amapá com votos da bancada, seção Cultura com dicas de música, filme, documentário, vídeo e entrevista, e um gerador de imagem vertical de cada pílula para o Status do WhatsApp, uma seleção da manhã para repassar, uma página de apoio por Pix ("pague um açaí para a redação") e páginas institucionais. Ilustrações do Congresso, do mapa do Amapá com o rio Amazonas, da bandeira do Amapá com uma caixa de marabaixo e atalhos ilustrados para cada seção. Visual de portal de notícias com faixa verde-escura e linha do Equador amarela.">
 <meta name="description" content="Seu site de notícias para compartilhar no WhatsApp: pílulas sobre o governo federal, o Congresso e o Amapá.">
 <meta property="og:title" content="Marco Zero">
 <meta property="og:description" content="Pílulas curtas sobre o governo federal, o Congresso, o STF e o Amapá em Brasília, prontas para mandar no WhatsApp e postar no Status.">
 <meta property="og:type" content="website">
-<meta property="og:image" content="og-image.png">
+<meta property="og:image" content="https://marcozeronews.com.br/og-image.png?v=2">
+<meta property="og:url" content="https://marcozeronews.com.br/">
+<meta property="og:site_name" content="Marco Zero">
+<meta property="og:locale" content="pt_BR">
+<link rel="canonical" href="https://marcozeronews.com.br/">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 64 64%22%3E%3Ccircle cx=%2232%22 cy=%2232%22 r=%2232%22 fill=%22%230d3b36%22/%3E%3Ctext x=%2232%22 y=%2242%22 font-family=%22Arial%22 font-weight=%22800%22 font-size=%2228%22 fill=%22%23ffcc33%22 text-anchor=%22middle%22%3E0%C2%B0%3C/text%3E%3C/svg%3E">
+<!-- cartão do X: símbolo 0° ao lado do título. No WhatsApp continua a imagem do barquinho (og:image) -->
+<meta name="twitter:card" content="summary">
+<meta name="twitter:site" content="@marcozeronews_">
+<meta name="twitter:title" content="Marco Zero">
+<meta name="twitter:description" content="Pílulas curtas sobre o governo federal, o Congresso, o STF e o Amapá em Brasília, prontas para compartilhar.">
+<meta name="twitter:image" content="https://marcozeronews.com.br/logo-x.jpg">
+<meta name="twitter:image:alt" content="Marco Zero, 0 grau">
+<link rel="icon" type="image/png" sizes="192x192" href="/icone.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#101413);--ink:light-dark(#121614,#ebefec);--soft:light-dark(#56605b,#a7b1ac);--line:light-dark(#e2e6e3,#27302c);--field:light-dark(#007a5e,#00513f);--onf:#ffffff;--sun:#ffd23f;--card:light-dark(#ffffff,#161c1a);--tint:light-dark(#f3f6f4,#151b19);--pl:light-dark(#8a6400,#ffd45c);--ec:light-dark(#0e7490,#67d3ea);--tr:light-dark(#be185d,#f78fbd);--ca:light-dark(#1f7a4d,#62d39a);--se:light-dark(#1d4e89,#86b6f2);--sf:light-dark(#7a1f3d,#f08fb0);--sj:light-dark(#5b3fb5,#b9a6ff);--ap:light-dark(#c2410c,#ff9a62);--cu:light-dark(#9d174d,#f9a8d4)}
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#101413);--ink:light-dark(#121614,#ebefec);--soft:light-dark(#56605b,#a7b1ac);--line:light-dark(#e2e6e3,#27302c);--field:light-dark(#007a5e,#00513f);--onf:#ffffff;--sun:#ffd23f;--card:light-dark(#ffffff,#161c1a);--tint:light-dark(#f3f6f4,#151b19);--pl:light-dark(#8a6400,#ffd45c);--ec:light-dark(#0e7490,#67d3ea);--tr:light-dark(#be185d,#f78fbd);--ca:light-dark(#1f7a4d,#62d39a);--se:light-dark(#1d4e89,#86b6f2);--sf:light-dark(#7a1f3d,#f08fb0);--sj:light-dark(#5b3fb5,#b9a6ff);--ap:light-dark(#c2410c,#ff9a62);--cu:light-dark(#9d174d,#f9a8d4);--sa:light-dark(#3f6212,#bef264)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:72px}
@@ -55,6 +68,31 @@ a{color:inherit}button,input{font:inherit}
 .menu a[aria-current=page]{opacity:1;box-shadow:inset 0 -3px 0 var(--sun)}
 .top .btn{min-height:36px}
 @media(max-width:820px){.top .wrap{gap:6px}.menu{order:3;width:100%}}
+.topr{display:flex;align-items:center;gap:12px}
+.redes{display:inline-flex;gap:8px;flex-wrap:wrap;align-items:center}
+.redes a,.redes .rb{width:34px;height:34px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;color:#fff;text-decoration:none;transition:transform .15s}
+.redes a:hover{transform:translateY(-1px)}
+.redes svg{width:16px;height:16px}
+.redes .r-instagram{background:radial-gradient(circle at 30% 110%,#fdc468 0%,#f77737 25%,#e1306c 55%,#833ab4 90%)}
+.redes .r-x{background:#111}.redes .r-bluesky{background:#1185fe}.redes .r-canal_whatsapp{background:#25d366;color:#06301a}.redes .r-tiktok{background:#111}
+.top .redes a{box-shadow:0 0 0 1.5px rgba(255,255,255,.35)}
+@media(max-width:1439px){.top .redes{display:none}}
+.tema{width:36px;height:36px;border-radius:50%;border:1.5px solid rgba(255,255,255,.35);background:transparent;color:#fff;display:inline-flex;align-items:center;justify-content:center;cursor:pointer;padding:0}
+.tema svg{width:18px;height:18px}.tema .t-sol{display:none}
+:root[data-theme=dark] .tema .t-sol{display:block}:root[data-theme=dark] .tema .t-lua{display:none}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .tema .t-sol{display:block}:root:not([data-theme=light]) .tema .t-lua{display:none}}
+.lerbar{position:fixed;right:16px;bottom:16px;z-index:15;display:none;gap:6px;align-items:center;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:999px;padding:6px;box-shadow:0 10px 30px rgba(0,0,0,.18)}
+.lerbar button{min-height:36px;min-width:40px;border-radius:999px;border:1px solid var(--line);background:transparent;color:inherit;font-weight:700;cursor:pointer;padding:0 12px}
+.lerbar .sair{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+:root.leitura .lerbar{display:flex}
+:root.leitura{--lfs:19px}
+:root.leitura .pill{grid-template-columns:minmax(0,1fr);max-width:68ch;margin-inline:auto;gap:6px;padding:26px 0}
+:root.leitura .pill h3{font-size:calc(var(--lfs) + 7px);line-height:1.2}
+:root.leitura .pill p{font-size:var(--lfs);line-height:1.75}
+:root.leitura .pill .mini,:root.leitura .segue,:root.leitura .promo,:root.leitura .ad,:root.leitura .scene,:root.leitura .how,:root.leitura #hFilters,:root.leitura .mbar{display:none!important}
+:root.leitura .pill .src{font-size:15px}
+:root.leitura [data-leitura]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+
 </style>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
 <symbol id="i-monumento" viewBox="0 0 100 200"><rect x="22" y="188" width="56" height="12" rx="2" fill="#c9d6cf"/><path d="M38 190 44 34h12l6 156Z" fill="#e9efe9"/><path d="M50 34h6l6 156H50Z" fill="#c9d6cf"/><rect x="39" y="8" width="22" height="34" rx="4" fill="#e9efe9"/><circle cx="50" cy="24" r="7" fill="#ffcc33"/></symbol>
@@ -68,6 +106,10 @@ a{color:inherit}button,input{font:inherit}
 <symbol id="i-microfone" viewBox="0 0 100 100"><rect x="36" y="8" width="28" height="50" rx="14" fill="#e9efe9"/><path d="M40 22h20M40 32h20M40 42h20" stroke="#c9d6cf" stroke-width="3"/><path d="M26 44q24 40 48 0" fill="none" stroke="#ffcc33" stroke-width="6" stroke-linecap="round"/><path d="M50 66v20" stroke="#e9efe9" stroke-width="6"/><rect x="32" y="86" width="36" height="7" rx="3" fill="#e9efe9"/></symbol>
 <symbol id="i-bandeira" viewBox="0 0 112 84"><rect x="2" y="0" width="4" height="84" rx="2" fill="#d9c7a0"/><g transform="translate(6 4)"><rect width="100" height="70" fill="#1f5fae"/><rect y="24" width="100" height="22" fill="#2a9a4a"/><rect y="24" width="100" height="2.4" fill="#fff"/><rect y="26.4" width="100" height="1.6" fill="#111"/><rect y="42.6" width="100" height="1.6" fill="#111"/><rect y="44.2" width="100" height="2.4" fill="#fff"/><rect y="46.6" width="100" height="23.4" fill="#f5c400"/><path d="M0 0 40 35 0 70Z" fill="#2a9a4a"/><g transform="translate(16 35) rotate(45)"><rect x="-8" y="-8" width="16" height="16" fill="#fff" stroke="#111" stroke-width="1.6"/><rect x="-11" y="-11" width="6" height="6" fill="#111"/><rect x="5" y="-11" width="6" height="6" fill="#111"/><rect x="-11" y="5" width="6" height="6" fill="#111"/><rect x="5" y="5" width="6" height="6" fill="#111"/><rect x="-3" y="-3" width="6" height="6" fill="#111"/></g></g></symbol>
 <symbol id="i-marabaixo" viewBox="0 0 120 130"><ellipse cx="60" cy="112" rx="40" ry="10" fill="rgba(0,0,0,.18)"/><rect x="22" y="34" width="76" height="72" fill="#8a4b22"/><path d="M22 34h76v72H22Z" fill="url(#mbw)"/><ellipse cx="60" cy="106" rx="38" ry="11" fill="#6b3818"/><path d="M24 40 38 98 52 40 66 98 80 40 94 98" fill="none" stroke="#f3e6c8" stroke-width="3" stroke-linejoin="round"/><rect x="22" y="38" width="76" height="6" fill="#e8553b"/><rect x="22" y="96" width="76" height="6" fill="#e8553b"/><ellipse cx="60" cy="34" rx="38" ry="11" fill="#f3e6c8" stroke="#c9b48a" stroke-width="2"/><rect x="62" y="4" width="6" height="44" rx="3" transform="rotate(32 65 26)" fill="#d9c7a0"/><circle cx="76" cy="6" r="5" fill="#d9c7a0" transform="rotate(32 65 26)"/><g transform="translate(18 78)"><circle r="7" fill="#ff7aa8"/><circle r="3" fill="#ffd23f"/></g><g transform="translate(102 66)"><circle r="6" fill="#ffd23f"/><circle r="2.5" fill="#e8553b"/></g><linearGradient id="mbw" x1="0" x2="1"><stop offset="0" stop-color="#6b3818"/><stop offset=".45" stop-color="#a65c2c"/><stop offset="1" stop-color="#6b3818"/></linearGradient></symbol>
+<symbol id="i-mapa-ap" viewBox="640 0 260 250"><path d="M640 189.6H900" stroke="var(--mapline,#fff)" stroke-width="2" stroke-dasharray="6 6" opacity=".6"/><path d="M827.9 29.2 828.1 31.8 832.2 34.0 831.7 53.9 834.3 61.3 834.6 67.8 837.5 77.4 839.1 77.8 841.6 84.0 841.0 90.0 843.1 89.3 844.6 91.7 847.9 102.7 847.1 104.1 854.3 101.3 857.4 101.6 861.1 106.1 865.7 117.5 871.5 117.9 878.3 121.4 880.2 130.4 879.5 141.9 877.4 145.3 877.6 149.8 871.5 158.3 871.5 161.5 862.6 162.5 858.8 164.7 853.0 177.3 848.5 182.2 837.9 186.8 831.8 193.1 826.6 194.3 816.9 210.1 808.1 221.0 807.7 231.0 804.1 235.2 799.7 236.2 798.2 234.9 796.9 236.4 795.8 234.4 795.7 236.3 793.0 236.7 792.4 239.0 790.4 235.4 781.9 234.2 780.9 232.1 778.1 231.6 777.6 227.0 779.1 224.7 777.0 222.8 773.7 223.8 775.3 218.8 774.3 213.1 769.6 213.0 767.1 208.0 767.6 201.7 761.2 195.6 758.1 195.4 754.8 185.8 751.4 181.8 751.5 179.2 748.2 174.3 751.0 162.2 738.8 152.4 736.8 144.5 739.2 143.3 738.2 139.9 733.8 141.1 733.7 136.0 729.2 136.1 729.2 133.3 728.5 134.7 726.8 134.2 726.5 132.3 725.9 134.1 723.1 132.6 721.2 133.9 719.4 131.4 717.8 132.1 718.1 130.8 715.3 130.6 714.9 128.8 711.8 130.1 709.5 124.0 707.9 123.3 707.6 124.6 702.8 119.9 689.5 118.8 685.1 118.0 685.1 110.9 682.7 105.6 684.7 101.5 680.3 92.2 685.5 90.7 687.8 91.7 688.7 96.5 691.2 96.1 697.8 101.2 707.7 102.4 716.2 100.3 717.8 97.7 718.9 98.6 719.8 97.0 722.5 96.9 721.8 95.9 724.5 94.4 726.3 95.4 725.3 97.1 733.6 99.3 736.9 99.1 736.5 98.1 741.7 95.4 746.0 98.8 744.0 100.7 744.5 102.8 745.5 101.2 751.3 101.0 757.5 102.8 761.0 98.6 768.3 94.7 773.0 88.9 774.1 86.5 772.9 84.2 779.9 73.2 781.9 62.7 787.5 57.5 798.3 38.2 803.1 34.3 805.0 30.1 809.4 27.8 813.2 12.6 815.6 12.7 825.1 21.9 827.9 29.2Z" fill="var(--mapfill,rgba(255,255,255,.14))" stroke="#ffd23f" stroke-width="3.5" stroke-linejoin="round"/><text x="768" y="118" fill="var(--maptext,#fff)" font-family="Archivo,Arial" font-weight="800" font-size="20" letter-spacing="2">AMAPÁ</text><circle cx="832.6" cy="188.2" r="7" fill="#ffd23f" stroke="var(--mapdot,#007a5e)" stroke-width="2.5"/><text x="820" y="178" fill="var(--maptext,#fff)" font-family="Inter,Arial" font-weight="600" font-size="15" text-anchor="end">Macapá</text><text x="896" y="208" fill="var(--maptext,#fff)" opacity=".75" font-family="Inter,Arial" font-size="12" text-anchor="end">linha do Equador</text></symbol>
+<symbol id="i-sol" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.5" fill="currentColor"/><g stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></g></symbol>
+<symbol id="i-lua" viewBox="0 0 24 24"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5Z" fill="currentColor"/></symbol>
+<symbol id="i-livro" viewBox="0 0 24 24"><path d="M3 5.5C5.5 4 9 4 12 6c3-2 6.5-2 9-.5V19c-2.5-1.5-6-1.5-9 .5-3-2-6.5-2-9-.5Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M12 6v13.5" stroke="currentColor" stroke-width="2"/></symbol>
 <symbol id="i-celular" viewBox="0 0 120 130"><rect x="30" y="6" width="60" height="118" rx="12" fill="#121614"/><rect x="35" y="16" width="50" height="98" rx="6" fill="#e9efe9"/><rect x="40" y="26" width="32" height="12" rx="6" fill="#fff" stroke="#c9d6cf"/><rect x="48" y="44" width="32" height="12" rx="6" fill="#25d366"/><rect x="40" y="62" width="26" height="12" rx="6" fill="#fff" stroke="#c9d6cf"/><rect x="44" y="80" width="36" height="22" rx="6" fill="#25d366"/><circle cx="98" cy="30" r="16" fill="#25d366"/><path d="M90 31l5 5 10-11" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M8 70l18-6-6 18-3-8Z" fill="#ffd23f"/></symbol>
 <symbol id="i-envelope" viewBox="0 0 130 100"><rect x="10" y="22" width="110" height="72" rx="8" fill="#e9efe9"/><path d="M10 30 65 66 120 30" fill="none" stroke="#c9d6cf" stroke-width="4"/><rect x="34" y="4" width="62" height="40" rx="4" fill="#fff" stroke="#c9d6cf" stroke-width="2"/><rect x="42" y="13" width="34" height="5" rx="2" fill="#007a5e"/><rect x="42" y="23" width="46" height="4" rx="2" fill="#c9d6cf"/><rect x="42" y="31" width="40" height="4" rx="2" fill="#c9d6cf"/><path d="M10 94 55 60M120 94 75 60" stroke="#c9d6cf" stroke-width="3"/><circle cx="112" cy="20" r="12" fill="#ffd23f"/><text x="112" y="25" font-family="Arial" font-weight="800" font-size="14" text-anchor="middle" fill="#121614">1</text></symbol>
 <symbol id="i-ig" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.3" cy="6.7" r="1.3" fill="currentColor"/></symbol>
@@ -80,9 +122,9 @@ a{color:inherit}button,input{font:inherit}
   <div class="wrap">
     <a class="logo" href="#inicio">Marco Zero <i>0°</i></a>
     <nav class="menu" aria-label="Seções">
-      <a href="#inicio">Início</a><a href="#compartilhar">Para compartilhar</a><a href="#justica">STF e STJ</a><a href="#amapa">Amapá</a><a href="#cultura">Cultura</a><a href="#newsletter">Newsletter</a><a href="#sobre">Sobre</a>
+      <a href="#inicio">Início</a><a href="#compartilhar">Para compartilhar</a><a href="#justica">STF e STJ</a><a href="#amapa">Amapá</a><a href="#cultura">Cultura</a><a href="#newsletter">Newsletter</a><a href="#sobre">Sobre</a><a href="#contato">Contato</a>
     </nav>
-    <a class="btn sun" href="#apoie">Apoie</a>
+    <div class="topr"><span class="redes" data-redes></span><button class="tema" type="button" id="tema" aria-label="Alternar modo claro e escuro" title="Modo claro/escuro"><svg class="t-lua"><use href="#i-lua"/></svg><svg class="t-sol"><use href="#i-sol"/></svg></button><a class="btn sun" href="#apoie">Apoie</a></div>
   </div>
 </header>
 
@@ -90,29 +132,55 @@ a{color:inherit}button,input{font:inherit}
 <!-- ============ INÍCIO ============ -->
 <div data-view="inicio">
 <style>
+.alerta{background:#ffd23f;color:#121614;padding-block:14px}
+.alerta .wrap{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:6px 18px;align-items:center}
+.alerta .cap{width:76px;min-height:76px;padding:0;border:0;border-radius:16px;background:#121614;color:#fff;cursor:pointer;grid-row:1/3;display:grid;place-content:center;justify-items:center;gap:6px;font:600 12.5px Inter,Arial,sans-serif}
+.alerta .cap svg{width:26px;height:26px;margin-left:3px;fill:#ffd23f}
+.alerta .rot{font-size:12px;font-weight:700;letter-spacing:.07em;text-transform:uppercase}
+.alerta h2{font-size:clamp(20px,2.3vw,28px);margin:2px 0 0;line-height:1.15}
+.alerta .tit{grid-row:1/3}.alerta .acts{display:flex;gap:8px;grid-row:1/3}
+.alerta .btn{border-color:transparent;background:#121614;color:#fff;box-shadow:none}.alerta .btn.wa{background:#fff;color:#121614}
+@media(max-width:760px){.alerta .wrap{grid-template-columns:auto minmax(0,1fr);gap:10px 14px}.alerta .cap{align-self:stretch}.alerta .tit{grid-row:1;align-self:end}.alerta .acts{grid-row:2;grid-column:2;align-self:start}}
+</style>
+<section class="alerta band" id="alerta" hidden aria-label="Ponto de atenção"></section>
+
+<style>
 .hero{background:var(--field);color:var(--onf);position:relative;overflow:hidden;padding-bottom:0}
-.scene{display:block;width:calc(100% + 2*max(5vw,16px));height:clamp(170px,20vw,280px);margin:clamp(28px,6vw,90px) calc(-1*max(5vw,16px)) 0}
+.scene{display:block;width:calc(100% + 2*max(5vw,16px));height:clamp(80px,11.7vw,180px);margin:clamp(20px,3vw,40px) calc(-1*max(5vw,16px)) 0}
 .hero .wrap{position:relative;z-index:1;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(24px,4vw,56px);align-items:center}
 .kick{font-size:14px;color:var(--sun);font-weight:600;margin-bottom:10px}
-.hero h1{font-size:clamp(34px,5vw,54px);max-width:16ch}
+.hero h1{font-size:clamp(32px,4.2vw,48px);max-width:16ch}
 .hero .lead{font-size:18px;max-width:50ch;opacity:.92;margin:18px 0 24px}
 .heroacts{display:flex;gap:10px;flex-wrap:wrap}
 .hero .btn:not(.wa):not(.sun){color:var(--onf);border-color:rgba(255,255,255,.35)}
-.ph{justify-self:center;margin:0;display:grid;gap:12px;justify-items:center}
-.ph-frame{position:relative;width:min(290px,25vw,100%);aspect-ratio:300/518;border-radius:46px;background:#0b0d0c;padding:10px;box-shadow:0 0 0 2px #3a403d,0 30px 60px rgba(0,0,0,.35);cursor:pointer;overflow:hidden;transform:rotate(-2deg)}
-.ph-frame img{position:absolute;inset:10px;width:calc(100% - 20px);height:calc(100% - 20px);object-fit:contain;border-radius:36px;background:#007a5e}
-.ph-island{position:absolute;top:18px;left:50%;transform:translateX(-50%);width:88px;height:24px;border-radius:20px;background:#0b0d0c;z-index:3}
-.ph-bars{position:absolute;top:48px;left:24px;right:24px;display:flex;gap:4px;z-index:3}
-.ph-bars i{flex:1;height:3px;border-radius:3px;background:rgba(255,255,255,.35);overflow:hidden}
-.ph-bars i b{display:block;height:100%;width:0;background:#fff}
-.ph-bars i.done b{width:100%}
-.ph-bars i.now b{width:100%;transition:width 4s linear}
-.ph-head{position:absolute;top:64px;left:24px;right:24px;display:flex;align-items:center;gap:8px;color:#fff;z-index:3;font-size:13px}
-.ph-head small{opacity:.75}
-.ph-av{width:30px;height:30px;border-radius:50%;background:#fff;color:#007a5e;display:grid;place-items:center;font:800 12px Archivo,sans-serif}
-.ph-foot{position:absolute;left:22px;right:22px;bottom:20px;z-index:3;display:flex;justify-content:space-between;align-items:center;gap:8px;color:#fff;font-size:12px;border:1.5px solid rgba(255,255,255,.55);border-radius:999px;padding:6px 14px;background:rgba(0,0,0,.15)}
-.ph figcaption{font-size:13px;opacity:.85}
-@media (prefers-reduced-motion:reduce){.ph-frame{transform:none}}
+.hoje{justify-self:end;width:100%;max-width:470px;background:var(--card);color:var(--ink);border-radius:22px;padding:22px 24px 20px;box-shadow:0 30px 60px rgba(0,0,0,.28);display:grid;gap:12px}
+.hoje .tag{display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--soft)}
+.hoje h2{font-size:clamp(22px,2.2vw,28px);line-height:1.15;margin:0}
+.hoje h2 a{color:inherit;text-decoration:none}.hoje h2 a:hover{text-decoration:underline;text-decoration-thickness:2px}
+.hoje .t{margin:0;color:var(--soft);display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.hoje .acts{display:flex;gap:8px;flex-wrap:wrap}
+.hoje ul{list-style:none;margin:2px 0 0;padding:12px 0 0;border-top:1px solid var(--line);display:grid;gap:10px}
+.hoje li a{display:grid;grid-template-columns:auto minmax(0,1fr);gap:10px;align-items:baseline;color:var(--ink);text-decoration:none;font-weight:600;font-size:15px;line-height:1.3}
+.hoje li a:hover b{text-decoration:underline}
+.hoje li .sel{font-size:11px;padding:1px 7px}
+.hoje.esp{max-width:360px}
+.hoje.esp img{display:block;width:100%;aspect-ratio:1080/1350;object-fit:cover;border-radius:14px;box-shadow:0 1px 0 var(--line)}
+.novo{display:inline-block;margin-left:6px;font-size:11px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;padding:2px 8px;border-radius:999px;background:var(--sun);color:#121614;vertical-align:middle}
+.assuntos{padding-block:clamp(22px,2.6vw,34px)}.assuntos h2{font-size:clamp(22px,2.4vw,28px);margin-bottom:14px}
+.asg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+@media(min-width:761px){.asg:has(>:nth-child(4):last-child){grid-template-columns:repeat(2,minmax(0,1fr))}}
+.as{display:flex;flex-direction:column;gap:4px;padding:18px 20px;border:1px solid var(--line);border-radius:18px;background:var(--card)}
+.as h3{font-size:20px;line-height:1.15}.as p{margin:0 0 12px;color:var(--soft);font-size:15px}.as .acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:auto}
+@media(max-width:760px){.asg{grid-template-columns:minmax(0,1fr);gap:10px}.as{padding:14px 16px}.as p{margin-bottom:8px}}
+.nomes{list-style:none;margin:8px 0;padding:0;columns:2 230px;column-gap:28px}.nomes li{break-inside:avoid;padding:3px 0}.nomes b{display:block;font-size:13px;color:var(--soft);font-weight:600}
+:root.leitura .assuntos{display:none!important}
+.promo{display:grid;grid-template-columns:84px minmax(0,1fr) auto;gap:18px;align-items:center;margin-top:18px;padding:14px 18px 14px 14px;border-radius:18px;background:var(--card);border:1px solid var(--line)}
+.promo+.promo{margin-top:12px}.promo img{display:block;width:100%;height:auto;border-radius:12px}.promo small{font-size:12px;color:var(--soft)}.promo h3{font-size:18px;line-height:1.2;margin:2px 0 4px}.promo p{margin:0;font-size:14px;color:var(--soft)}
+@media(max-width:620px){.promo{grid-template-columns:72px minmax(0,1fr);gap:12px 14px}.promo p{display:none}.promo .btn{grid-column:1/-1;justify-content:center;text-align:center}}
+.segue{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:20px;align-items:center;margin:18px 0;padding:22px 24px;border-radius:20px;background:var(--tint);border:1px solid var(--line)}
+.segue h3{font-size:22px;margin:0 0 6px}.segue p{margin:0;color:var(--soft)}
+.segue .acts{display:grid;gap:10px}
+@media(max-width:760px){.segue{grid-template-columns:minmax(0,1fr)}}
 .screen{background:#ece5dd;border-radius:28px;overflow:hidden;color:#121614}
 .wtop{background:#075e54;color:#fff;padding:13px 16px;font-size:15px;font-weight:600;display:flex;align-items:center;gap:10px}
 .wtop span{width:30px;height:30px;border-radius:50%;background:#007a5e;color:var(--sun);display:grid;place-items:center;font-family:Archivo,sans-serif;font-size:13px}
@@ -121,7 +189,7 @@ a{color:inherit}button,input{font:inherit}
 .bub{background:#fff;border-radius:10px 10px 10px 2px;padding:10px 12px;font-size:13.5px;line-height:1.45;box-shadow:0 1px 1px rgba(0,0,0,.12);white-space:pre-line}
 .bub b{font-weight:700}
 .time{display:block;text-align:right;font-size:11px;color:#888;margin-top:4px}
-@media(max-width:800px){.hero .wrap{grid-template-columns:minmax(0,1fr)}.hero .ph{display:none}.hero .lead{font-size:17px;margin:12px 0 18px}}
+@media(max-width:800px){.hero .wrap{grid-template-columns:minmax(0,1fr)}.hoje{justify-self:stretch;max-width:none}.hoje.esp{max-width:340px;justify-self:center}.hero .lead{font-size:17px;margin:12px 0 18px}}
 </style>
 <section class="hero band">
   <div class="wrap">
@@ -134,33 +202,28 @@ a{color:inherit}button,input{font:inherit}
         <button class="btn" type="button" id="heroCp">Copiar texto</button>
       </div>
     </div>
-    <figure class="ph" aria-label="Prévia de uma pílula no Status do WhatsApp">
-      <div class="ph-frame" id="phFrame" role="button" tabindex="0" title="Toque para passar">
-        <div class="ph-island"></div>
-        <div class="ph-bars" id="phBars"></div>
-        <img id="phImg" alt="Pílula do Marco Zero no formato de Status">
-        <div class="ph-foot"><span>Responder</span><svg width="18" height="18"><use href="#i-zap"/></svg></div>
-      </div>
-      <figcaption>Assim a pílula aparece no seu Status</figcaption>
-    </figure>
+    <div class="hoje" id="hoje" aria-live="polite"></div>
   </div>
-  <svg class="scene" viewBox="0 0 1200 280" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
-<circle cx="1050" cy="74" r="60" fill="#ffd23f" opacity=".14"/><circle cx="1050" cy="74" r="32" fill="#ffd23f" opacity=".28"/>
-<path d="M0 178Q160 150 330 172T640 176V280H0Z" fill="#0b8f6d"/>
-<path d="M0 205q10 -12 22 0q17 -13 27 0q15 -14 22 0q13 -15 27 0q11 -16 22 0q18 -17 27 0q16 -18 22 0q14 -19 27 0q12 -20 22 0q10 -21 27 0q17 -22 22 0q15 -23 27 0q13 -12 22 0q11 -13 27 0q18 -14 22 0q16 -15 27 0q14 -16 22 0q12 -17 27 0q10 -18 22 0q17 -19 27 0q15 -20 22 0q13 -21 27 0q11 -22 22 0q18 -23 27 0q16 -12 22 0q14 -13 27 0q12 -14 22 0q10 -15 27 0q17 -16 22 0q15 -17 27 0V280H0Z" fill="#005c47"/>
-<use href="#i-congresso" x="270" y="90" width="300" height="125"/>
-<path d="M0 252C200 244 420 266 600 264S760 260 792 246S828 212 842 199S884 176 960 162S1110 140 1200 138V280H0Z" fill="#c08a55"/>
-<path d="M0 252C200 244 420 266 600 264S760 260 792 246S828 212 842 199S884 176 960 162S1110 140 1200 138" fill="none" stroke="#e7c193" stroke-width="4" opacity=".8"/>
-<path d="M60 268q18-7 36 0t36 0M330 274q18-7 36 0t36 0M980 200q18-7 36 0t36 0M1080 182q18-7 36 0t36 0" fill="none" stroke="#f3dcbd" stroke-width="3" stroke-linecap="round" opacity=".75"/>
-<path d="M827.9 29.2 828.1 31.8 832.2 34.0 831.7 53.9 834.3 61.3 834.6 67.8 837.5 77.4 839.1 77.8 841.6 84.0 841.0 90.0 843.1 89.3 844.6 91.7 847.9 102.7 847.1 104.1 854.3 101.3 857.4 101.6 861.1 106.1 865.7 117.5 871.5 117.9 878.3 121.4 880.2 130.4 879.5 141.9 877.4 145.3 877.6 149.8 871.5 158.3 871.5 161.5 862.6 162.5 858.8 164.7 853.0 177.3 848.5 182.2 837.9 186.8 831.8 193.1 826.6 194.3 816.9 210.1 808.1 221.0 807.7 231.0 804.1 235.2 799.7 236.2 798.2 234.9 796.9 236.4 795.8 234.4 795.7 236.3 793.0 236.7 792.4 239.0 790.4 235.4 781.9 234.2 780.9 232.1 778.1 231.6 777.6 227.0 779.1 224.7 777.0 222.8 773.7 223.8 775.3 218.8 774.3 213.1 769.6 213.0 767.1 208.0 767.6 201.7 761.2 195.6 758.1 195.4 754.8 185.8 751.4 181.8 751.5 179.2 748.2 174.3 751.0 162.2 738.8 152.4 736.8 144.5 739.2 143.3 738.2 139.9 733.8 141.1 733.7 136.0 729.2 136.1 729.2 133.3 728.5 134.7 726.8 134.2 726.5 132.3 725.9 134.1 723.1 132.6 721.2 133.9 719.4 131.4 717.8 132.1 718.1 130.8 715.3 130.6 714.9 128.8 711.8 130.1 709.5 124.0 707.9 123.3 707.6 124.6 702.8 119.9 689.5 118.8 685.1 118.0 685.1 110.9 682.7 105.6 684.7 101.5 680.3 92.2 685.5 90.7 687.8 91.7 688.7 96.5 691.2 96.1 697.8 101.2 707.7 102.4 716.2 100.3 717.8 97.7 718.9 98.6 719.8 97.0 722.5 96.9 721.8 95.9 724.5 94.4 726.3 95.4 725.3 97.1 733.6 99.3 736.9 99.1 736.5 98.1 741.7 95.4 746.0 98.8 744.0 100.7 744.5 102.8 745.5 101.2 751.3 101.0 757.5 102.8 761.0 98.6 768.3 94.7 773.0 88.9 774.1 86.5 772.9 84.2 779.9 73.2 781.9 62.7 787.5 57.5 798.3 38.2 803.1 34.3 805.0 30.1 809.4 27.8 813.2 12.6 815.6 12.7 825.1 21.9 827.9 29.2Z" fill="rgba(255,255,255,.14)" stroke="#ffd23f" stroke-width="3.5" stroke-linejoin="round"/>
-<path d="M650 189.6H1000" stroke="#fff" stroke-width="2" stroke-dasharray="6 6" opacity=".55"/>
-<text x="1000" y="183" fill="#fff" opacity=".75" font-family="Inter,Arial" font-size="13" text-anchor="end">linha do Equador</text>
-<text x="772" y="118" fill="#fff" font-family="Archivo,Arial" font-weight="800" font-size="20" letter-spacing="2">AMAPÁ</text>
-<circle cx="832.6" cy="188.2" r="6" fill="#ffd23f" stroke="#007a5e" stroke-width="2.5"/>
-<text x="822" y="178" fill="#fff" font-family="Inter,Arial" font-weight="600" font-size="14" text-anchor="end">Macapá</text>
-<text x="470" y="272" fill="#fff4e4" font-family="Inter,Arial" font-style="italic" font-size="14">rio Amazonas</text>
-<g transform="translate(150 236)"><path d="M0 18h70l-10 12H10Z" fill="#fff"/><rect x="14" y="4" width="34" height="14" rx="2" fill="#ffd23f"/><rect x="10" y="0" width="42" height="6" rx="2" fill="#e8553b"/></g>
-<path d="M600 60q8-8 16 0q8-8 16 0M640 84q6-6 12 0q6-6 12 0" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".8"/>
+  <svg class="scene" viewBox="0 140 1200 140" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+<path d="M0 214C180 196 360 222 560 214S900 192 1060 200S1170 206 1200 204V280H0Z" fill="#c08a55"/>
+<path d="M0 214C180 196 360 222 560 214S900 192 1060 200S1170 206 1200 204" fill="none" stroke="#e7c193" stroke-width="4" opacity=".8"/>
+<path d="M40 262q18-7 36 0t36 0M250 240q18-7 36 0t36 0M420 268q18-7 36 0t36 0M700 236q18-7 36 0t36 0M900 258q18-7 36 0t36 0M1080 230q18-7 36 0t36 0" fill="none" stroke="#f3dcbd" stroke-width="3" stroke-linecap="round" opacity=".75"/>
+<g transform="translate(450 150) scale(1.25)" aria-label="Barco de linha com AMAPÁ escrito no casco">
+<line x1="28" y1="-6" x2="28" y2="8" stroke="#5b3a1e" stroke-width="1.6"/><path d="M28 -6h12l-3 3.5 3 3.5H28Z" fill="#ffd23f"/><path d="M28 -6h6v7h-6Z" fill="#1f7a4d"/>
+<rect x="40" y="2" width="72" height="4" rx="1.5" fill="#1d4e89"/>
+<rect x="44" y="6" width="64" height="12" fill="#fdfbf5"/>
+<path d="M48 9q4 5 8 0" fill="none" stroke="#e8553b" stroke-width="3" stroke-linecap="round"/><path d="M60 9q4 5 8 0" fill="none" stroke="#ffd23f" stroke-width="3" stroke-linecap="round"/><path d="M72 9q4 5 8 0" fill="none" stroke="#25a26b" stroke-width="3" stroke-linecap="round"/><path d="M84 9q4 5 8 0" fill="none" stroke="#1185fe" stroke-width="3" stroke-linecap="round"/><path d="M96 9q4 5 8 0" fill="none" stroke="#ff7aa8" stroke-width="3" stroke-linecap="round"/>
+<rect x="16" y="18" width="124" height="4" rx="1.5" fill="#1d4e89"/>
+<rect x="20" y="22" width="116" height="15" fill="#fdfbf5"/>
+<g fill="none" stroke-width="3" stroke-linecap="round"><path d="M26 26q4.5 6 9 0" stroke="#ffd23f"/><path d="M40 26q4.5 6 9 0" stroke="#25a26b"/><path d="M54 26q4.5 6 9 0" stroke="#e8553b"/><path d="M68 26q4.5 6 9 0" stroke="#ff7aa8"/><path d="M82 26q4.5 6 9 0" stroke="#1185fe"/><path d="M96 26q4.5 6 9 0" stroke="#ffd23f"/><path d="M110 26q4.5 6 9 0" stroke="#e8553b"/></g>
+<g stroke="#c9d6cf" stroke-width="1"><path d="M38 22v15M52 22v15M66 22v15M80 22v15M94 22v15M108 22v15M122 22v15"/></g>
+<path d="M0 37H158L150 58H10Z" fill="#fdfbf5"/>
+<path d="M4 47H155L150 58H10Z" fill="#e8553b"/>
+<path d="M2 42H157" stroke="#1d4e89" stroke-width="1.5"/>
+<text x="80" y="54.5" fill="#fff" font-family="Archivo,Arial" font-weight="800" font-size="9" letter-spacing="2" text-anchor="middle">AMAPÁ</text>
+</g>
+<path d="M430 226q14-5 28 0M640 224q16-5 32 0" fill="none" stroke="#f3dcbd" stroke-width="3" stroke-linecap="round" opacity=".8"/>
+<text x="190" y="274" fill="#fff4e4" font-family="Inter,Arial" font-style="italic" font-size="14">rio Amazonas</text>
 </svg>
 </section>
 
@@ -172,6 +235,7 @@ a{color:inherit}button,input{font:inherit}
 .how .b1{background:#25d366;color:#0b2b17}.how .b2{background:var(--field);color:#fff}.how .b3{border:1px solid var(--line)}
 @media(max-width:760px){.how .wrap{grid-template-columns:minmax(0,1fr)}}
 </style>
+<section class="band assuntos" id="assuntos" aria-labelledby="asT" hidden><div class="wrap"><h2 id="asT">Assuntos do dia</h2><div class="asg" id="asG"></div></div></section>
 <section class="how band" aria-label="Como compartilhar"><div class="wrap">
   <div><b class="b1"><svg width="16" height="16"><use href="#i-zap"/></svg>WhatsApp</b><span>Manda o texto da pílula para conversas e grupos.</span></div>
   <div><b class="b2"><span class="dot"></span>Status</b><span>Cria uma imagem vertical pronta para o Status, os Stories e o TikTok.</span></div>
@@ -179,21 +243,97 @@ a{color:inherit}button,input{font:inherit}
 </div></section>
 
 <style>
+.vcomo{padding-block:26px}
+.vcomo .vgrid{display:grid;grid-template-columns:minmax(0,1fr);gap:18px;align-items:center}
+.vcomo .vgrid.com{grid-template-columns:minmax(0,1.45fr) minmax(0,1fr)}
+.vdia{display:grid;grid-template-columns:auto minmax(0,1fr);gap:clamp(18px,2.6vw,34px);align-items:center}
+.vdia[hidden]{display:none}
+.vdia .vcapa{position:relative;width:clamp(150px,17vw,214px);aspect-ratio:9/16;padding:0;border:0;border-radius:20px;overflow:hidden;background:#007a5e;cursor:pointer;box-shadow:0 14px 30px rgba(0,0,0,.18)}
+.vdia .vcapa img{width:100%;height:100%;object-fit:cover;display:block}
+.vdia .vcapa i{position:absolute;left:0;right:0;bottom:16px;margin:auto;width:58px;height:58px;border-radius:50%;background:#ffd23f;display:grid;place-items:center;box-shadow:0 6px 16px rgba(0,0,0,.3)}
+.vdia .vcapa i svg{width:24px;height:24px;margin-left:4px;fill:#121614}
+.vdia .kick3{font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:light-dark(#007a5e,#62d39a)}
+.vdia h2{font-size:clamp(24px,2.7vw,36px);margin:8px 0 10px}
+.vdia p{margin:0 0 6px}.vdia .acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+@media(max-width:860px){.vcomo .vgrid.com{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:460px){.vdia{grid-template-columns:132px minmax(0,1fr);gap:16px}.vdia .vcapa{width:132px}.vdia .acts .btn{width:100%}.vdia .vcapa i{width:48px;height:48px;bottom:12px}}
+.vcomo .vbtn{display:flex;align-items:center;gap:20px;width:100%;max-width:620px;padding:12px;border:1px solid var(--line);border-radius:20px;background:var(--tint);color:inherit;font:inherit;text-align:left;cursor:pointer}
+.vcomo .vbtn:hover{border-color:#007a5e}
+.vcomo .vth{position:relative;flex:none;width:84px;height:112px;border-radius:12px;overflow:hidden;background:#007a5e}
+.vcomo .vth img{width:100%;height:100%;object-fit:cover;display:block}
+.vcomo .vth i{position:absolute;inset:0;margin:auto;width:42px;height:42px;border-radius:50%;background:#ffd23f;display:grid;place-items:center}
+.vcomo .vth i svg{width:18px;height:18px;margin-left:3px;fill:#121614}
+.vcomo strong{display:block;font-size:19px;line-height:1.25}
+.vcomo .vtx span{display:block;margin-top:6px;font-size:15px;opacity:.85}
+#vdlg{border:0;padding:0;margin:auto;background:transparent;overflow:visible;max-width:none;max-height:none}
+#vdlg::backdrop{background:rgba(0,0,0,.8)}
+#vdlg video{display:block;height:min(82vh,calc((100vw - 32px)*16/9));height:min(82dvh,calc((100vw - 32px)*16/9));aspect-ratio:9/16;border-radius:18px;background:#007a5e}
+#vdlg button{display:block;margin:0 0 10px auto;min-height:44px;padding:0 18px;border:0;border-radius:999px;background:#fff;color:#121614;font:600 15px Inter,Arial,sans-serif;cursor:pointer}
+:root.leitura .vcomo{display:none!important}
+</style>
+<section class="vcomo band" aria-label="Vídeos do Marco Zero"><div class="wrap"><div class="vgrid" id="vgrid">
+  <div class="vdia" id="vdia" hidden></div>
+  <button type="button" class="vbtn" id="vabre"><span class="vth"><img src="video/como-usar.jpg" alt="" width="540" height="960" loading="lazy"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3v18l16-9Z"/></svg></i></span><span class="vtx"><strong>Primeira vez aqui? Veja como usar</strong><span>Vídeo de 47 segundos, com legenda.</span></span></button>
+</div></div></section>
+<dialog id="vdlg" aria-label="Vídeo do Marco Zero"><button type="button" id="vfecha">Fechar</button><video src="video/como-usar.mp4" poster="video/como-usar.jpg" controls playsinline preload="none"></video></dialog>
+<script>
+(function(){var d=document.getElementById('vdlg'),v=d.querySelector('video'),$=function(i){return document.getElementById(i)};
+function abre(arq,capa,toca){if(!d.showModal){location.href=arq;return}if(v.getAttribute('src')!==arq){v.setAttribute('src',arq);v.poster=capa}d.showModal();if(toca){var p=v.play();if(p&&p.catch)p.catch(function(){})}}
+window.mzVideo=abre;
+$('vabre').onclick=function(){abre('video/como-usar.mp4','video/como-usar.jpg',true)};
+/* Vídeo do dia: o primeiro item de data/videos.json. O link ?v=id já abre o vídeo. */
+fetch('data/videos.json',{cache:'no-cache'}).then(function(r){return r.ok?r.json():[]}).then(function(l){if(!l.length)return;
+var t=l[0],c=$('vdia'),e=function(x){var n=document.createElement('i');n.textContent=x;return n.innerHTML.replace(/"/g,'&quot;')};
+var link=location.origin+location.pathname+'?v='+encodeURIComponent(t.id);
+c.innerHTML='<button type="button" class="vcapa" aria-label="Assistir: '+e(t.titulo)+'"><img src="'+e(t.capa)+'" alt="" width="540" height="960"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3v18l16-9Z"/></svg></i></button><div><div class="kick3">'+(t.data===new Date().toLocaleDateString('en-CA',{timeZone:'America/Belem'})?'Vídeo do dia':'Último vídeo')+'</div><h2>'+e(t.titulo)+'</h2><p>'+e(t.texto)+'</p><p class="note">Vídeo de '+e(t.duracao)+', com legenda.</p><div class="acts"><button type="button" class="btn sun vver">Assistir</button><a class="btn wa" target="_blank" rel="noopener"><svg width="15" height="15"><use href="#i-zap"/></svg>Enviar no WhatsApp</a><a class="btn vbaixa" href="'+e(t.arquivo)+'" download="Marco-Zero-'+e(t.id)+'.mp4"><svg width="15" height="15" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M6.5 10.500 12 16l5.500-5.500M4 20.500h16" fill="none" stroke="currentColor" stroke-width="2.400" stroke-linecap="round" stroke-linejoin="round"/></svg>Baixar vídeo</a></div></div>';
+c.querySelector('a.wa').href='https://wa.me/?text='+encodeURIComponent('*'+t.titulo+'*\n'+t.texto+'\n\nAssista: '+link);
+var ver=function(){abre(t.arquivo,t.capa,true)};c.querySelector('.vcapa').onclick=ver;c.querySelector('.vver').onclick=ver;
+c.hidden=false;$('vgrid').classList.add('com');
+var q=new URLSearchParams(location.search).get('v'),x=l.filter(function(i){return i.id===q})[0];if(x)abre(x.arquivo,x.capa,false)}).catch(function(){});
+document.getElementById('vfecha').onclick=function(){d.close()};
+d.addEventListener('click',function(e){if(e.target===d)d.close()});
+d.addEventListener('close',function(){v.pause()})})();
+</script>
+
+<style>
 .manha{background:linear-gradient(120deg,#fff4c7,#ffe08a);color:#2a2410}
 :root[data-theme=dark] .manha{background:linear-gradient(120deg,#3a3010,#4a3a0c);color:#fff3c4}
 @media(prefers-color-scheme:dark){:root:not([data-theme=light]) .manha{background:linear-gradient(120deg,#3a3010,#4a3a0c);color:#fff3c4}}
-.manha .wrap{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:clamp(14px,3vw,32px);align-items:center}
-.manha svg.sol{width:76px;height:76px}
-.manha h2{font-size:clamp(24px,3vw,32px)}
-.manha ol{margin:8px 0 0;padding-left:1.2em;display:grid;gap:4px;font-weight:600}
-.manha .acts{display:flex;gap:8px;flex-wrap:wrap}
-.manha .btn:not(.wa){border-color:rgba(0,0,0,.2);color:inherit}
-@media(max-width:760px){.manha .wrap{grid-template-columns:auto minmax(0,1fr)}.manha .acts{grid-column:1/-1}.manha svg.sol{width:54px;height:54px}}
+.manha .wrap{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:clamp(20px,4vw,48px);align-items:center}
+.manha h2{font-size:clamp(34px,4.6vw,56px);margin:0 0 6px;display:flex;align-items:center;gap:12px}
+.manha h2 svg{width:.95em;height:.95em;flex:none}.manha .g-lua,.manha.noite .g-sol{display:none}.manha.noite .g-lua{display:block}
+.manha .papo{font-size:clamp(17px,1.7vw,21px);font-weight:500;margin:0 0 6px;max-width:36ch}
+.manha.noite.noite.noite{background:linear-gradient(120deg,#101d3a,#24406e);color:#f3f6ff}
+.manha.noite .tres .n{background:#ffd23f;color:#121614}.manha.noite .hojeb.hojeb{background:rgba(255,255,255,.1)}
+.manha .dia{font-size:14px;opacity:.75;margin:0 0 14px}
+.tres{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+.tres li{display:grid;grid-template-columns:44px minmax(0,1fr);gap:12px;align-items:start}
+.tres .n{width:44px;height:44px;border-radius:50%;background:#121614;color:#ffd23f;display:grid;place-items:center;font:900 22px Archivo,sans-serif}
+.tres a{color:inherit;text-decoration:none;font-weight:700;font-size:clamp(17px,1.6vw,20px);line-height:1.25;display:block}
+.tres a:hover{text-decoration:underline}
+.tres .selo{display:inline-block;font-size:11px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;border:1.5px solid currentColor;border-radius:999px;padding:1px 8px;margin-bottom:4px;opacity:.8}
+.tres li.ap .selo{background:#c2410c;color:#fff;border-color:#c2410c;opacity:1}
+.hojeb{margin-top:16px;padding:14px 16px;border-radius:16px;background:rgba(0,0,0,.06)}
+.hojeb b{display:block;font-size:12px;letter-spacing:.08em;text-transform:uppercase;margin-bottom:6px}
+.hojeb ul{margin:0;padding:0;list-style:none;display:grid;gap:4px;font-size:15px}
+.manha .acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}
+.manha .btn:not(.wa){border-color:rgba(0,0,0,.2);color:inherit}.manha.noite .btn:not(.wa){border-color:rgba(255,255,255,.4)}
+.story{width:clamp(170px,17vw,230px);aspect-ratio:9/16;border-radius:22px;overflow:hidden;box-shadow:0 20px 40px rgba(0,0,0,.25);background:#007a5e;display:block}
+.story img{width:100%;height:100%;object-fit:cover;display:block}
+:root[data-theme=dark] .hojeb{background:rgba(255,255,255,.06)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .hojeb{background:rgba(255,255,255,.06)}}
+@media(max-width:760px){.manha .wrap{grid-template-columns:minmax(0,1fr)}.story{display:none!important}}
 </style>
-<section class="manha band" aria-label="Seleção da manhã"><div class="wrap">
-  <svg class="sol" viewBox="0 0 80 80" aria-hidden="true"><g stroke="#f2a900" stroke-width="5" stroke-linecap="round"><path d="M40 4v10M40 66v10M4 40h10M66 40h10M14.5 14.5l7 7M58.5 58.5l7 7M14.5 65.5l7-7M58.5 21.5l7-7"/></g><circle cx="40" cy="40" r="18" fill="#ffd23f" stroke="#f2a900" stroke-width="3"/></svg>
-  <div><h2>Seleção da manhã</h2><div id="mDesc" style="font-size:14px;opacity:.8">As pílulas mais fortes de ontem, para começar o dia compartilhando.</div><ol id="mList"></ol></div>
-  <div class="acts"><a class="btn wa" id="mWa" target="_blank" rel="noopener"><svg width="15" height="15"><use href="#i-zap"/></svg>Enviar a seleção</a><button class="btn" type="button" id="mCp">Copiar</button></div>
+<section class="manha band" id="grupo" aria-labelledby="mTit"><div class="wrap">
+  <div>
+    <h2><svg class="g-sol" viewBox="0 0 80 80" aria-hidden="true"><g stroke="#f2a900" stroke-width="6" stroke-linecap="round"><path d="M40 4v10M40 66v10M4 40h10M66 40h10M14.5 14.5l7 7M58.5 58.5l7 7M14.5 65.5l7-7M58.5 21.5l7-7"/></g><circle cx="40" cy="40" r="17" fill="#ffd23f"/></svg><svg class="g-lua" viewBox="0 0 80 80" aria-hidden="true"><path d="M52 8a33 33 0 1 0 20 46A29 29 0 0 1 52 8Z" fill="#ffd23f"/></svg><span id="mTit">Bom dia, grupo!</span></h2>
+    <p class="papo" id="mPapo">Passa o café que as notícias já chegaram. São só 3, rapidinho.</p>
+    <p class="dia" id="mDesc"></p>
+    <ol class="tres" id="mList"></ol>
+    <div class="hojeb"><b id="mAgT">Hoje em Brasília</b><ul id="mAgenda"></ul></div>
+    <div class="acts"><a class="btn wa" id="mWa" target="_blank" rel="noopener"><svg width="15" height="15"><use href="#i-zap"/></svg>Mandar no grupo</a><a class="btn" id="mImg" download hidden>Imagem para o Status</a><button class="btn" type="button" id="mCp">Copiar</button></div>
+  </div>
+  <a class="story" id="mStory" hidden target="_blank" rel="noopener" aria-label="Abrir a imagem para o Status"><img id="mStoryImg" alt="As 3 notícias em formato de Status"></a>
 </div></section>
 
 <style>
@@ -220,7 +360,6 @@ a{color:inherit}button,input{font:inherit}
 @media(max-width:600px){.trilha .disco{width:64px;height:64px}}
 </style>
 <section class="edit band" id="homeEdit" hidden><div class="wrap"></div></section>
-<section class="trilha band" id="trilhaHome" hidden aria-label="Trilha do Marco Zero"></section>
 
 <style>
 .head{display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap;margin-bottom:22px}
@@ -228,6 +367,9 @@ a{color:inherit}button,input{font:inherit}
 .pill{display:grid;grid-template-columns:minmax(0,8.5em) minmax(0,1fr) auto;gap:16px;align-items:start;padding:18px 0;border-bottom:1px solid var(--line)}
 .pill h3{font-size:21px;margin-bottom:4px}
 .pill p{margin:0}
+.plink{color:inherit;text-decoration:none}.plink:hover{text-decoration:underline}
+.vertodas{display:flex;justify-content:center;padding:22px 0 0}
+.busca{display:flex;align-items:center;gap:10px;border:1.5px solid var(--line);border-radius:999px;padding:0 18px;min-height:48px;background:var(--card);max-width:560px;margin-bottom:16px}.busca:focus-within{border-color:var(--field)}.busca input{flex:1;min-width:0;border:0;outline:0;background:transparent;color:var(--ink);font:inherit;font-size:16px;min-height:44px}
 .pill .src{font-size:14px;color:var(--soft);margin-top:6px}
 .pill .mini{display:flex;gap:8px}
 .pill .mini a,.pill .mini button{min-height:38px;min-width:38px;display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:0 13px;border-radius:999px;font-size:12.5px;transition:transform .15s;font-weight:600;text-decoration:none;cursor:pointer;border:1px solid var(--line);background:transparent;color:var(--ink)}
@@ -259,7 +401,8 @@ a{color:inherit}button,input{font:inherit}
 </style>
 <section class="band">
   <div class="wrap">
-    <div class="head"><div><h2 class="h2">Últimas pílulas</h2><div class="muted" id="lastDate"></div></div><a class="btn" href="#compartilhar">Ver tudo para compartilhar</a></div>
+    <div class="head"><div><h2 class="h2">Últimas pílulas</h2><div class="muted" id="lastDate"></div></div><div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn" type="button" data-leitura><svg width="16" height="16"><use href="#i-livro"/></svg><span>Modo leitura</span></button><a class="btn" href="#compartilhar">Ver tudo para compartilhar</a></div></div>
+    <div class="filters" id="hFilters" role="group" aria-label="Filtrar as últimas pílulas por assunto"></div>
     <div class="pills" id="lastPills"></div>
   </div>
 </section>
@@ -287,6 +430,7 @@ a{color:inherit}button,input{font:inherit}
     <a class="tile" href="#cultura"><div class="art2 t4"><svg viewBox="0 0 210 110" aria-hidden="true"><use href="#i-vinil" x="0" y="10" width="100" height="100"/><use href="#i-claquete" x="96" y="4" width="100" height="100"/></svg></div><b>Cultura</b><span>Música, filme e mais</span></a>
     <a class="tile" href="#apoie"><div class="art2 t5"><svg viewBox="0 0 170 140" aria-hidden="true"><use href="#i-acai"/></svg></div><b>Apoie</b><span>Pague um açaí para a redação</span></a>
   </div>
+  <div id="promoHome"></div>
 </div></section>
 
 <style>
@@ -295,10 +439,25 @@ a{color:inherit}button,input{font:inherit}
 .box{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:clamp(18px,3vw,28px);display:flex;flex-direction:column;gap:12px}
 .box h2{font-size:28px}
 .box .more{margin-top:auto}
+.boxhead{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+.boxhead .mapa{flex:none;width:118px;height:113px;--mapfill:light-dark(rgba(0,122,94,.12),rgba(255,255,255,.1));--maptext:var(--ink);--mapline:var(--soft);--mapdot:var(--card);margin:-8px -6px 0 0}
 .votes{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr));gap:8px}
 .vote{display:flex;justify-content:space-between;gap:8px;background:var(--tint);border-radius:8px;padding:8px 10px;font-size:14px}
 .vote b{color:var(--ca)}
 .vote.nv b{color:var(--soft);font-weight:500}
+.votes:has(.dep){grid-template-columns:repeat(auto-fill,minmax(min(100%,230px),1fr))}
+.dep{position:relative;text-decoration:none;color:inherit;align-items:center;min-height:44px}
+.dep>b{white-space:nowrap}
+.dep .dn{text-decoration:underline;text-decoration-color:var(--soft);text-underline-offset:3px}
+.dep:hover,.dep:focus-visible{outline:2px solid var(--ap);outline-offset:0}
+.dep .dg{display:none;margin-top:3px;font-size:13px;color:var(--soft)}
+.dep .tip{position:absolute;z-index:30;left:0;bottom:calc(100% + 8px);width:290px;max-width:calc(100vw - 40px);padding:14px 16px;border-radius:14px;background:#121614;color:#fff;font-size:14px;line-height:1.4;box-shadow:0 12px 30px rgba(0,0,0,.3);visibility:hidden;opacity:0;transition:opacity .12s;pointer-events:none}
+.dep .tip strong{display:block;font-size:15px;margin-bottom:8px}
+.dep .tip em{display:flex;justify-content:space-between;gap:12px;font-style:normal;padding:6px 0;border-top:1px solid rgba(255,255,255,.18)}
+.dep .tip em i{font-style:normal;font-weight:700;color:#ffd23f;text-align:right;white-space:nowrap}
+.dep .tip small{display:block;margin-top:8px;font-size:12.5px;color:#cfd8d4}
+.dep:hover .tip,.dep:focus-visible .tip{visibility:visible;opacity:1}
+@media(hover:none){.dep .tip{display:none}.dep .dg{display:block}}
 .tipo{font-size:13px;font-weight:600;color:var(--ap)}
 .pausaHome h3{font-size:26px}
 .homeart{border-radius:12px;height:120px;display:grid;place-items:center}
@@ -307,9 +466,10 @@ a{color:inherit}button,input{font:inherit}
 <section class="duo band">
   <div class="wrap">
     <div class="box">
-      <span class="sel" style="color:var(--ap);align-self:start">Amapá em Brasília</span>
-      <h2>Como a bancada votou</h2>
+      <div class="boxhead"><div><span class="sel" style="color:var(--ap)">Amapá em Brasília</span>
+      <h2 style="margin-top:12px">Como a bancada votou</h2></div><svg class="mapa" viewBox="0 0 260 250" aria-hidden="true"><use href="#i-mapa-ap"/></svg></div>
       <p class="muted" id="homeMat" style="margin:0"></p>
+      <p class="note" id="homeDica" style="margin:0" hidden>Veja também quanto cada deputado gastou no ano. O nome leva à página dele na Câmara.</p>
       <div class="votes" id="homeVotes"></div>
       <a class="btn more" href="#amapa">Mais sobre o Amapá em Brasília</a>
     </div>
@@ -318,6 +478,8 @@ a{color:inherit}button,input{font:inherit}
     </div>
   </div>
 </section>
+
+<section class="trilha band" id="trilhaHome" hidden aria-label="Trilha do Marco Zero"></section>
 
 <style>
 .sup{background:#fff7d6;color:#2a2410}
@@ -332,7 +494,7 @@ a{color:inherit}button,input{font:inherit}
 <section class="sup band">
   <div class="wrap">
     <svg viewBox="0 0 170 140" aria-hidden="true"><use href="#i-acai"/></svg>
-    <div><h2>Pague um açaí para a redação</h2><p>O Marco Zero é independente e de graça para quem lê. Com qualquer valor, você ajuda a manter o site, a newsletter e as pílulas de toda noite.</p></div>
+    <div><h2>Pague um açaí para a redação</h2><p>O Marco Zero é de graça e mantido por quem lê. Com qualquer valor, você ajuda a manter o site, a newsletter e as pílulas de toda noite.</p></div>
     <a class="btn sun" href="#apoie">Quero apoiar</a>
   </div>
 </section>
@@ -369,12 +531,26 @@ a{color:inherit}button,input{font:inherit}
 .filters button{min-height:38px;font-size:13px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--ink);cursor:pointer;font-weight:500}
 .filters button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 .day{margin-bottom:44px}
+.maisp>summary,.pasta>summary{list-style:none;cursor:pointer}.maisp>summary::-webkit-details-marker,.pasta>summary::-webkit-details-marker{display:none}
+.maisp>summary{display:flex;width:max-content;max-width:100%;margin:18px auto 0}.maisp[open]>summary{margin-bottom:8px}
+.maisp .fe,.maisp[open] .ab{display:none}.maisp[open] .fe{display:inline}
+.arq{margin-top:8px;padding-top:28px;border-top:2px solid var(--ink)}.arq>h2{font-size:26px}.arq>p{margin:4px 0 16px}
+.pasta{border:1px solid var(--line);border-radius:16px;background:var(--card);margin-bottom:10px}
+.pasta>summary{display:flex;align-items:center;gap:14px;padding:14px 18px;min-height:56px;border-radius:16px}
+.pasta>summary:hover{background:var(--tint)}
+.pasta>summary svg{flex:none}.pasta>summary b{display:block;font-size:17px;line-height:1.25}.pasta>summary span span{color:var(--soft);font-size:14px}
+.pasta>summary::after{content:"";margin-left:auto;flex:none;width:9px;height:9px;border:solid var(--soft);border-width:0 2.5px 2.5px 0;transform:rotate(45deg) translate(-2px,-2px);transition:transform .15s}
+.pasta[open]>summary::after{transform:rotate(225deg) translate(-2px,-2px)}
+.pasta>.dentro{padding:4px 18px 18px}.pasta .pasta{background:var(--bg)}
+@media(prefers-reduced-motion:reduce){.pasta>summary::after{transition:none}}
 .day .head{margin-bottom:12px}
 .day h2{font-size:26px}
 </style>
-<section class="pagehead band phill"><div class="wrap"><svg class="headart" viewBox="0 0 120 130" style="width:150px" aria-hidden="true"><use href="#i-celular"/></svg><h1>Para compartilhar</h1><p>Todas as pílulas, dia a dia. Mande uma só, o dia inteiro de uma vez, ou gere a imagem para o seu Status.</p></div></section>
+<section class="pagehead band phill"><div class="wrap"><svg class="headart" viewBox="0 0 120 130" style="width:150px" aria-hidden="true"><use href="#i-celular"/></svg><h1>Para compartilhar</h1><p>As pílulas mais recentes ficam aqui em cima, e os dias anteriores, no Arquivo. Mande uma só, o dia inteiro de uma vez, ou gere a imagem para o seu Status.</p></div></section>
 <section class="band"><div class="wrap">
-  <div class="filters" id="filters" role="group" aria-label="Filtrar por selo"></div>
+  <label class="busca"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="m15.5 15.5 5 5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg><input type="search" id="busca" placeholder="Buscar uma notícia" aria-label="Buscar uma notícia" autocomplete="off"></label>
+  <p class="muted" id="buscaMsg" role="status" style="margin:0 0 12px" hidden></p>
+  <div style="display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:flex-start"><div class="filters" id="filters" role="group" aria-label="Filtrar por selo"></div><button class="btn" type="button" data-leitura><svg width="16" height="16"><use href="#i-livro"/></svg><span>Modo leitura</span></button></div>
   <div id="archive"></div>
 </div></section>
 </div>
@@ -424,7 +600,7 @@ a{color:inherit}button,input{font:inherit}
         <li>O PL dos Mercados Digitais, enviado pelo governo em 2025, passou no Senado e vai à sanção. <span class="src">16/12 · <a href="https://www.correio24horas.com.br/brasil/pl-dos-mercados-digitais-e-aprovado-no-senado-e-segue-para-sancao-1226" target="_blank" rel="noopener">Correio</a></span></li>
       </ul></section>
       <section><h4><span class="sel" style="color:var(--tr)">Trabalho</span></h4><ul>
-        <li>A escala 5x2 está valendo desde quarta: cinco dias de trabalho, dois de folga e semana de 40 horas. O STF manteve a vigência imediata por 8 votos a 2. <span class="src">16/12 · <a href="https://sul21.com.br/noticias/politica/2026/12/stf-conclui-julgamento-sobre-escala-5x2-com-flexibilizacao-de-regra/" target="_blank" rel="noopener">Agência Brasil</a></span></li>
+        <li>A escala 5x2 está valendo desde quarta: cinco dias de trabalho, dois de folga e semana de até 42 horas, que cai para 40 em dezembro de 2027. O STF manteve a vigência imediata por 8 votos a 2. <span class="src">16/12 · <a href="https://sul21.com.br/noticias/politica/2026/12/stf-conclui-julgamento-sobre-escala-5x2-com-flexibilizacao-de-regra/" target="_blank" rel="noopener">Agência Brasil</a></span></li>
       </ul></section>
       <section><h4><span class="sel" style="color:var(--ca)">Câmara</span></h4><ul>
         <li>Aprovado por 410 a 19 o projeto que impede bancos de negar conta ou crédito só por causa de cargo político. Vai à sanção. <span class="src">16/12 · <a href="https://dadosabertos.camara.leg.br/api/v2/votacoes/2364109-60" target="_blank" rel="noopener">Câmara</a></span></li>
@@ -508,7 +684,7 @@ a{color:inherit}button,input{font:inherit}
 .watch b{display:block}
 @media(max-width:860px){.apgrid{grid-template-columns:minmax(0,1fr)}}
 </style>
-<section class="pagehead band phill"><div class="wrap"><svg class="headart" viewBox="0 0 250 130" style="width:250px" aria-hidden="true"><use href="#i-bandeira" x="0" y="8" width="132" height="99"/><use href="#i-marabaixo" x="128" y="0" width="120" height="130"/></svg><h1>Amapá em Brasília</h1><p>Como votam os parlamentares do estado, o que chega de recursos federais e o que está em jogo para o Amapá na capital.</p></div></section>
+<section class="pagehead band phill"><div class="wrap"><svg class="headart" viewBox="0 0 250 130" style="width:250px" aria-hidden="true"><use href="#i-mapa-ap" x="0" y="0" width="135" height="130"/><use href="#i-marabaixo" x="128" y="0" width="120" height="130"/></svg><h1>Amapá em Brasília</h1><p>Como votam os parlamentares do estado, o que chega de recursos federais e o que está em jogo para o Amapá na capital.</p></div></section>
 <section class="band"><div class="wrap apgrid">
   <div class="box">
     <h2>Votos da bancada</h2>
@@ -518,7 +694,7 @@ a{color:inherit}button,input{font:inherit}
   </div>
   <div class="stack">
     <div class="fact"><h3>Davi Alcolumbre preside o Senado</h3><p>O senador do Amapá (União) comanda o Senado e o Congresso, o que coloca o estado no centro das votações de Brasília.</p></div>
-    <div class="fact"><h3>Governo estadual muda em janeiro</h3><p>Dr. Furlan venceu a eleição de 2026 e toma posse em 6 de janeiro de 2027. A agenda do novo governo em Brasília entra no radar desde a primeira semana.</p><p class="note" style="margin-top:8px"><a href="https://pt.wikipedia.org/wiki/Elei%C3%A7%C3%B5es_estaduais_no_Amap%C3%A1_em_2026" target="_blank" rel="noopener">Fonte: Wikipédia, eleições no Amapá em 2026</a></p></div>
+    <div class="fact"><h3>Governo estadual muda em janeiro</h3><p>Dr. Furlan venceu a eleição de 2026 e toma posse em 6 de janeiro de 2027. A agenda do novo governo em Brasília entra no radar desde a primeira semana.</p><p class="note" style="margin-top:8px">Fontes: <a href="https://agenciabrasil.ebc.com.br/politica/noticia/2026-10/dr-furlan-e-eleito-governador-do-amapa-no-primeiro-turno" target="_blank" rel="noopener">Agência Brasil</a> e <a href="https://www.nsctotal.com.br/politica/dr-furlan-eleito-governador-amapa-2026" target="_blank" rel="noopener">NSC Total</a></p></div>
     <div class="fact"><div class="big">R$ 48 mi</div><p style="margin-top:6px">de FPM para Macapá no primeiro decêndio de dezembro. <a class="note" href="https://brasil61.com/n/macapa-recebera-cerca-de-r-48-milhoes-do-fpm-neste-decendio-fpmu260137.amp" target="_blank" rel="noopener">Brasil 61</a></p></div>
   </div>
 </div></section>
@@ -654,8 +830,37 @@ a{color:inherit}button,input{font:inherit}
     <h2 id="sobre-privacidade">Privacidade</h2>
     <p>Pedimos só o seu e-mail, e ele é usado apenas para enviar a newsletter.</p><p>Para saber quantas pessoas visitam o site, usamos um contador de visitas que não usa cookies nem identifica você. Quando houver anúncios do Google no site, eles podem usar cookies para escolher o que mostrar; você decide no aviso que aparece na primeira visita se aceita anúncios personalizados ou só os não personalizados, e pode mudar a escolha apagando os dados do site no navegador.</p><p> A inscrição é confirmada por e-mail, todo envio traz um link para sair, e você pode pedir a exclusão dos seus dados a qualquer momento, conforme a Lei Geral de Proteção de Dados (LGPD).</p>
     <h2 id="sobre-contato">Contato</h2>
-    <p>Sugestões de pauta, correções e parcerias: <b id="cEmail">e-mail em breve</b></p>
+    <p>Sugestões de pauta, correções e parcerias: <b id="cEmail">e-mail em breve</b>. Veja também a página <a href="#contato">Contato</a>.</p>
   </article>
+</div></section>
+</div>
+<div data-view="contato" hidden>
+<style>
+.contato{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:20px;align-items:start}
+.contato .box h2{font-size:26px}
+.mailbig{font-family:Archivo,sans-serif;font-weight:800;font-size:clamp(20px,2.6vw,28px);word-break:break-all;color:var(--ink);text-decoration:none}
+.mailbig:hover{text-decoration:underline}
+.contato ul{margin:0;padding-left:1.1em;display:grid;gap:6px}
+.rlist{display:grid;gap:10px}
+.rlist a{display:flex;align-items:center;gap:12px;padding:12px 14px;border:1px solid var(--line);border-radius:14px;text-decoration:none;color:var(--ink);font-weight:600}
+.rlist a:hover{background:var(--tint)}
+.rlist a small{display:block;font-weight:400;color:var(--soft)}
+@media(max-width:820px){.contato{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="pagehead band phill"><div class="wrap"><svg class="headart" viewBox="0 0 130 100" style="width:170px" aria-hidden="true"><use href="#i-envelope"/></svg><h1>Contato</h1><p>Mande sugestões de pauta, correções, dúvidas ou propostas de parceria. Respondemos o mais rápido possível.</p></div></section>
+<section class="band"><div class="wrap contato">
+  <div class="box">
+    <span class="sel" style="color:var(--ca);align-self:start">E-mail</span>
+    <a class="mailbig" id="ctMail" href="mailto:marcozeroonews@gmail.com">marcozeroonews@gmail.com</a>
+    <div style="display:flex;gap:8px;flex-wrap:wrap"><a class="btn sun" id="ctMailBtn" href="mailto:marcozeroonews@gmail.com">Escrever um e-mail</a><button class="btn" type="button" data-copy="ctmail">Copiar endereço</button></div>
+    <h2 style="margin-top:10px">Pode escrever para</h2>
+    <ul><li>sugerir uma pauta ou um tema para as pílulas;</li><li>pedir uma correção (ela fica registrada na página <a href="#sobre-correcoes">Sobre</a>);</li><li>propor parceria, divulgação ou apoio;</li><li>mandar uma dica cultural do Amapá.</li></ul>
+  </div>
+  <div class="box">
+    <span class="sel" style="color:var(--se);align-self:start">Redes sociais</span>
+    <h2>Siga o Marco Zero</h2>
+    <div class="rlist" id="ctRedes"></div>
+  </div>
 </div></section>
 </div>
 </main>
@@ -724,19 +929,20 @@ footer .legal{grid-column:1/-1;border-top:1px solid rgba(255,255,255,.15);paddin
 @media(max-width:760px){footer .wrap{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}footer .brand{grid-column:1/-1}}
 </style>
 <div class="ad band" data-slot="rodape" hidden style="padding-block:16px"><div class="wrap"></div></div>
+<div class="lerbar" role="toolbar" aria-label="Modo leitura"><button type="button" data-lfs="-1" aria-label="Diminuir o texto">A−</button><button type="button" data-lfs="1" aria-label="Aumentar o texto">A+</button><button type="button" class="sair" data-leitura>Sair da leitura</button></div>
 <footer class="band">
   <div class="wrap">
     <div class="brand"><a class="logo" href="#inicio">Marco Zero <i>0°</i></a><p style="opacity:.8;margin:10px 0 0;max-width:34ch">O dia em Brasília, do Planalto ao Amapá, em pílulas para o WhatsApp.</p></div>
     <div><h4>Seções</h4><ul><li><a href="#compartilhar">Para compartilhar</a></li><li><a href="#justica">STF e STJ</a></li><li><a href="#newsletter">Newsletter</a></li><li><a href="#amapa">Amapá em Brasília</a></li><li><a href="#cultura">Cultura</a></li></ul></div>
     <div><h4>Institucional</h4><ul><li><a href="#sobre">Sobre</a></li><li><a href="#sobre">Linha editorial</a></li><li><a href="#sobre">Correções</a></li><li><a href="#sobre">Privacidade</a></li></ul></div>
-    <div><h4>Acompanhe</h4><ul><li><a href="#apoie">Apoie o Marco Zero</a></li><li><a data-indicar target="_blank" rel="noopener">Indique para um amigo</a></li><li id="fRedes">Canal no WhatsApp e redes: em breve</li><li><a href="#newsletter">Newsletter de sexta</a></li></ul></div>
-    <div class="legal">Marco Zero · nome provisório · fontes: Câmara dos Deputados, Senado Federal, STF, Diário Oficial da União e Agência Brasil · protótipo, dezembro de 2026</div>
+    <div><h4>Acompanhe</h4><ul><li><a href="#apoie">Apoie o Marco Zero</a></li><li><a data-indicar target="_blank" rel="noopener">Indique para um amigo</a></li><li><a href="#contato">Contato</a></li><li class="fredes"><span class="redes" data-redes></span></li><li><a href="#newsletter">Newsletter de sexta</a></li></ul></div>
+    <div class="legal">© 2026 Marco Zero · <a href="https://marcozeronews.com.br" style="color:inherit">marcozeronews.com.br</a> · Fontes: Câmara dos Deputados, Senado Federal, STF, STJ, Diário Oficial da União e Agência Brasil · <a href="#contato" style="color:inherit">Contato</a> · <a href="#sobre-privacidade" style="color:inherit">Privacidade</a></div>
   </div>
 </footer>
 
 <script>
 {
-const SELO={Planalto:'pl',Economia:'ec',Trabalho:'tr','Câmara':'ca',Senado:'se',STF:'sf',STJ:'sj','Amapá':'ap',Cultura:'cu'};
+const SELO={Planalto:'pl',Economia:'ec',Trabalho:'tr','Câmara':'ca',Senado:'se',STF:'sf',STJ:'sj','Amapá':'ap',Cultura:'cu','Saúde':'sa'};
 const ART={'Música':'mus','Documentário':'doc','Filme':'fil','Vídeo':'vid','Entrevista':'ent'};
 const ICO={'Música':'vinil','Documentário':'camera','Filme':'claquete','Vídeo':'play','Entrevista':'microfone'};
 const ico=(t,sz)=>`<svg width="${sz}" height="${sz}" aria-hidden="true"><use href="#i-${ICO[t]||'vinil'}"/></svg>`;
@@ -748,40 +954,136 @@ const dt=s=>{const[y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d)};
 const longDate=s=>{const d=dt(s);return `${DIAS[d.getDay()]}, ${d.getDate()} de ${MESES[d.getMonth()]} de ${d.getFullYear()}`};
 const shortDate=s=>{const d=dt(s);return `${DIAS[d.getDay()].replace('-feira','')}, ${String(d.getDate()).padStart(2,'0')}/${String(d.getMonth()+1).padStart(2,'0')}`};
 const color=s=>`var(--${SELO[s]||'pl'})`;
-const one=p=>`*${p.selo.toUpperCase()}* · ${p.titulo}\n${p.texto}\nFonte: ${p.fonte_url}`;
-const whole=f=>`*MARCO ZERO · ${(f.edicao&&f.edicao.titulo)||'Pílulas do dia'}*\n${shortDate(f.data)}/${f.data.slice(0,4)}\n\n${f.pilulas.map(one).join('\n\n')}\n\nLeia no site: ${diaUrl(f.data)}`;
+const corpoP=p=>p.lista?p.lista.map(([a,b])=>`• ${a}: ${b}`).join('\n'):p.texto;
+const one=(p,d)=>`*${p.selo.toUpperCase()}* · ${p.titulo}\n${corpoP(p)}\n${d?pilUrl(p,d)+'\n':''}Fonte: ${p.fonte_url}`;
+// mesma regra da função slug() em automacao/fechamento.py: se mudar uma, mude a outra
+const sem=t=>String(t).toLowerCase().normalize('NFD').replace(/\p{M}/gu,'');
+const slug=t=>sem(t).replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,'').slice(0,70).replace(/-+$/,'');
+const pilUrl=(p,d)=>base()+'pilula/'+d+'-'+slug(p.titulo)+'.html';
+const whole=f=>`*MARCO ZERO · ${(f.edicao&&f.edicao.titulo)||'Pílulas do dia'}*\n${shortDate(f.data)}/${f.data.slice(0,4)}\nLeia no site: ${diaUrl(f.data)}\n\n${f.pilulas.slice(0,f.frente||undefined).map(p=>one(p)).join('\n\n')}`;
 const wa=t=>'https://wa.me/?text='+encodeURIComponent(t);
 // tudo o que você preenche fica em data/config.json
 let CFG={pix:{},redes:{},adsense:{}};
 const base=()=>CFG.site_url?CFG.site_url.replace(/\/?$/,'/'):location.href.replace(/[#?].*$/,'').replace(/[^/]*$/,'');
 const diaUrl=d=>base()+'dia/'+d+'.html';
 const host=()=>{try{return CFG.site_url?new URL(CFG.site_url).host.replace(/^www\./,''):'marcozero.com.br'}catch(e){return 'marcozero.com.br'}};
-const curto=(p,d)=>`${p.titulo}\n\n${diaUrl(d)}`;
+const curto=(p,d)=>`${p.titulo}\n\n${pilUrl(p,d)}`;
 const xUrl=(p,d)=>'https://x.com/intent/post?text='+encodeURIComponent(curto(p,d));
 const bsUrl=(p,d)=>'https://bsky.app/intent/compose?text='+encodeURIComponent(curto(p,d));
 let F=[],D=[];const store={};
 const PILL={};
-function pillHTML(p,key,data,showDate){store[key]=one(p);PILL[key]={p,data};return `<div class="pill">
+function pillHTML(p,key,data,showDate){store[key]=one(p,data);PILL[key]={p,data};return `<div class="pill">
+  <div><span class="sel" style="color:${color(p.selo)}">${esc(p.selo)}</span>${data===HOJE?'<span class="novo">Novo</span>':''}</div>
+  <div><h3><a class="plink" href="${esc(pilUrl(p,data))}">${esc(p.titulo)}</a></h3>${p.lista?`<ul class="nomes">${p.lista.map(([a,b])=>`<li><b>${esc(a)}</b> ${esc(b)}</li>`).join('')}</ul>`:`<p>${esc(p.texto)}</p>`}${showDate&&p.simples?`<details class="simp"><summary>Notícia simplificada</summary><p>${esc(p.simples)}</p></details>`:''}<div class="src">${showDate?esc(shortDate(data))+' · ':''}Fonte: <a href="${esc(p.fonte_url)}" target="_blank" rel="noopener">${esc(p.fonte_nome)}</a></div></div>
+  <div class="mini"><a class="wa" href="${esc(wa(one(p,data)))}" target="_blank" rel="noopener" aria-label="Enviar esta pílula no WhatsApp"><svg width="15" height="15"><use href="#i-zap"/></svg>WhatsApp</a><button class="st" type="button" data-status="${key}" aria-label="Criar imagem para o Status"><span class="dot"></span>Status</button><details class="mais"><summary aria-label="Mais opções para compartilhar" title="Mais opções"><svg width="18" height="18" viewBox="0 0 24 24"><circle cx="5" cy="12" r="2" fill="currentColor"/><circle cx="12" cy="12" r="2" fill="currentColor"/><circle cx="19" cy="12" r="2" fill="currentColor"/></svg></summary><div class="menu"><button type="button" data-insta="${key}"><span class="ic ig"><svg><use href="#i-ig"/></svg></span>Instagram</button><a href="${esc(xUrl(p,data))}" target="_blank" rel="noopener"><span class="ic xx"><svg><use href="#i-x"/></svg></span>X</a><a href="${esc(bsUrl(p,data))}" target="_blank" rel="noopener"><span class="ic bs"><svg><use href="#i-bsky"/></svg></span>Bluesky</a><button type="button" data-copy="${key}"><span class="ic cp"><svg><use href="#i-copia"/></svg></span>Copiar texto</button></div></details></div></div>`}
+let BANC=null;
+const reais=v=>Number(v).toLocaleString('pt-BR',{style:'currency',currency:'BRL',maximumFractionDigits:0});
+const reaisCurto=v=>v>=1e6?'R$ '+(v/1e6).toLocaleString('pt-BR',{minimumFractionDigits:1,maximumFractionDigits:1})+' mi':'R$ '+Math.round(v/1e3)+' mil';
+function depHTML(d,voto){
+  const g=d.cota&&d.gabinete;
+  const dia=(d.lido_em||'').split('-').reverse().join('/');
+  return `<a class="vote dep${voto?'':' nv'}" href="${esc(d.url)}" target="_blank" rel="noopener"><span><span class="dn">${esc(d.nome)}</span> (${esc(d.partido)})${g?`<span class="dg">Gastos em ${d.ano}: cota ${reaisCurto(d.cota.valor)}, gabinete ${reaisCurto(d.gabinete.valor)}</span>`:''}</span><b>${esc(voto||'sem voto')}</b>${g?`<span class="tip" role="tooltip"><strong>Gastos de ${esc(d.nome)} em ${d.ano}</strong><em>Cota parlamentar<i>${reais(d.cota.valor)}</i></em><em>Verba de gabinete<i>${reais(d.gabinete.valor)}</i></em><small>Usou ${d.cota.pct!=null?Math.round(d.cota.pct)+'% da cota':'parte da cota'}${d.gabinete.pct!=null?' e '+Math.round(d.gabinete.pct)+'% da verba':''}. Lido na Câmara em ${dia}. Clique para abrir a página oficial.</small></span>`:''}</a>`}
+function votesHTML(b){
+  const ds=(BANC&&BANC.deputados)||[];
+  if(ds.length){const v=Object.fromEntries(b.votos.map(x=>[x[0],x[2]])),nomes=new Set(ds.map(d=>d.nome));
+    // só usa a lista completa se todos os que votaram ainda estão na bancada
+    if(b.votos.every(x=>nomes.has(x[0])))return [...ds].sort((x,y)=>(v[y.nome]?1:0)-(v[x.nome]?1:0)||x.nome.localeCompare(y.nome,'pt-BR')).map(d=>depHTML(d,v[d.nome])).join('')}
+  return b.votos.map(([n,p,v])=>`<div class="vote"><span>${esc(n)} (${esc(p)})</span><b>${esc(v)}</b></div>`).join('')+(b.sem_voto?`<div class="vote nv"><span>Outros ${b.sem_voto} deputados</span><b>sem voto registrado</b></div>`:'')}
+const manhaIdx=f=>{const ps=f.pilulas;let idx=(Array.isArray(f.manha)&&f.manha.length?f.manha:[0,1,2]).filter(i=>ps[i]).slice(0,3);
+  if(idx.length&&!idx.some(i=>ps[i].selo==='Amapá')){const ap=ps.findIndex(p=>p.selo==='Amapá');if(ap>=0)idx=idx.length>=3?[...idx.slice(0,2),ap]:[...idx,ap]}return idx};
+const diaManha=f=>{const d=dt(f.data);if(!f.edicao&&!f.de_manha)d.setDate(d.getDate()+1);return d};
+const isoD=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+const recesso=d=>(d.getMonth()===11&&d.getDate()>=23)||d.getMonth()===0||(d.getMonth()===6&&d.getDate()>=18);
+const notaAgenda=d=>recesso(d)?'Congresso e STF em recesso. Os trabalhos voltam em fevereiro.':(d.getDay()===0||d.getDay()===6)?'Fim de semana, sem sessão no Congresso. Boa leitura!':'Sem sessão marcada no plenário. Acompanhe as pílulas da noite.';
+// das 18h às 5h (horário de Belém) o "Bom dia, grupo!" vira "Boa noite, grupo!", sozinho, todo dia
+const horaBelem=()=>+new Date().toLocaleString('en-US',{timeZone:'America/Belem',hour:'numeric',hourCycle:'h23'});
+const ehNoite=()=>{const x=horaBelem();return x>=18||x<5};
+const SAUDA={dia:{t:'Bom dia, grupo!',e:'☀️☕',p:'Passa o café que as notícias já chegaram. São só 3, rapidinho.'},
+  noite:{t:'Boa noite, grupo!',e:'🌙',p:'Antes de dormir, 3 notícias pra você não ficar por fora.'}};
+const sauda=f=>{const s=SAUDA[ehNoite()?'noite':'dia'],e=f&&f.edicao;return e&&e.papo?{...s,p:e.papo}:s};
+const agTit=f=>{const a=isoD(diaManha(f)),h=dt(HOJE);h.setDate(h.getDate()+1);return a===isoD(h)?'Amanhã em Brasília':'Hoje em Brasília'};
+const diaGrupo=f=>{const a=isoD(diaManha(f));return a>HOJE?HOJE:ehNoite()?HOJE:a};
+const manhaText=f=>{const ag=f.agenda||[],s=sauda(f);
+  const hoje='\n\n*'+agTit(f)+'*\n'+(ag.length?ag.map(x=>'• '+(x.hora?x.hora+' · ':'')+x.texto).join('\n'):notaAgenda(diaManha(f)));
+  return `*${s.t}* ${s.e}\n${s.p}\n_Marco Zero · ${shortDate(diaGrupo(f)).toLowerCase()}_\n\n${manhaIdx(f).map((i,n)=>{const p=f.pilulas[i];return `${n+1}. *${p.titulo}*\n${p.lista?'São '+p.lista.length+' nomes. Veja a lista: '+pilUrl(p,f.data):f.edicao&&f.edicao.papo?p.texto:p.texto.split(/(?<!\b(?:Dr|Dra|Sr|Sra|Prof|Profa|Cel|art|n)\.)(?<=\.)\s/)[0]}`}).join('\n\n')}${hoje}\n\nTodas as notícias: ${diaUrl(f.data)}\n\nGostou? Passa pra frente! 📲`};
+const HOJE=new Date().toLocaleDateString('en-CA',{timeZone:'America/Belem'});
+function hoje(f){
+  const el=$('hoje');if(!el)return;const dia=diaUrl(f.data);
+  if(f.edicao&&f.carrossel){el.className='hoje esp';
+    el.innerHTML=`<div class="tag"><span>${esc(f.edicao.rotulo||'Edição especial')}</span>${f.data===HOJE?'<span class="novo">Novo</span>':''}</div>
+    <a href="${esc(dia)}"><img src="carrossel/${esc(f.data)}/01-capa.png" alt="Capa da edição ${esc(f.edicao.titulo||'')}" loading="eager"></a>
+    <div class="acts"><a class="btn sun" href="${esc(dia)}">Ver a edição completa</a><a class="btn wa" href="${esc(wa(whole(f)))}" target="_blank" rel="noopener">Enviar no WhatsApp</a></div>`;return}
+  const p=f.pilulas[0];if(!p){el.innerHTML='';return}el.className='hoje';
+  el.innerHTML=`<div class="tag"><span>Hoje no Marco Zero</span>${f.data===HOJE?'<span class="novo">Novo</span>':''}</div>
   <div><span class="sel" style="color:${color(p.selo)}">${esc(p.selo)}</span></div>
-  <div><h3>${esc(p.titulo)}</h3><p>${esc(p.texto)}</p>${showDate&&p.simples?`<details class="simp"><summary>Notícia simplificada</summary><p>${esc(p.simples)}</p></details>`:''}<div class="src">${showDate?esc(shortDate(data))+' · ':''}Fonte: <a href="${esc(p.fonte_url)}" target="_blank" rel="noopener">${esc(p.fonte_nome)}</a></div></div>
-  <div class="mini"><a class="wa" href="${esc(wa(one(p)))}" target="_blank" rel="noopener" aria-label="Enviar esta pílula no WhatsApp"><svg width="15" height="15"><use href="#i-zap"/></svg>WhatsApp</a><button class="st" type="button" data-status="${key}" aria-label="Criar imagem para o Status"><span class="dot"></span>Status</button><details class="mais"><summary aria-label="Mais opções para compartilhar" title="Mais opções"><svg width="18" height="18" viewBox="0 0 24 24"><circle cx="5" cy="12" r="2" fill="currentColor"/><circle cx="12" cy="12" r="2" fill="currentColor"/><circle cx="19" cy="12" r="2" fill="currentColor"/></svg></summary><div class="menu"><button type="button" data-insta="${key}"><span class="ic ig"><svg><use href="#i-ig"/></svg></span>Instagram</button><a href="${esc(xUrl(p,data))}" target="_blank" rel="noopener"><span class="ic xx"><svg><use href="#i-x"/></svg></span>X</a><a href="${esc(bsUrl(p,data))}" target="_blank" rel="noopener"><span class="ic bs"><svg><use href="#i-bsky"/></svg></span>Bluesky</a><button type="button" data-copy="${key}"><span class="ic cp"><svg><use href="#i-copia"/></svg></span>Copiar texto</button></div></details></div></div>`}
-function votesHTML(b){return b.votos.map(([n,p,v])=>`<div class="vote"><span>${esc(n)} (${esc(p)})</span><b>${esc(v)}</b></div>`).join('')+(b.sem_voto?`<div class="vote nv"><span>Outros ${b.sem_voto} deputados</span><b>sem voto registrado</b></div>`:'')}
-const manhaIdx=f=>(Array.isArray(f.manha)&&f.manha.length?f.manha:[0,1,2]).filter(i=>f.pilulas[i]);
-const manhaText=f=>`*Bom dia! ☀️ Seleção da manhã do Marco Zero*\nDestaques de ${shortDate(f.data).toLowerCase()}\n\n${manhaIdx(f).map((i,n)=>`${n+1}. *${f.pilulas[i].titulo}*\n${f.pilulas[i].texto.split(/(?<=\.)\s/)[0]}`).join('\n\n')}\n\nTodas as pílulas: ${diaUrl(f.data)}`;
+  <h2><a href="${esc(pilUrl(p,f.data))}">${esc(p.titulo)}</a></h2><p class="t">${esc(p.texto)}</p>
+  <div class="acts"><a class="btn sun" href="${esc(pilUrl(p,f.data))}">Ler</a><a class="btn wa" href="${esc(wa(one(p,f.data)))}" target="_blank" rel="noopener">Enviar no WhatsApp</a></div>
+  ${f.pilulas.length>1?`<ul>${f.pilulas.slice(1,3).map(q=>`<li><a href="${esc(pilUrl(q,f.data))}"><span class="sel" style="color:${color(q.selo)}">${esc(q.selo)}</span><b>${esc(q.titulo)}</b></a></li>`).join('')}</ul>`:''}`;
+}
+let hSel='Todos';
+// atalhos por assunto: campo "assuntos" do dia ([{titulo,texto,pilulas:[títulos]}]). Valem no dia e no dia seguinte
+let AS=null;
+const asPs=a=>a.pilulas.map(t=>AS.pilulas.find(p=>p.titulo===t)).filter(Boolean);
+function assuntos(){
+  const lim=new Date(HOJE+'T12:00');lim.setDate(lim.getDate()-1);
+  AS=F.find(x=>x.assuntos&&x.data>=isoD(lim))||null;if(!AS)return;
+  $('asT').textContent=AS.data===HOJE?'Assuntos de hoje':'Assuntos em destaque';
+  $('asG').innerHTML=AS.assuntos.map((a,i)=>{const ps=asPs(a);
+    const t=`*MARCO ZERO · ${a.titulo}*\n${shortDate(AS.data)}/${AS.data.slice(0,4)}\n\n${ps.map(p=>one(p,AS.data)).join('\n\n')}`;
+    return `<div class="as"><h3>${esc(a.titulo)}</h3><p>${esc(a.texto)}</p><div class="acts"><button class="btn sun" type="button" data-hs="@${i}">Ver</button><a class="btn wa" href="${esc(wa(t))}" target="_blank" rel="noopener"><svg width="15" height="15" aria-hidden="true"><use href="#i-zap"/></svg>Enviar tudo</a></div></div>`}).join('');
+  $('assuntos').hidden=false}
+// anúncio próprio: preencha "anuncios" em data/config.json. Com "ativo": false ele some
+function promo(){return (CFG.anuncios||[]).filter(a=>a.ativo&&a.link).map(a=>`<aside class="promo" aria-label="Publicidade"><img src="${esc(a.imagem)}" alt="${esc(a.imagem_alt||'')}" width="560" height="560" loading="lazy"><div><small>${esc(a.rotulo)}</small><h3>${esc(a.titulo)}</h3><p>${esc(a.texto)}</p></div><a class="btn" data-promo="${esc(a.id)}" href="${esc(a.link)}" target="_blank" rel="noopener sponsored">Ver o e-book · ${esc(a.preco)}</a></aside>`).join('')}
+document.addEventListener('click',e=>{const l=e.target.closest('[data-promo]');if(l)try{window.goatcounter.count({path:'anuncio-'+l.dataset.promo+'-inicio',title:'Clique no anúncio '+l.dataset.promo+' (início)',event:true})}catch(x){}});
+function ultimas(){
+  const f=F[0];if(!f)return;
+  if(hSel[0]==='@'&&AS){const a=AS.assuntos[+hSel.slice(1)];
+    $('hFilters').innerHTML=`<button type="button" aria-pressed="true">${esc(a.titulo)}</button><button type="button" data-hs="Todos" aria-pressed="false">Voltar para todas</button>`;
+    $('lastPills').innerHTML=asPs(a).map((p,i)=>pillHTML(p,'as'+i,AS.data)).join('');return}
+  const selos=['Todos',...new Set(f.pilulas.map(p=>p.selo))];
+  $('hFilters').innerHTML=selos.length>2?selos.map(x=>`<button type="button" data-hs="${esc(x)}" aria-pressed="${x===hSel}">${esc(x)}</button>`).join(''):'';
+  let ps=f.pilulas.map((p,i)=>[p,i]).filter(([p])=>hSel==='Todos'||p.selo===hSel);const total=ps.length;
+  // dia cheio: mostra 5, sem repetir as 3 da Seleção da manhã, que já estão logo acima
+  if(hSel==='Todos'&&total>5){const jaVistas=new Set(manhaIdx(f));const resto=ps.filter(([,i])=>!jaVistas.has(i));ps=(resto.length>=5?resto:ps).slice(0,5)}
+  const r=CFG.redes||{};const canal=r.canal_whatsapp;
+  const segue=canal?`<div class="segue"><div><h3>Receba no seu WhatsApp</h3><p>As pílulas do dia no canal do Marco Zero. É de graça, e os outros seguidores não veem o seu número.</p></div><div class="acts"><a class="btn wa" href="${esc(canal)}" target="_blank" rel="noopener">Seguir o canal</a></div></div>`:'';
+  $('lastPills').innerHTML=ps.map(([p,i],n)=>pillHTML(p,'h'+i,f.data)+(n===2&&hSel==='Todos'?segue:'')).join('')+(ps.length<3&&hSel==='Todos'?segue:'')+(total>ps.length?`<div class="vertodas"><a class="btn sun" href="#compartilhar">Ver todas as ${total} pílulas</a></div>`:'');
+}
+// aviso no topo: preencha data/alerta.json. Some sozinho depois da data "ate" e só aparece quando a pílula dele está publicada
+function alerta(a){
+  const el=$('alerta');if(!a||!a.ativo||(a.ate&&HOJE>a.ate))return;
+  const f=F.find(x=>x.data===a.pilula.data),p=f&&f.pilulas.find(x=>x.titulo===a.pilula.titulo);if(!p)return;
+  const u=pilUrl(p,f.data),q=p.perguntas||[];
+  const t=`*${a.rotulo.toUpperCase()}* · ${a.titulo}\n${a.texto}\n${u}\n\n${q.map(([x,y])=>`*${x}*\n${y}`).join('\n\n')}${a.video?'\n\nAssista: '+base()+'?v='+a.video.id:''}\n\nFontes: ${a.fontes.map(x=>x[0]).join(' e ')}`;
+  const v=a.video;
+  el.innerHTML=`<div class="wrap">${v?`<button class="cap" type="button" aria-label="Assistir ao vídeo: ${esc(a.titulo)}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3v18l16-9Z"/></svg>${esc(v.duracao)}</button>`:''}<div class="tit"><div class="rot">${esc(a.rotulo)}</div><h2>${esc(a.titulo)}</h2></div><div class="acts"><a class="btn" href="${esc(u)}">Tire suas dúvidas</a><a class="btn wa" href="${esc(wa(t))}" target="_blank" rel="noopener" aria-label="Enviar o aviso no WhatsApp"><svg width="15" height="15"><use href="#i-zap"/></svg>Enviar</a></div></div>`;
+  const cb=el.querySelector('.cap');if(cb)cb.onclick=()=>window.mzVideo?window.mzVideo(v.arquivo,v.capa,true):location.assign(v.arquivo);
+  el.hidden=false}
+let modoGrupo=null;
+function grupo(){
+  const f=F[0];if(!f)return;const n=ehNoite(),s=sauda(f),dm=diaManha(f);modoGrupo=n;
+  $('grupo').classList.toggle('noite',n);$('mTit').textContent=s.t;$('mPapo').textContent=s.p;
+  $('mDesc').textContent=longDate(diaGrupo(f));$('mAgT').textContent=agTit(f);
+  const ag=f.agenda||[];$('mAgenda').innerHTML=ag.length?ag.map(x=>`<li>${x.hora?`<b style="display:inline;font-size:inherit;letter-spacing:0;text-transform:none">${esc(x.hora)}</b> · `:''}${esc(x.texto)}</li>`).join(''):`<li>${esc(notaAgenda(dm))}</li>`;
+  // à noite, a imagem só aparece quando as notícias são de hoje (ela traz a data)
+  const tem=!!f.carrossel&&(!n||f.data===HOJE);
+  if(tem){const q=n?'boa-noite':'bom-dia',u='carrossel/'+f.data+'-'+q+'.png';$('mImg').href=u;$('mImg').setAttribute('download','marco-zero-'+q+'-'+diaGrupo(f)+'.png');$('mStory').href=u;$('mStoryImg').src=u}
+  $('mImg').hidden=$('mStory').hidden=!tem;
+  $('mWa').href=wa(manhaText(f));store.manha=manhaText(f)}
+setInterval(()=>{if(modoGrupo!==null&&modoGrupo!==ehNoite())grupo()},60000);
 function home(){
   const f=F[0];if(!f)return;
-  $('mList').innerHTML=manhaIdx(f).map(i=>`<li>${esc(f.pilulas[i].titulo)}</li>`).join('');
-  $('mDesc').textContent='Os destaques de '+longDate(f.data).toLowerCase()+', para começar o dia compartilhando.';
-  $('mWa').href=wa(manhaText(f));store.manha=manhaText(f);
+  $('mList').innerHTML=manhaIdx(f).map((i,n)=>{const p=f.pilulas[i];return `<li class="${p.selo==='Amapá'?'ap':''}"><span class="n">${n+1}</span><div><span class="selo">${esc(p.selo)}</span><a href="${esc(pilUrl(p,f.data))}">${esc(p.titulo)}</a></div></li>`}).join('');
+  grupo();
   $('heroDate').textContent=((f.edicao&&f.edicao.titulo)||'Pílulas do dia')+' · '+longDate(f.data);
   $('heroWa').href=wa(whole(f));$('mbWa').href=wa(whole(f));store.hero=whole(f);
-  phone(f);
+  hoje(f);assuntos();$('promoHome').innerHTML=promo();
   $('lastDate').textContent=longDate(f.data)+' · '+f.pilulas.length+' pílulas';
-  $('lastPills').innerHTML=f.pilulas.map((p,i)=>pillHTML(p,'h'+i,f.data)).join('');
+  ultimas();
   const b=F.find(x=>x.bancada);
   if(b){$('homeMat').textContent=`${b.bancada.materia}. ${b.bancada.resultado} na ${shortDate(b.data).toLowerCase()}.`;$('homeVotes').innerHTML=votesHTML(b.bancada);
     $('apMat').textContent=`${b.bancada.materia}. ${b.bancada.resultado} em ${longDate(b.data).toLowerCase()}.`;$('apVotes').innerHTML=votesHTML(b.bancada);
-    $('apSrc').innerHTML=`Fonte: <a href="${esc(b.bancada.fonte_url)}" target="_blank" rel="noopener">Câmara, dados abertos</a>. A bancada do Amapá tem 8 deputados federais.`}
+    $('apSrc').innerHTML=`Fonte: <a href="${esc(b.bancada.fonte_url)}" target="_blank" rel="noopener">Câmara, dados abertos</a>. A bancada do Amapá tem 8 deputados federais.${BANC?' <b>Cota parlamentar</b> paga despesas do mandato, como passagens, combustível e divulgação. <b>Verba de gabinete</b> paga os salários da equipe. Quem exerceu o mandato só em parte do ano tem limite menor. A Câmara publica a verba de gabinete com alguns meses de atraso. Gastos: páginas oficiais dos deputados na Câmara.':''}`}
 }
 function justica(){
   for(const c of ['STF','STJ']){
@@ -789,14 +1091,30 @@ function justica(){
     $('j'+c).innerHTML=list.length?list.map((x,i)=>pillHTML(x.p,'j'+c+i,x.data,true)).join(''):'<p class="muted">Nenhuma pílula ainda.</p>';
   }
 }
-let sel='Todos';
+let sel='Todos',termo='';
+const bate=p=>{if(!termo)return true;const t=sem([p.selo,p.titulo,p.texto,p.simples||'',p.fonte_nome].join(' '));return termo.split(/\s+/).every(w=>t.includes(w))};
+$('busca').addEventListener('input',e=>{termo=sem(e.target.value).trim();archive()});
 function archive(){
   const selos=['Todos',...new Set(F.flatMap(f=>f.pilulas.map(p=>p.selo)))];
   $('filters').innerHTML=selos.map(s=>`<button type="button" data-s="${esc(s)}" aria-pressed="${s===sel}">${esc(s)}</button>`).join('');
-  $('archive').innerHTML=F.map((f,di)=>{const ps=f.pilulas.filter(p=>sel==='Todos'||p.selo===sel);if(!ps.length)return'';store['d'+di]=whole(f);
-    return `<div class="day"><div class="head"><div><h2>${esc((f.edicao&&f.edicao.titulo?f.edicao.titulo+' · ':'')+longDate(f.data))}</h2><div class="muted">${f.pilulas.length} pílulas</div></div>
-    <div style="display:flex;gap:8px;flex-wrap:wrap"><a class="btn wa" href="${esc(wa(whole(f)))}" target="_blank" rel="noopener">Enviar o dia</a><a class="btn" href="${esc(diaUrl(f.data))}">Página do dia</a><button class="btn" type="button" data-copy="d${di}">Copiar o dia</button>${f.carrossel?`<a class="btn" href="carrossel/${esc(f.data)}.zip" download>Imagens p/ Instagram</a>`:''}</div></div>
-    ${f.editorial&&sel==='Todos'?edHTML(f,'e'+di):''}<div class="pills">${ps.map((p,i)=>pillHTML(p,'a'+di+'-'+i,f.data)).join('')}</div></div>`}).join('');
+  // abertos: os 2 últimos dias (6 pílulas de cada, o resto num botão). Os outros ficam no Arquivo, em pastas. Na busca, tudo aparece aberto
+  const ABERTOS=2,POR_DIA=6,pl=(q,s)=>`${q} ${s}${q===1?'':'s'}`;
+  const dias=F.map((f,di)=>({f,di,ps:f.pilulas.filter(p=>(sel==='Todos'||p.selo===sel)&&bate(p))})).filter(x=>x.ps.length);
+  const n=dias.reduce((a,x)=>a+x.ps.length,0);
+  const nome=f=>esc((f.edicao&&f.edicao.titulo?f.edicao.titulo+' · ':'')+longDate(f.data));
+  const botoes=({f,di})=>{store['d'+di]=whole(f);return `<div style="display:flex;gap:8px;flex-wrap:wrap"><a class="btn wa" href="${esc(wa(whole(f)))}" target="_blank" rel="noopener">Enviar o dia</a><a class="btn" href="${esc(diaUrl(f.data))}">Página do dia</a><button class="btn" type="button" data-copy="d${di}">Copiar o dia</button>${f.carrossel?`<a class="btn" href="carrossel/${esc(f.data)}.zip" download>Imagens p/ Instagram</a>`:''}</div>`};
+  const corpo=({f,di,ps},corta)=>{const H=ps.map((p,i)=>pillHTML(p,'a'+di+'-'+i,f.data));const c=corta&&H.length>POR_DIA+2?POR_DIA:H.length;
+    return `${f.editorial&&sel==='Todos'&&!termo?edHTML(f,'e'+di):''}<div class="pills">${H.slice(0,c).join('')}</div>${H.length>c?`<details class="maisp"><summary class="btn sun"><span class="ab">Ver mais ${H.length-c} pílulas deste dia</span><span class="fe">Mostrar menos</span></summary><div class="pills">${H.slice(c).join('')}</div></details>`:''}`};
+  const dia=x=>`<div class="day"><div class="head"><div><h2>${nome(x.f)}</h2><div class="muted">${pl(x.ps.length,'pílula')}</div></div>${botoes(x)}</div>${corpo(x,!termo)}</div>`;
+  const PASTA='<svg width="30" height="30" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 6.5A2.5 2.5 0 0 1 4.5 4h4.2l2.3 2.5h8.5A2.5 2.5 0 0 1 22 9v8.5a2.5 2.5 0 0 1-2.5 2.5h-15A2.5 2.5 0 0 1 2 17.5Z" fill="#ffd23f"/><path d="M2 10h20v7.5a2.5 2.5 0 0 1-2.5 2.5h-15A2.5 2.5 0 0 1 2 17.5Z" fill="#f2b705"/></svg>';
+  const pasta=(t,sub,dentro)=>`<details class="pasta"><summary>${PASTA}<span><b>${t}</b><span>${sub}</span></span></summary><div class="dentro">${dentro}</div></details>`;
+  const pDia=x=>pasta(nome(x.f),pl(x.ps.length,'pílula'),botoes(x)+corpo(x,false));
+  const velhos=termo?[]:dias.slice(ABERTOS);let arq='';
+  if(velhos.length){const meses=new Map();for(const x of velhos){const k=x.f.data.slice(0,7);if(!meses.has(k))meses.set(k,[]);meses.get(k).push(x)}
+    const mes=k=>{const t=dt(k+'-01').toLocaleDateString('pt-BR',{month:'long',year:'numeric'});return t[0].toUpperCase()+t.slice(1)};
+    arq=`<section class="arq" aria-labelledby="arqT"><h2 id="arqT">Arquivo</h2><p class="muted">Toque numa pasta para ver as pílulas dos dias anteriores.</p>${meses.size===1?velhos.map(pDia).join(''):[...meses].map(([k,xs])=>pasta(mes(k),pl(xs.length,'dia')+' · '+pl(xs.reduce((a,x)=>a+x.ps.length,0),'pílula'),xs.map(pDia).join(''))).join('')}</section>`}
+  $('archive').innerHTML=(termo?dias:dias.slice(0,ABERTOS)).map(dia).join('')+arq;
+  const m=$('buscaMsg');m.hidden=!termo;m.textContent=n?`${n} ${n===1?'notícia encontrada':'notícias encontradas'}`:'Nenhuma notícia encontrada. Tente outra palavra ou escolha “Todos” nos assuntos.';
 }
 
 // ---------- editorial do mês ----------
@@ -810,7 +1128,7 @@ function editorialHome(){
   const e=f.editorial,ps=paras(e.texto);store.edhome=edText(f);
   box.querySelector('.wrap').innerHTML=`<div class="kick">${esc(e.rotulo||'Editorial')} · ${esc(longDate(f.data))}</div><h2>${esc(e.titulo)}</h2><p class="lead">${esc(ps[0]||'')}</p><div style="display:flex;gap:10px;flex-wrap:wrap"><a class="btn" href="#compartilhar" data-ed="${esc(f.data)}">Ler o editorial</a><a class="btn wa" href="${esc(wa(edText(f)))}" target="_blank" rel="noopener">Enviar no WhatsApp</a></div>`;
   box.hidden=false}
-document.addEventListener('click',e=>{const a=e.target.closest('[data-ed]');if(a)setTimeout(()=>{const el=document.getElementById('ed-'+a.dataset.ed);if(el)el.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})},120)});
+document.addEventListener('click',e=>{const a=e.target.closest('[data-ed]');if(a)setTimeout(()=>{const el=document.getElementById('ed-'+a.dataset.ed);if(!el)return;for(let d=el.closest('details');d;d=d.parentElement.closest('details'))d.open=true;el.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})},120)});
 // ---------- trilha (playlist) ----------
 function trilhaEmbed(t){
   const sp=(t.spotify||'').match(/open\.spotify\.com\/(playlist|album|show|episode|track)\/([A-Za-z0-9]+)/);
@@ -836,7 +1154,7 @@ function pausa(){
   const h=D.find(d=>d.destaque)||D[0];
   if(h)$('homePausa').innerHTML=`<div class="homeart ${ART[h.tipo]||''}">${ico(h.tipo,84)}</div><span class="sel" style="color:var(--pl);align-self:start">Dica cultural · ${esc(h.tipo)}</span><h3>${esc(h.titulo)}</h3><div class="muted">${esc(h.autor)}</div><p style="margin:0">${esc(h.texto)}</p><div class="more" style="display:flex;gap:10px;flex-wrap:wrap"><a class="btn" href="${esc(h.link)}" target="_blank" rel="noopener">${esc(h.link_nome||'Abrir')}</a><a class="btn" href="#cultura">Todas as dicas</a></div>`;
 }
-const VIEWS=['inicio','compartilhar','justica','newsletter','amapa','cultura','apoie','sobre'];
+const VIEWS=['inicio','compartilhar','justica','newsletter','amapa','cultura','apoie','sobre','contato'];
 function route(){
   let h=location.hash.slice(1);if(h.startsWith('sobre-'))h='sobre';
   const v=VIEWS.includes(h)?h:'inicio';
@@ -853,16 +1171,20 @@ document.addEventListener('click',e=>{
   const c=e.target.closest('[data-copy]');if(c&&store[c.dataset.copy])copy(c,store[c.dataset.copy]);
   if(e.target.closest('#heroCp'))copy(e.target.closest('#heroCp'),store.hero||'');
   const s=e.target.closest('[data-s]');if(s){sel=s.dataset.s;archive()}
+  const hs=e.target.closest('[data-hs]');if(hs){hSel=hs.dataset.hs;ultimas();if(hSel[0]==='@')$('hFilters').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth',block:'start'})}
+  if(e.target.closest('#tema')){const r=document.documentElement;const dark=r.dataset.theme?r.dataset.theme==='dark':matchMedia('(prefers-color-scheme: dark)').matches;r.dataset.theme=dark?'light':'dark';try{localStorage.setItem('mz-theme',r.dataset.theme)}catch(x){}}
+  if(e.target.closest('[data-leitura]')){const on=document.documentElement.classList.toggle('leitura');try{localStorage.setItem('mz-leitura',on?'1':'0')}catch(x){}document.querySelectorAll('[data-leitura] span').forEach(sp=>sp.textContent=on?'Sair da leitura':'Modo leitura')}
+  const lf=e.target.closest('[data-lfs]');if(lf){const r=document.documentElement;const cur=parseFloat(getComputedStyle(r).getPropertyValue('--lfs'))||19;const v=Math.min(26,Math.max(16,cur+Number(lf.dataset.lfs)*2));r.style.setProperty('--lfs',v+'px');try{localStorage.setItem('mz-lfs',v)}catch(x){}}
   const t=e.target.closest('[data-t]');if(t){tipo=t.dataset.t;pausa()}
   const y=e.target.closest('[data-yt]');if(y){const f=document.createElement('iframe');f.src='https://www.youtube-nocookie.com/embed/'+encodeURIComponent(y.dataset.yt)+'?autoplay=1';f.allow='autoplay; encrypted-media';f.allowFullscreen=true;f.title='Vídeo';y.replaceWith(f)}
 });
-document.querySelectorAll('[data-form]').forEach(f=>f.addEventListener('submit',e=>{
+document.addEventListener('submit',e=>{const f=e.target.closest('[data-form]');if(!f)return;{
   const u=CFG.newsletter_buttondown_usuario;const inp=f.querySelector('input');
   if(u){inp.name='email';f.action='https://buttondown.com/api/emails/embed-subscribe/'+encodeURIComponent(u);f.method='post';f.target='_blank';
     if(!f.querySelector('[name=embed]')){const h=document.createElement('input');h.type='hidden';h.name='embed';h.value='1';f.appendChild(h)}
     f.nextElementSibling.textContent='Quase lá! Abrimos uma página para você confirmar. Depois, confira seu e-mail.';setTimeout(()=>f.reset(),500);return}
-  e.preventDefault();f.nextElementSibling.textContent='A newsletter começa em breve. Volte logo para se inscrever!';f.reset()}));
-const CORES={Planalto:'#ffd45c',Economia:'#67d3ea',Trabalho:'#f78fbd','Câmara':'#62d39a',Senado:'#86b6f2',STF:'#f08fb0',STJ:'#c9b8ff','Amapá':'#ff9a62',Cultura:'#f9a8d4'};
+  e.preventDefault();f.nextElementSibling.textContent='A newsletter começa em breve. Volte logo para se inscrever!';f.reset()}});
+const CORES={Planalto:'#ffd45c',Economia:'#67d3ea',Trabalho:'#f78fbd','Câmara':'#62d39a',Senado:'#86b6f2',STF:'#f08fb0',STJ:'#c9b8ff','Amapá':'#ff9a62',Cultura:'#f9a8d4','Saúde':'#bef264'};
 let cur=null,fmt='status',blob=null;
 function wrap(ctx,t,w){const out=[];for(const par of String(t).split('\n')){let line='';for(const word of par.split(' ')){const test=line?line+' '+word:word;if(ctx.measureText(test).width>w&&line){out.push(line);line=word}else line=test}out.push(line)}return out}
 async function makeCard(p,data,fm){
@@ -889,19 +1211,6 @@ async function makeCard(p,data,fm){
   return c;
 }
 async function drawCard(){const c=await makeCard(cur.p,cur.data,fmt);$('stImg').src=c.toDataURL('image/png');blob=await new Promise(r=>c.toBlob(r,'image/png'))}
-let phI=0,phT,phURLs=[];
-async function phone(f){
-  phURLs=[];for(const p of f.pilulas){phURLs.push((await makeCard(p,f.data,'status')).toDataURL('image/jpeg',.85))}
-  $('phBars').innerHTML=f.pilulas.map(()=>'<i><b></b></i>').join('');phShow(0);
-}
-function phShow(i){
-  phI=i%phURLs.length;$('phImg').src=phURLs[phI];
-  const bars=[...$('phBars').children];bars.forEach((x,j)=>{x.className=j<phI?'done':''});
-  const now=bars[phI];requestAnimationFrame(()=>requestAnimationFrame(()=>{if(now)now.className='now'}));
-  clearTimeout(phT);if(!matchMedia('(prefers-reduced-motion: reduce)').matches)phT=setTimeout(()=>phShow(phI+1),4000);
-}
-$('phFrame').addEventListener('click',()=>phShow(phI+1));
-$('phFrame').addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();phShow(phI+1)}});
 function openStatus(key,insta){cur=PILL[key];if(!cur)return;$('stMsg').textContent='';$('stTitle').textContent=insta?'Imagem para o Instagram':'Imagem para o Status';$('stHint').innerHTML=insta?'No celular, toque em Compartilhar e escolha <b>Instagram</b>. O formato Status e Stories vai para os Stories; o formato Feed e X vai para o feed.':'No celular, toque em Compartilhar e escolha <b>WhatsApp › Meu status</b>. A mesma imagem serve para os Stories do Instagram e para o TikTok.';drawCard();const d=$('stDlg');if(d.showModal)d.showModal();else d.setAttribute('open','')}
 $('stClose').addEventListener('click',()=>$('stDlg').close());
 $('stDlg').addEventListener('click',e=>{if(e.target===$('stDlg'))$('stDlg').close()});
@@ -915,7 +1224,7 @@ const semAcento=t=>t.normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^
 function crc16(t){let c=0xFFFF;for(let i=0;i<t.length;i++){c^=t.charCodeAt(i)<<8;for(let j=0;j<8;j++)c=(c&0x8000)?((c<<1)^0x1021)&0xFFFF:(c<<1)&0xFFFF}return c.toString(16).toUpperCase().padStart(4,'0')}
 function pixPayload(chave,nome,cidade,v){
   const f=(id,x)=>id+String(x.length).padStart(2,'0')+x;
-  const base=f('00','01')+f('26',f('00','br.gov.bcb.pix')+f('01',chave))+f('52','0000')+f('53','986')+(v?f('54',Number(v).toFixed(2)):'')+f('58','BR')+f('59',semAcento(nome||'MARCO ZERO').slice(0,25))+f('60',semAcento(cidade||'BRASILIA').slice(0,15))+f('62',f('05','***'))+'6304';
+  const base=f('00','01')+f('26',f('00','br.gov.bcb.pix')+f('01',chave))+f('52','0000')+f('53','986')+(v?f('54',Number(v).toFixed(2)):'')+f('58','BR')+f('59',semAcento((nome||'MARCO ZERO').replace(/\s*\(.*\)/,'')).slice(0,25))+f('60',semAcento(cidade||'BRASILIA').slice(0,15))+f('62',f('05','***'))+'6304';
   return base+crc16(base);
 }
 let qrLib=null;
@@ -945,7 +1254,12 @@ function applyConfig(){
   if(CFG.contato_email)$('cEmail').innerHTML=`<a href="mailto:${esc(CFG.contato_email)}">${esc(CFG.contato_email)}</a>`;
   const nomes={canal_whatsapp:'Canal no WhatsApp',instagram:'Instagram',x:'X',bluesky:'Bluesky',tiktok:'TikTok'};
   const r=Object.entries(CFG.redes||{}).filter(([k,v])=>v&&nomes[k]);
-  if(r.length)$('fRedes').outerHTML=r.map(([k,v])=>`<li><a href="${esc(v)}" target="_blank" rel="noopener">${nomes[k]}</a></li>`).join('');
+  const ICR={instagram:'i-ig',x:'i-x',bluesky:'i-bsky',canal_whatsapp:'i-zap'};
+  const arroba=v=>{try{const u=new URL(v);return u.hostname.includes('whatsapp')?'Marco Zero News':'@'+u.pathname.replace(/^\/(profile\/)?/,'').replace(/\/$/,'')}catch(e){return v}};
+  const ic=(k)=>ICR[k]?`<svg aria-hidden="true"><use href="#${ICR[k]}"/></svg>`:'♪';
+  document.querySelectorAll('[data-redes]').forEach(el=>el.innerHTML=r.map(([k,v])=>`<a class="r-${k}" href="${esc(v)}" target="_blank" rel="noopener" aria-label="${nomes[k]} do Marco Zero" title="${nomes[k]}">${ic(k)}</a>`).join(''));
+  if($('ctRedes'))$('ctRedes').innerHTML=r.map(([k,v])=>`<a href="${esc(v)}" target="_blank" rel="noopener"><span class="redes"><span class="rb r-${k}">${ic(k)}</span></span><span>${nomes[k]}<small>${esc(arroba(v))}</small></span></a>`).join('')||'<p class="muted">Em breve.</p>';
+  const em=CFG.contato_email||'marcozeroonews@gmail.com';store.ctmail=em;if($('ctMail')){$('ctMail').textContent=em;$('ctMail').href='mailto:'+em;$('ctMailBtn').href='mailto:'+em}
   applyApoio();
   document.querySelectorAll('[data-indicar]').forEach(a=>a.href=wa('Conheci o Marco Zero, um site de notícias curtinhas para compartilhar no WhatsApp: '+base()));
   if(CFG.contador_goatcounter){const g=document.createElement('script');g.async=true;g.src='https://gc.zgo.at/count.js';g.dataset.goatcounter=`https://${CFG.contador_goatcounter}.goatcounter.com/count`;document.head.appendChild(g);
@@ -964,7 +1278,7 @@ function loadAds(c){
     el.querySelector('.wrap').innerHTML=`<ins class="adsbygoogle" style="display:block" data-ad-client="${esc(ad.cliente)}" data-ad-slot="${esc(id)}" data-ad-format="auto" data-full-width-responsive="true"></ins>`;
     try{window.adsbygoogle.push({})}catch(e){}});
 }
-Promise.all([fetch('data/fechamentos.json').then(r=>r.json()),fetch('data/cultura.json').then(r=>r.json()),fetch('data/config.json').then(r=>r.json()).catch(()=>({}))]).then(([a,b,c])=>{CFG=Object.assign(CFG,c);F=a.sort((x,y)=>y.data.localeCompare(x.data));D=b;applyConfig();home();archive();justica();pausa();editorialHome();trilha()}).catch(()=>{$('lastPills').innerHTML='<p class="muted">Não foi possível carregar as pílulas.</p>'});
+Promise.all([fetch('data/fechamentos.json',{cache:'no-cache'}).then(r=>r.json()),fetch('data/cultura.json',{cache:'no-cache'}).then(r=>r.json()),fetch('data/config.json',{cache:'no-cache'}).then(r=>r.json()).catch(()=>({})),fetch('data/bancada.json',{cache:'no-cache'}).then(r=>r.ok?r.json():null).catch(()=>null),fetch('data/alerta.json',{cache:'no-cache'}).then(r=>r.ok?r.json():null).catch(()=>null)]).then(([a,b,c,g,al])=>{BANC=g;if(g&&$('homeDica'))$('homeDica').hidden=false;CFG=Object.assign(CFG,c);F=a.sort((x,y)=>y.data.localeCompare(x.data));D=b;applyConfig();home();alerta(al);archive();justica();pausa();editorialHome();trilha()}).catch(()=>{$('lastPills').innerHTML='<p class="muted">Não foi possível carregar as pílulas.</p>'});
 }
 </script>
 <script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>

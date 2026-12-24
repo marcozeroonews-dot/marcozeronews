@@ -1,0 +1,22 @@
+{
+  "data": "2026-12-23",
+  "status": "rascunho",
+  "no_topo": true,
+  "pilulas": [
+    {
+      "selo": "Planalto",
+      "titulo": "Polícia investiga plano de ataques em Brasília perto da posse",
+      "texto": "Operação da Polícia Civil do DF fez buscas contra 15 alvos em oito estados nesta quarta (23). Segundo a polícia, conversas do grupo citavam o Congresso, o Planalto, o aeroporto e o metrô. Dois suspeitos foram presos em flagrante, um em São Paulo e outro em Pernambuco.",
+      "fonte_nome": "Correio Braziliense e Metrópoles",
+      "fonte_url": "https://www.correiobraziliense.com.br/cidades-df/2026/12/7558686-conversas-citam-congresso-planalto-aeroporto-e-metro-em-plano-de-ataques-no-df.html",
+      "simples": "A polícia diz que um grupo combinava pela internet atos violentos em Brasília, perto da posse de 5 de janeiro. O caso ainda está em investigação, e ninguém foi condenado.",
+      "perguntas": [
+        ["Por que o caso é grave?", "Porque a suspeita vai além de mensagens. Em Diadema (SP), a polícia encontrou uma bomba de cano já montada, com pregos dentro. Em Pernambuco, achou uma arma caseira. E entre os locais citados estão o aeroporto e o metrô, usados por milhares de pessoas todos os dias."],
+        ["O ataque ia mesmo acontecer?", "Ainda não se sabe. A polícia fala em planejamento e divisão de tarefas, mas as reportagens não mostram data marcada nem ataque em andamento. A Polícia Civil pediu a prisão dos investigados, e a Justiça Federal autorizou só as buscas. As duas prisões foram pelo que os policiais encontraram na hora."],
+        ["O que dizem os suspeitos?", "As reportagens consultadas não trazem a versão deles nem da defesa. Todos são investigados e têm direito de se defender."],
+        ["Recebeu mensagem combinando violência?", "Não repasse. Guarde a mensagem e denuncie à polícia do seu estado. Em caso de risco imediato, ligue 190."]
+      ],
+      "perguntas_fonte": ["Folha de Curitiba, com informações do Metrópoles", "https://folhadecuritiba.com.br/operacao-ante-impetum-posse-lula/"]
+    }
+  ]
+}
