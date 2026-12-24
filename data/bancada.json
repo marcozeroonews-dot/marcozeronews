@@ -8,10 +8,10 @@
       "partido": "MDB",
       "url": "https://www.camara.leg.br/deputados/204379?ano=2026",
       "ano": 2026,
-      "lido_em": "2026-12-22",
+      "lido_em": "2026-12-24",
       "cota": {
-        "valor": 504066.96,
-        "pct": 74.8
+        "valor": 507216.96,
+        "pct": 75.27
       },
       "gabinete": {
         "valor": 1077988.95,
@@ -24,7 +24,7 @@
       "partido": "UNIÃO",
       "url": "https://www.camara.leg.br/deputados/204353?ano=2026",
       "ano": 2026,
-      "lido_em": "2026-12-22",
+      "lido_em": "2026-12-24",
       "cota": {
         "valor": 238782.23,
         "pct": 47.44
@@ -40,10 +40,10 @@
       "partido": "PP",
       "url": "https://www.camara.leg.br/deputados/178831?ano=2026",
       "ano": 2026,
-      "lido_em": "2026-12-22",
+      "lido_em": "2026-12-24",
       "cota": {
-        "valor": 526929.69,
-        "pct": 80.13
+        "valor": 533016.34,
+        "pct": 81.05
       },
       "gabinete": {
         "valor": 1087574.54,
@@ -56,10 +56,10 @@
       "partido": "PT",
       "url": "https://www.camara.leg.br/deputados/220573?ano=2026",
       "ano": 2026,
-      "lido_em": "2026-12-22",
+      "lido_em": "2026-12-24",
       "cota": {
-        "valor": 454013.38,
-        "pct": 67.43
+        "valor": 464449.53,
+        "pct": 68.98
       },
       "gabinete": {
         "valor": 1053280.59,
@@ -69,10 +69,10 @@
     {
       "id": 220578,
       "nome": "Josenildo",
-      "partido": "PDT",
+      "partido": "REPUBLICANOS",
       "url": "https://www.camara.leg.br/deputados/220578?ano=2026",
       "ano": 2026,
-      "lido_em": "2026-12-22",
+      "lido_em": "2026-12-24",
       "cota": {
         "valor": 485100.42,
         "pct": 73.76
@@ -88,7 +88,7 @@
       "partido": "PT",
       "url": "https://www.camara.leg.br/deputados/233592?ano=2026",
       "ano": 2026,
-      "lido_em": "2026-12-22",
+      "lido_em": "2026-12-24",
       "cota": {
         "valor": 214739.74,
         "pct": 42.46
@@ -104,10 +104,10 @@
       "partido": "PCdoB",
       "url": "https://www.camara.leg.br/deputados/160641?ano=2026",
       "ano": 2026,
-      "lido_em": "2026-12-22",
+      "lido_em": "2026-12-24",
       "cota": {
-        "valor": 292381.55,
-        "pct": 43.55
+        "valor": 298101.63,
+        "pct": 44.4
       },
       "gabinete": {
         "valor": 1101383.13,
@@ -120,10 +120,10 @@
       "partido": "PL",
       "url": "https://www.camara.leg.br/deputados/160591?ano=2026",
       "ano": 2026,
-      "lido_em": "2026-12-22",
+      "lido_em": "2026-12-24",
       "cota": {
-        "valor": 513248.9,
-        "pct": 78.05
+        "valor": 517171.4,
+        "pct": 78.64
       },
       "gabinete": {
         "valor": 1098416.79,
