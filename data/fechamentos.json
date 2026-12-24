@@ -4,7 +4,12 @@
     "edicao": {
       "rotulo": "Edição de Natal",
       "titulo": "Feliz Natal",
-      "papo": "Hoje tem recado de Natal pra você."
+      "papo": "Hoje tem recado de Natal pra você.",
+      "recado": {
+        "titulo": "Feliz Natal, do Marco Zero",
+        "botao": "Enviar a mensagem de Natal",
+        "pilula": 0
+      }
     },
     "pilulas": [
       {

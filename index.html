@@ -148,6 +148,10 @@ a{color:inherit}button,input{font:inherit}
 .hero{background:var(--field);color:var(--onf);position:relative;overflow:hidden;padding-bottom:0}
 .scene{display:block;width:calc(100% + 2*max(5vw,16px));height:clamp(80px,11.7vw,180px);margin:clamp(20px,3vw,40px) calc(-1*max(5vw,16px)) 0}
 .hero .wrap{position:relative;z-index:1;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(24px,4vw,56px);align-items:center}
+.luzes{position:absolute;top:0;left:0;width:100%;height:54px;pointer-events:none}
+.luzes circle{animation:luz 2.1s ease-in-out infinite}@keyframes luz{50%{opacity:.45}}
+@media(prefers-reduced-motion:reduce){.luzes circle{animation:none}}
+.hero.recado{padding-top:clamp(66px,6vw,88px)}.hero.recado h1{color:var(--sun);font-size:clamp(40px,5.4vw,64px);max-width:12ch}.hero.recado .lead{font-size:clamp(18px,1.6vw,21px);line-height:1.55;opacity:1}
 .kick{font-size:14px;color:var(--sun);font-weight:600;margin-bottom:10px}
 .hero h1{font-size:clamp(32px,4.2vw,48px);max-width:16ch}
 .hero .lead{font-size:18px;max-width:50ch;opacity:.92;margin:18px 0 24px}
@@ -1071,13 +1075,25 @@ function grupo(){
   $('mImg').hidden=$('mStory').hidden=!tem;
   $('mWa').href=wa(manhaText(f));store.manha=manhaText(f)}
 setInterval(()=>{if(modoGrupo!==null&&modoGrupo!==ehNoite())grupo()},60000);
+// recado no topo: campo "edicao.recado" do dia ({titulo,botao,pilula}). Troca a chamada do site pelo texto da pílula e sai sozinho na próxima edição
+function recado(f){
+  const r=f.edicao&&f.edicao.recado,p=r&&f.pilulas[r.pilula||0];if(!p)return;
+  const h=document.querySelector('.hero'),t=one(p,f.data);h.classList.add('recado');
+  $('heroDate').textContent=longDate(f.data);h.querySelector('h1').textContent=r.titulo;h.querySelector('.lead').textContent=p.texto;
+  PILL.recado={p,data:f.data};store.hero=t;
+  $('heroWa').href=$('mbWa').href=wa(t);$('heroWa').textContent=r.botao;
+  const mb=$('mbWa');[...mb.childNodes].filter(n=>n.nodeType===3&&n.data.trim()).forEach(n=>{n.data=r.botao});
+  $('heroCp').insertAdjacentHTML('beforebegin','<button class="btn" type="button" data-status="recado">Imagem para o Status</button>');
+  const cores=['#ffd23f','#ff8a75','#7fe0b0','#8cc8ff','#ffa9c6'];let l='';for(let i=0;i<30;i++){const x=20+i*40,k=(x%240)/240,y=10+4*26*k*(1-k);l+=`<circle cx="${x}" cy="${y+9}" r="6" fill="${cores[i%5]}" style="animation-delay:${i%3*.7}s"/>`}
+  h.insertAdjacentHTML('afterbegin',`<svg class="luzes" viewBox="0 0 1200 54" preserveAspectRatio="xMidYMin slice" aria-hidden="true"><path d="M0 10${'q120 52 240 0'.repeat(5)}" fill="none" stroke="rgba(255,255,255,.45)" stroke-width="2"/>${l}</svg>`);
+  h.after($('alerta'))}
 function home(){
   const f=F[0];if(!f)return;
   $('mList').innerHTML=manhaIdx(f).map((i,n)=>{const p=f.pilulas[i];return `<li class="${p.selo==='Amapá'?'ap':''}"><span class="n">${n+1}</span><div><span class="selo">${esc(p.selo)}</span><a href="${esc(pilUrl(p,f.data))}">${esc(p.titulo)}</a></div></li>`}).join('');
   grupo();
   $('heroDate').textContent=((f.edicao&&f.edicao.titulo)||'Pílulas do dia')+' · '+longDate(f.data);
   $('heroWa').href=wa(whole(f));$('mbWa').href=wa(whole(f));store.hero=whole(f);
-  hoje(f);assuntos();$('promoHome').innerHTML=promo();
+  recado(f);hoje(f);assuntos();$('promoHome').innerHTML=promo();
   $('lastDate').textContent=longDate(f.data)+' · '+f.pilulas.length+' pílulas';
   ultimas();
   const b=F.find(x=>x.bancada);
