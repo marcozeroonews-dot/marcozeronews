@@ -40,9 +40,14 @@
     {
       "selo": "Cultura",
       "titulo": "Dica de filme: Noites Alienígenas",
-      "texto": "Rodado em Rio Branco, no Acre, mostra o impacto da chegada do crime organizado às cidades da Amazônia na vida de três amigos de infância. Venceu o Festival de Gramado de 2022, com menção honrosa para Adanilo, que vive Paulo. Drama, 1h31, para maiores de 16 anos.",
-      "fonte_nome": "AdoroCinema e Estado de Minas",
+      "texto": "No Globoplay ou para alugar na Apple TV, o filme mostra o impacto da chegada do crime organizado às cidades da Amazônia na vida de três amigos de infância. Rodado em Rio Branco, venceu Gramado em 2022, com menção honrosa para Adanilo. Drama, 1h31, 16 anos.",
+      "fonte_nome": "AdoroCinema e JustWatch",
       "fonte_url": "https://www.adorocinema.com/filmes/filme-306309/"
     }
+  ],
+  "manha": [
+    0,
+    1,
+    4
   ]
 }
