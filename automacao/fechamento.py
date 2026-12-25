@@ -605,6 +605,109 @@ def id_pilula(f: dict, p: dict) -> str:
     return f"{f['data']}-{slug(p['titulo'])}"
 
 
+# Veículos públicos que autorizam reproduzir texto e foto com crédito. Fora desta lista, só com o campo "autorizacao" preenchido.
+LIVRES = ("agência brasil", "agência senado", "agência câmara")
+
+
+def problemas_de_credito(itens: list[dict]) -> list[str]:
+    """Trava da publicação: foto sem crédito, ou material de outro veículo sem autorização, não vai ao ar."""
+    erros = []
+    for p in itens:
+        t = p.get("titulo", "")
+        for campo, nome in (("foto", "foto"), ("reproducao", "matéria reproduzida")):
+            x = p.get(campo)
+            if not x:
+                continue
+            precisa = ("arquivo", "alt", "autor", "veiculo") if campo == "foto" else ("texto", "autor", "veiculo", "url")
+            falta = [k for k in precisa if not x.get(k)]
+            if falta:
+                erros.append(f"{t}: {nome} sem {', '.join(falta)}")
+            if campo == "foto" and x.get("arquivo") and not (SITE_DATA.parent / x["arquivo"]).is_file():
+                erros.append(f"{t}: o arquivo da foto não está no site ({x['arquivo']})")
+            v = (x.get("veiculo") or "").strip().lower()
+            if v and v not in LIVRES and not x.get("autorizacao"):
+                erros.append(f"{t}: {nome} de {x['veiculo']} precisa do campo \"autorizacao\" (quem autorizou e quando, ou \"foto própria\")")
+            if "direitos reservados" in f"{x.get('autor', '')} {x.get('veiculo', '')}".lower():
+                erros.append(f"{t}: {nome} marcada como \"direitos reservados\"")
+    return erros
+
+
+def credito(x: dict) -> str:
+    return x["autor"] if x["veiculo"].strip().lower() == x["autor"].strip().lower() else f"{x['autor']}/{x['veiculo']}"
+
+
+def foto_html(p: dict) -> str:
+    x, e = p.get("foto"), html.escape
+    if not x:
+        return ""
+    cred = e(credito(x))
+    if x.get("url"):
+        cred = f'<a href="{e(x["url"])}" rel="noopener">{cred}</a>'
+    return f'<figure class="ft"><img src="../{e(x["arquivo"])}" alt="{e(x["alt"])}"><figcaption>Foto: {cred}</figcaption></figure>'
+
+
+def reproducao_html(p: dict) -> str:
+    x, e = p.get("reproducao"), html.escape
+    if not x:
+        return ""
+    paras = "".join(f"<p>{e(t.strip())}</p>" for t in x["texto"].split("\n") if t.strip())
+    return (f'<section class="rep"><h2>Leia a matéria completa</h2><p class="src">Texto de {e(x["autor"])}, publicado originalmente por '
+            f'<a href="{e(x["url"])}" rel="noopener">{e(x["veiculo"])}</a>.</p>{paras}</section>')
+
+
+REACOES_JS = """<script>(function(){var el=document.querySelector('.rea'),c='pilula:'+el.dataset.id,k='mz-'+c,m=null,U='/api/votos';try{m=localStorage.getItem(k)}catch(e){}
+function p(v){el.hidden=false;el.querySelectorAll('button').forEach(function(b){var o=b.dataset.o;b.querySelector('i').textContent=v[o]||'';b.disabled=!!m;b.className=m===o?'on':''})}
+function j(r){if(!r.ok)throw 0;return r.json()}
+fetch(U+'?c='+encodeURIComponent(c)).then(j).then(function(x){p(x.votos)}).catch(function(){});
+el.addEventListener('click',function(e){var b=e.target.closest('button');if(!b||m)return;b.disabled=true;fetch(U,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({c:c,o:b.dataset.o})}).then(j).then(function(x){m=b.dataset.o;try{localStorage.setItem(k,m)}catch(e){}p(x.votos)}).catch(function(){b.disabled=false})})})()</script>"""
+
+
+def reacoes_html(pid: str) -> str:
+    """Começa escondido: só aparece se o contador de votos (functions/api/votos.js) responder."""
+    return (f'<div class="rea" data-id="{pid}" hidden><span>O que achou?</span><button type="button" data-o="entendi">👍 Entendi <i></i></button>'
+            f'<button type="button" data-o="saber-mais">🔎 Quero saber mais <i></i></button></div>{REACOES_JS}')
+
+
+def pagina_coluna(c: dict, ed: dict, cfg: dict) -> str:
+    e, q, base = html.escape, urllib.parse.quote, base_url(cfg)
+    nome = f"{ed['data']}-{slug(ed['titulo'])}"
+    url = f"{base}coluna/{nome}.html"
+    og = f"{base}{ed['foto']['arquivo']}" if ed.get("foto") else f"{base}og-image.png"
+    d = data_longa(dt.date.fromisoformat(ed["data"]))
+    topo = (f'<div class="pil"><span class="sel" style="color:#c2410c">Opinião</span> <span class="src">{e(c["nome"])} · {e(d)}</span>'
+            f'<h1>{e(ed["titulo"])}</h1><p class="src">Por <b>{e(c["autor"])}</b></p></div>')
+    paras = "".join(f"<h2>{e(t[3:])}</h2>" if t.startswith("## ") else f"<p>{e(t)}</p>" for t in (x.strip() for x in ed["texto"].split("\n")) if t)
+    txt = f"*{c['nome'].upper()}* · {ed['titulo']}\n{ed['resumo']}\nPor {c['autor']}\n{url}"
+    corpo = (f'{foto_html(ed)}<div class="tcol">{paras}</div><p class="src">Coluna de opinião. O texto é do autor e não faz parte das notícias do Marco Zero.</p>'
+             f'<p class="acts"><a class="wa" href="https://wa.me/?text={q(txt)}">Enviar no WhatsApp</a></p>')
+    ld = json.dumps({"@context": "https://schema.org", "@type": "OpinionNewsArticle", "headline": ed["titulo"][:110], "description": ed["resumo"],
+                     "datePublished": ed["data"], "inLanguage": "pt-BR", "image": [og], "mainEntityOfPage": url,
+                     "author": {"@type": "Person", "name": c["autor"]}, "publisher": {"@type": "Organization", "name": "Marco Zero", "url": base}},
+                    ensure_ascii=False).replace("<", "\\u003c")
+    return moldura(f"{ed['titulo']} · {c['nome']}", ed["resumo"], url, og, topo, corpo,
+                   '<a href="../index.html#coluna">Todas as colunas</a><a href="../index.html">Página inicial</a>', cfg,
+                   f'<script type="application/ld+json">{ld}</script>')
+
+
+def ler_coluna() -> dict | None:
+    arq = SITE_DATA / "coluna.json"
+    return json.loads(arq.read_text(encoding="utf-8")) if arq.exists() else None
+
+
+def aprovar_coluna(f: dict) -> None:
+    """Rascunho {"tipo": "coluna", "data", "titulo", "resumo", "texto", "foto"?}. No texto, linha com "## " vira subtítulo."""
+    falta = [k for k in ("data", "titulo", "resumo", "texto") if not f.get(k)]
+    erros = ([f"coluna sem {', '.join(falta)}"] if falta else []) + problemas_de_credito([f]) + (["coluna marcada com \"revisar\""] if f.get("revisar") else [])
+    if erros:
+        sys.exit("A coluna não pode sair:\n- " + "\n- ".join(erros))
+    c = ler_coluna()
+    f = {k: v for k, v in f.items() if k not in ("tipo", "status", "revisar")}
+    c["edicoes"] = sorted([x for x in c["edicoes"] if x["data"] != f["data"]] + [f], key=lambda x: x["data"], reverse=True)
+    (SITE_DATA / "coluna.json").write_text(json.dumps(c, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    print(f"Coluna publicada: {f['titulo']} ({f['data']})")
+    cmd_paginas()
+
+
 def pagina_pilula(f: dict, p: dict, cfg: dict) -> str:
     e, q = html.escape, urllib.parse.quote
     d = dt.date.fromisoformat(f["data"])
@@ -639,11 +742,11 @@ def pagina_pilula(f: dict, p: dict, cfg: dict) -> str:
         if p.get("perguntas_fonte"):
             nome, link = p["perguntas_fonte"]
             duvidas += f'<p class="src">Fonte das respostas: <a href="{e(link)}" rel="noopener">{e(nome)}</a></p>'
-    corpo = (f'<div class="pil">{corpo_html(p, ' class="tx"')}{simples}'
+    corpo = (f'{foto_html(p)}<div class="pil">{corpo_html(p, ' class="tx"')}{simples}'
              f'<p class="src">Fonte: <a href="{e(p["fonte_url"])}" rel="noopener">{e(p["fonte_nome"])}</a></p>'
              f'<p class="acts"><a class="wa" href="https://wa.me/?text={q(txt_wa)}">Enviar no WhatsApp</a>'
              f'<a href="https://x.com/intent/post?text={q(curto)}">X</a>'
-             f'<a href="https://bsky.app/intent/compose?text={q(curto)}">Bluesky</a></p></div>{duvidas}{convite}{mais}{promo}')
+             f'<a href="https://bsky.app/intent/compose?text={q(curto)}">Bluesky</a></p></div>{reacoes_html(pid)}{reproducao_html(p)}{duvidas}{convite}{mais}{promo}')
     nav = f'<a href="../dia/{f["data"]}.html">Todas as pílulas do dia</a><a href="../index.html">Página inicial</a>'
     ld = json.dumps({"@context": "https://schema.org", "@type": "NewsArticle", "headline": p["titulo"][:110],
                      "description": p["texto"], "datePublished": f["data"], "inLanguage": "pt-BR", "image": [og_img],
@@ -694,6 +797,9 @@ footer{{background:var(--field);color:#fff;padding:20px max(5vw,16px);font-size:
 .pil h1{{font-size:clamp(30px,6vw,44px);margin:12px 0 14px}}.pil .tx{{font-size:calc(var(--lfs) + 3px)}}.pil .acts{{margin:20px 0}}.pil .acts a{{padding:11px 18px;font-size:15px}}
 .vp{{display:block;width:min(100%,300px);aspect-ratio:9/16;border-radius:16px;background:#007a5e;margin:22px 0}}
 .nomes{{list-style:none;margin:14px 0;padding:0;columns:2 230px;column-gap:28px}}.nomes li{{break-inside:avoid;padding:5px 0}}.nomes b{{display:block;font-size:14px;opacity:.72;font-weight:600}}
+.ft{{margin:0 0 20px}}.ft img{{display:block;width:100%;height:auto;border-radius:14px}}.ft figcaption{{margin-top:6px;font-size:13px;color:var(--soft)}}.ft a{{color:inherit}}
+.rea{{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:22px 0;padding:14px 0;border:solid var(--line);border-width:1px 0}}.rea[hidden]{{display:none}}.rea span{{font-weight:600;font-size:15px;margin-right:4px}}.rea button{{min-height:42px;padding:0 16px;border:1.5px solid var(--line);border-radius:999px;background:transparent;color:var(--ink);font:600 14px Inter,system-ui,sans-serif;cursor:pointer}}.rea button:disabled{{cursor:default}}.rea button.on{{border-color:var(--acc);background:var(--tint)}}.rea i{{font-style:normal;color:var(--acc)}}
+.rep{{border-top:3px solid #ffd23f;margin-top:28px;padding-top:12px}}.tcol p{{margin:0 0 18px;font-size:calc(var(--lfs) + 2px)}}.tcol h2{{margin:28px 0 10px}}
 .dv{{margin:0 0 12px}}.dv dt{{font-weight:700;margin-top:14px}}.dv dd{{margin:2px 0 0}}
 .tb{{list-style:none;padding:0;margin:8px 0 0}}.tb li{{border-top:1px solid var(--line);padding:12px 0}}.tb a{{color:var(--ink);font-weight:600;text-decoration:none}}.tb a:hover{{text-decoration:underline}}.tb .sel{{margin-right:8px;font-size:12px}}
 .canal{{display:flex;gap:14px;align-items:center;justify-content:space-between;flex-wrap:wrap;background:var(--tint);border-radius:16px;padding:16px 20px;margin:26px 0}}.canal a{{background:#ffd23f;color:#121614;border-radius:999px;padding:11px 18px;font-weight:600;font-size:15px;text-decoration:none}}.canal a.wa{{background:#25d366;color:#06301a}}
@@ -754,9 +860,15 @@ def cmd_paginas(_a=None) -> None:
         ant = datas[i - 1] if i > 0 else None
         prox = datas[i + 1] if i + 1 < len(datas) else None
         (pasta / f"{d}.html").write_text(pagina_dia(por_data[d], ant, prox, cfg), encoding="utf-8")
+    col = ler_coluna()
+    if col and col["edicoes"]:
+        pc = SITE_DATA.parent / "coluna"
+        pc.mkdir(exist_ok=True)
+        for ed in col["edicoes"]:
+            (pc / f"{ed['data']}-{slug(ed['titulo'])}.html").write_text(pagina_coluna(col, ed, cfg), encoding="utf-8")
     base = base_url(cfg)
     if base:
-        urls = [f"{base}"]
+        urls = [f"{base}"] + [f"{base}coluna/{x['data']}-{slug(x['titulo'])}.html" for x in (col or {}).get("edicoes", [])]
         for d in reversed(datas):
             urls += [f"{base}dia/{d}.html"] + [f"{base}pilula/{id_pilula(por_data[d], p)}.html" for p in por_data[d]["pilulas"]]
         xml = "".join(f"<url><loc>{html.escape(u)}</loc></url>" for u in urls)
@@ -839,6 +951,11 @@ def cmd_coletar(a) -> None:
 def cmd_aprovar(a) -> None:
     arq = Path(a.arquivo)
     f = json.loads(arq.read_text(encoding="utf-8"))
+    if f.get("tipo") == "coluna":
+        return aprovar_coluna(f)
+    erros = problemas_de_credito(f["pilulas"])
+    if erros:
+        sys.exit("Problema de crédito ou autorização:\n- " + "\n- ".join(erros))
     pend = [p["titulo"] for p in f["pilulas"] if p.get("revisar")]
     if (f.get("editorial") or {}).get("revisar"):
         pend.append("Editorial: " + f["editorial"].get("titulo", ""))

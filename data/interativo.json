@@ -1,0 +1,20 @@
+{
+  "enquete": {
+    "id": "2027-acompanhar",
+    "pergunta": "O que você mais quer acompanhar em 2027?",
+    "opcoes": [["amapa", "O Amapá em Brasília"], ["governo", "O novo governo Lula"], ["congresso", "O Congresso"], ["bolso", "Impostos, preços e salário"]],
+    "ate": "2027-01-03"
+  },
+  "quiz": {
+    "id": "2026-12-26",
+    "titulo": "Você sabia?",
+    "chamada": "Cinco perguntas sobre as notícias da semana.",
+    "perguntas": [
+      {"p": "Que estado teve a maior alta proporcional de empregos com carteira de janeiro a outubro de 2026?", "op": ["Piauí", "Amapá", "Pará"], "certa": 1, "porque": "As vagas cresceram 7,94% no Amapá. O Piauí veio em seguida, com 4,84%.", "link": "2026-12-22-amapa-lidera-a-alta-do-emprego-com-carteira-em-2026"},
+      {"p": "Quem Lula anunciou para a Casa Civil?", "op": ["Rui Costa", "Gleisi Hoffmann", "Camilo Santana"], "certa": 2, "porque": "Camilo Santana vai para a Casa Civil. Rui Costa vai para Minas e Energia.", "link": "2026-12-23-lula-anuncia-mais-dez-ministros-e-ja-tem-18-nomes"},
+      {"p": "Onde fica a sede da nova Universidade Federal da Fronteira Norte?", "op": ["Oiapoque", "Santana", "Laranjal do Jari"], "certa": 0, "porque": "Ela nasce do campus da Unifap em Oiapoque, na fronteira com a Guiana Francesa.", "link": "2026-12-22-oiapoque-ganha-universidade-federal"},
+      {"p": "Todo mundo precisa tomar a vacina contra a mpox?", "op": ["Sim, toda a população", "Só as crianças", "Não, só grupos definidos"], "certa": 2, "porque": "A vacina é para grupos definidos pelo Ministério da Saúde.", "link": "2026-12-22-mpox-vacinar-todo-mundo-nao-e-a-recomendacao-diz-padilha"},
+      {"p": "Quando Dr. Furlan toma posse como governador do Amapá?", "op": ["1º de janeiro", "6 de janeiro", "1º de fevereiro"], "certa": 1, "porque": "A posse é em 6 de janeiro de 2027.", "link": "2026-12-22-quem-vai-comandar-os-orgaos-do-estado-com-furlan"}
+    ]
+  }
+}
