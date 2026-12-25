@@ -426,6 +426,7 @@ d.addEventListener('close',function(){v.pause()})})();
 .opc button:not(:disabled):hover{border-color:var(--field)}.opc button:disabled{cursor:default;opacity:1;color:var(--ink)}
 .opc button i{position:absolute;inset:0 auto 0 0;background:light-dark(#d5ede4,#17463a);transition:width .5s}.opc button>span,.opc button>b{position:relative}
 .opc .ok{border-color:#1f9d63;background:light-dark(#ddf3e7,#143a29)}.opc .no{border-color:#c4472b;background:light-dark(#fbe3dc,#4a2117)}
+.opc button[aria-pressed=true]{border-color:var(--field);background:light-dark(#d5ede4,#17463a)}.opc button[data-o][aria-pressed]::after{content:"";flex:none;box-sizing:border-box;width:22px;height:22px;border:2px solid var(--soft);border-radius:50%}.opc button[data-o][aria-pressed=true]::after{border:7px solid light-dark(#007a5e,#62d39a)}#enq [data-votar]:disabled{opacity:.5;cursor:default}
 .opc .meu{border-color:var(--field)}
 .quizp{font-size:14px;color:var(--soft)}
 .porque{padding:12px 14px;border-left:4px solid var(--sun);background:var(--card);border-radius:0 10px 10px 0;font-size:15px}
@@ -1207,11 +1208,14 @@ function enquete(q){
   const c='enquete:'+q.id,mk='mz-'+c;let meu=guarda(mk);
   const pinta=vs=>{const t=q.opcoes.reduce((a,o)=>a+(vs[o[0]]||0),0),pc=k=>t?Math.round((vs[k]||0)*100/t):0,fim=!!meu;
     store.enq=`*ENQUETE · Marco Zero*\n${q.pergunta}\n\n${q.opcoes.map(o=>'• '+o[1]).join('\n')}\n\nVote aqui: ${base()}#participe`;
-    el.innerHTML=`<span class="sel" style="color:var(--ap);align-self:start">Enquete da semana</span><h3>${esc(q.pergunta)}</h3><div class="opc">${q.opcoes.map(([k,n])=>`<button type="button" data-o="${esc(k)}"${fim?' disabled':''}${meu===k?' class="meu"':''}>${fim?`<i style="width:${pc(k)}%"></i>`:''}<span>${esc(n)}${meu===k?' ✓':''}</span>${fim?`<b>${pc(k)}%</b>`:''}</button>`).join('')}</div>
-    <p class="note" role="status">${fim?`${t} ${t===1?'voto':'votos'}. `:''}Enquete sem valor científico: mostra só a opinião de quem votou aqui.</p><a class="btn wa" href="${esc(wa(store.enq))}" target="_blank" rel="noopener">Mandar no grupo</a>`;el.hidden=false};
+    el.innerHTML=`<span class="sel" style="color:var(--ap);align-self:start">Enquete da semana</span><h3>${esc(q.pergunta)}</h3><div class="opc">${q.opcoes.map(([k,n])=>`<button type="button" data-o="${esc(k)}"${fim?' disabled':' aria-pressed="false"'}${meu===k?' class="meu"':''}>${fim?`<i style="width:${pc(k)}%"></i>`:''}<span>${esc(n)}${meu===k?' ✓':''}</span>${fim?`<b>${pc(k)}%</b>`:''}</button>`).join('')}</div>
+    <p class="note" role="status">${fim?`${t} ${t===1?'voto':'votos'}. `:''}Enquete sem valor científico: mostra só a opinião de quem votou aqui.</p>${fim?`<a class="btn wa" href="${esc(wa(store.enq))}" target="_blank" rel="noopener">Mandar no grupo</a>`:'<button class="btn sun" type="button" data-votar disabled>Votar</button>'}`;el.hidden=false};
   lerVotos(c).then(pinta).catch(()=>{});
-  el.addEventListener('click',e=>{const b=e.target.closest('[data-o]');if(!b||meu)return;const o=b.dataset.o;el.querySelectorAll('[data-o]').forEach(x=>x.disabled=true);
-    fetch(API,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({c,o})}).then(r=>{if(!r.ok)throw 0;return r.json()}).then(x=>{meu=o;guarda(mk,o);pinta(x.votos)}).catch(()=>{el.querySelectorAll('[data-o]').forEach(x=>x.disabled=false);el.querySelector('.note').textContent='O voto não foi registrado. Tente de novo.'})})}
+  let esc1=null;const V=()=>el.querySelector('[data-votar]');
+  el.addEventListener('click',e=>{if(meu)return;const b=e.target.closest('[data-o]');
+    if(b){esc1=b.dataset.o;el.querySelectorAll('[data-o]').forEach(x=>x.setAttribute('aria-pressed',x===b));V().disabled=false;return}
+    if(!e.target.closest('[data-votar]')||!esc1)return;const o=esc1,todos=[...el.querySelectorAll('[data-o]'),V()];todos.forEach(x=>x.disabled=true);V().textContent='Enviando…';
+    fetch(API,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({c,o})}).then(r=>{if(!r.ok)throw 0;return r.json()}).then(x=>{meu=o;guarda(mk,o);pinta(x.votos)}).catch(()=>{todos.forEach(x=>x.disabled=false);V().textContent='Votar';el.querySelector('.note').textContent='O voto não foi registrado. Tente de novo.'})})}
 function quiz(q){
   const el=$('quiz');if(!q||!q.perguntas||!q.perguntas.length)return;const N=q.perguntas.length;let i=-1,ac=0;
   const cab='<span class="sel" style="color:var(--se);align-self:start">Quiz da semana</span>';
