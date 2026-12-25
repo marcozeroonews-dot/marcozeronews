@@ -152,6 +152,7 @@ a{color:inherit}button,input{font:inherit}
 .luzes circle{animation:luz 2.1s ease-in-out infinite}@keyframes luz{50%{opacity:.45}}
 @media(prefers-reduced-motion:reduce){.luzes circle{animation:none}}
 .hero.recado{padding-top:clamp(66px,6vw,88px)}.hero.recado h1{color:var(--sun);font-size:clamp(40px,5.4vw,64px);max-width:12ch}.hero.recado .lead{font-size:clamp(18px,1.6vw,21px);line-height:1.55;opacity:1}
+@media(max-width:800px){.hero.recado .hoje{display:none}}
 .kick{font-size:14px;color:var(--sun);font-weight:600;margin-bottom:10px}
 .hero h1{font-size:clamp(32px,4.2vw,48px);max-width:16ch}
 .hero .lead{font-size:18px;max-width:50ch;opacity:.92;margin:18px 0 24px}
@@ -232,19 +233,8 @@ a{color:inherit}button,input{font:inherit}
 </section>
 
 <style>
-.how{background:var(--tint);padding-block:22px}
-.how .wrap{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
-.how div{display:flex;gap:12px;align-items:center;font-size:15px}
-.how b{flex:none;padding:0 12px;min-height:32px;display:inline-flex;align-items:center;justify-content:center;gap:6px;border-radius:999px;font-size:12.5px}
-.how .b1{background:#25d366;color:#0b2b17}.how .b2{background:var(--field);color:#fff}.how .b3{border:1px solid var(--line)}
-@media(max-width:760px){.how .wrap{grid-template-columns:minmax(0,1fr)}}
 </style>
 <section class="band assuntos" id="assuntos" aria-labelledby="asT" hidden><div class="wrap"><h2 id="asT">Assuntos do dia</h2><div class="asg" id="asG"></div></div></section>
-<section class="how band" aria-label="Como compartilhar"><div class="wrap">
-  <div><b class="b1"><svg width="16" height="16"><use href="#i-zap"/></svg>WhatsApp</b><span>Manda o texto da pílula para conversas e grupos.</span></div>
-  <div><b class="b2"><span class="dot"></span>Status</b><span>Cria uma imagem vertical pronta para o Status, os Stories e o TikTok.</span></div>
-  <div><span class="soc" style="flex:none"><span class="ic ig" style="width:30px;min-width:30px;height:30px;min-height:30px"><svg style="width:15px;height:15px"><use href="#i-ig"/></svg></span><span class="ic xx" style="width:30px;min-width:30px;height:30px;min-height:30px"><svg style="width:15px;height:15px"><use href="#i-x"/></svg></span><span class="ic bs" style="width:30px;min-width:30px;height:30px;min-height:30px"><svg style="width:15px;height:15px"><use href="#i-bsky"/></svg></span></span><span>Posta no Instagram, no X e no Bluesky com um toque.</span></div>
-</div></section>
 
 <style>
 .vcomo{padding-block:26px}
@@ -277,7 +267,7 @@ a{color:inherit}button,input{font:inherit}
 </style>
 <section class="vcomo band" aria-label="Vídeos do Marco Zero"><div class="wrap"><div class="vgrid" id="vgrid">
   <div class="vdia" id="vdia" hidden></div>
-  <button type="button" class="vbtn" id="vabre"><span class="vth"><img src="video/como-usar.jpg" alt="" width="540" height="960" loading="lazy"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3v18l16-9Z"/></svg></i></span><span class="vtx"><strong>Primeira vez aqui? Veja como usar</strong><span>Vídeo de 47 segundos, com legenda.</span></span></button>
+  <button type="button" class="vbtn" id="vabre"><span class="vth"><img src="video/como-usar.jpg" alt="" width="540" height="960" loading="lazy"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3v18l16-9Z"/></svg></i></span><span class="vtx"><strong>Primeira vez aqui? Veja como usar</strong><span>Mande no WhatsApp, crie a imagem do Status ou poste nas redes. Vídeo de 47 segundos.</span></span></button>
 </div></div></section>
 <dialog id="vdlg" aria-label="Vídeo do Marco Zero"><button type="button" id="vfecha">Fechar</button><video src="video/como-usar.mp4" poster="video/como-usar.jpg" controls playsinline preload="none"></video></dialog>
 <script>
@@ -428,7 +418,7 @@ d.addEventListener('close',function(){v.pause()})})();
 <section class="go band" style="padding-top:0"><div class="wrap">
   <h2 class="h2">O que você quer ver?</h2>
   <div class="tiles">
-    <a class="tile" href="#compartilhar"><div class="art2 t1"><svg viewBox="0 0 120 130" aria-hidden="true"><use href="#i-celular"/></svg></div><b>Para compartilhar</b><span>Todas as pílulas, dia a dia</span></a>
+    <a class="tile" href="#compartilhar"><div class="art2 t1"><svg viewBox="0 0 120 130" aria-hidden="true"><use href="#i-celular"/></svg></div><b>Para compartilhar</b><span>Todas as pílulas, com busca por assunto</span></a>
     <a class="tile" href="#justica"><div class="art2 t2"><svg viewBox="0 0 200 100" aria-hidden="true"><use href="#i-stf"/></svg></div><b>STF e STJ</b><span>Decisões explicadas de forma simples</span></a>
     <a class="tile" href="#amapa"><div class="art2 t3"><svg viewBox="0 0 250 130" aria-hidden="true"><use href="#i-bandeira" x="0" y="8" width="132" height="99"/><use href="#i-marabaixo" x="128" y="0" width="120" height="130"/></svg></div><b>Amapá</b><span>O estado em Brasília</span></a>
     <a class="tile" href="#cultura"><div class="art2 t4"><svg viewBox="0 0 210 110" aria-hidden="true"><use href="#i-vinil" x="0" y="10" width="100" height="100"/><use href="#i-claquete" x="96" y="4" width="100" height="100"/></svg></div><b>Cultura</b><span>Música, filme e mais</span></a>
@@ -441,6 +431,9 @@ d.addEventListener('close',function(){v.pause()})})();
 .duo .wrap{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:20px}
 .box{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:clamp(18px,3vw,28px);display:flex;flex-direction:column;gap:12px}
 .box h2{font-size:28px}
+.stack{display:grid;gap:20px}
+.abre>summary{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:48px;padding:0 16px;border:1px solid var(--line);border-radius:12px;font-weight:600;font-size:15px;cursor:pointer;list-style:none;background:var(--card)}.abre>summary::-webkit-details-marker{display:none}
+.abre>summary::after{content:"";flex:none;width:9px;height:9px;border:solid var(--soft);border-width:0 2.5px 2.5px 0;transform:rotate(45deg) translate(-2px,-2px)}.abre[open]>summary::after{transform:rotate(225deg) translate(-2px,-2px)}.abre[open]>summary{margin-bottom:10px}
 .box .more{margin-top:auto}
 .boxhead{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
 .boxhead .mapa{flex:none;width:118px;height:113px;--mapfill:light-dark(rgba(0,122,94,.12),rgba(255,255,255,.1));--maptext:var(--ink);--mapline:var(--soft);--mapdot:var(--card);margin:-8px -6px 0 0}
@@ -473,7 +466,7 @@ d.addEventListener('close',function(){v.pause()})})();
       <h2 style="margin-top:12px">Como a bancada votou</h2></div><svg class="mapa" viewBox="0 0 260 250" aria-hidden="true"><use href="#i-mapa-ap"/></svg></div>
       <p class="muted" id="homeMat" style="margin:0"></p>
       <p class="note" id="homeDica" style="margin:0" hidden>Veja também quanto cada deputado gastou no ano. O nome leva à página dele na Câmara.</p>
-      <div class="votes" id="homeVotes"></div>
+      <details class="abre"><summary>Ver o voto e os gastos de cada deputado</summary><div class="votes" id="homeVotes"></div></details>
       <a class="btn more" href="#amapa">Mais sobre o Amapá em Brasília</a>
     </div>
     <div class="box pausaHome" id="homePausa">
@@ -676,38 +669,67 @@ d.addEventListener('close',function(){v.pause()})})();
 <!-- ============ AMAPÁ ============ -->
 <div data-view="amapa" hidden>
 <style>
-.apgrid{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:20px;align-items:start}
-.stack{display:grid;gap:20px}
 .fact{background:var(--tint);border-radius:16px;padding:22px}
 .fact h3{font-size:22px;margin-bottom:8px}
 .fact p{margin:0}
-.watch{margin:0;padding:0;list-style:none;display:grid;gap:10px}
-.watch li{padding:12px 14px;border-left:3px solid var(--ap);background:var(--card);border-radius:0 10px 10px 0}
-.watch b{display:block}
-@media(max-width:860px){.apgrid{grid-template-columns:minmax(0,1fr)}}
+.apt{font-size:clamp(24px,3vw,32px);margin:0 0 16px}
+.apsec+.apsec{padding-top:0}
+.marcos{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.marcos li{border:1px solid var(--line);border-top:5px solid var(--sun);border-radius:16px;padding:18px 20px;background:var(--card)}
+.marcos time{display:block;font:800 26px/1.1 Archivo,sans-serif;color:var(--ap)}
+.marcos b{display:block;margin:8px 0 4px;font-size:18px;line-height:1.25}.marcos p{margin:0;font-size:15px;color:var(--soft)}
+.marcos li.foi{border-top-color:var(--line)}.marcos li.foi time::after{content:" · já passou";font:600 13px Inter,sans-serif;color:var(--soft)}
+.quem{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;align-items:start}
+.quem .box{padding:22px;gap:10px}.quem h3{font-size:22px}.quem p{margin:0}
+.quem ul.nm{list-style:none;margin:0;padding:0}.quem .nm li{display:flex;justify-content:space-between;gap:10px;padding:8px 0;border-top:1px solid var(--line)}.quem .nm span{color:var(--soft);font-size:14px;text-align:right}
+.quem .nomes{columns:1;margin:0}
+.nums{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.nums .big{font-size:clamp(28px,3vw,38px);line-height:1.05}.nums p{margin:8px 0 10px;font-size:15px}
+@media(max-width:1000px){.quem{grid-template-columns:minmax(0,1fr)}.nums{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:700px){.marcos{grid-template-columns:minmax(0,1fr);gap:10px}.nums{gap:10px}.nums .fact{padding:16px}}
 </style>
-<section class="pagehead band phill"><div class="wrap"><svg class="headart" viewBox="0 0 250 130" style="width:250px" aria-hidden="true"><use href="#i-mapa-ap" x="0" y="0" width="135" height="130"/><use href="#i-marabaixo" x="128" y="0" width="120" height="130"/></svg><h1>Amapá em Brasília</h1><p>Como votam os parlamentares do estado, o que chega de recursos federais e o que está em jogo para o Amapá na capital.</p></div></section>
-<section class="band"><div class="wrap apgrid">
+<section class="pagehead band phill"><div class="wrap"><svg class="headart" viewBox="0 0 250 130" style="width:250px" aria-hidden="true"><use href="#i-mapa-ap" x="0" y="0" width="135" height="130"/><use href="#i-marabaixo" x="128" y="0" width="120" height="130"/></svg><h1>Amapá em Brasília</h1><p>Quem representa o estado em 2027, as datas que vêm aí, os números do Amapá e como a bancada vota.</p></div></section>
+<section class="band apsec"><div class="wrap">
+  <h2 class="apt">O que vem aí</h2>
+  <ul class="marcos">
+    <li data-dia="2027-01-06"><time datetime="2027-01-06">6 de janeiro</time><b>Posse do novo governador</b><p>Dr. Furlan (PSD) e a vice, Luciana Gurgel, assumem o governo do estado.</p></li>
+    <li data-dia="2027-02-01"><time datetime="2027-02-01">1º de fevereiro</time><b>Nova bancada em Brasília</b><p>Os oito deputados federais eleitos e os dois senadores começam o mandato.</p></li>
+    <li data-dia="2027-02-01"><time datetime="2027-02-01">1º de fevereiro</time><b>Eleição no comando do Senado</b><p>Davi Alcolumbre (União-AP) tenta a reeleição. Rogério Marinho (PL-RN) e Tereza Cristina (PP-MS) também se apresentaram. <a href="https://jovempan.com.br/politica/pt-e-mdb-declaram-apoio-a-reeleicao-de-alcolumbre-para-a-presidencia-do-senado/" target="_blank" rel="noopener">Jovem Pan</a></p></li>
+  </ul>
+</div></section>
+<section class="band apsec"><div class="wrap">
+  <h2 class="apt">Quem representa o Amapá em 2027</h2>
+  <div class="quem">
+    <div class="box"><span class="sel" style="color:var(--ap);align-self:start">Governo do estado</span><h3>Dr. Furlan (PSD)</h3>
+      <p>Eleito no primeiro turno, com 62,75% dos votos válidos. O TSE ainda julga um recurso contra o registro da candidatura.</p>
+      <details class="abre" id="apSec" hidden><summary>Ver o secretariado</summary><ul class="nomes"></ul><p class="note"></p></details>
+      <details class="abre" id="apOrg" hidden><summary>Ver quem comanda os órgãos</summary><ul class="nomes"></ul><p class="note"></p></details>
+      <a class="note" href="https://marcozeronews.com.br/pilula/2026-12-23-dr-furlan-e-eleito-governador-no-primeiro-turno.html">Leia a pílula, com a fonte</a></div>
+    <div class="box"><span class="sel" style="color:var(--ap);align-self:start">Senado</span><h3>Três senadores</h3>
+      <ul class="nm"><li><b>Davi Alcolumbre</b><span>União · preside o Senado</span></li><li><b>Rayssa Furlan</b><span>Podemos · eleita em 2026</span></li><li><b>Lucas Barreto</b><span>PSD · reeleito em 2026</span></li></ul>
+      <a class="note" href="https://marcozeronews.com.br/pilula/2026-12-23-rayssa-furlan-e-lucas-barreto-vao-ao-senado.html">Leia a pílula, com a fonte</a></div>
+    <div class="box"><span class="sel" style="color:var(--ap);align-self:start">Câmara</span><h3>Oito deputados federais</h3>
+      <ul class="nm"><li><b>Felipe Show</b><span>União</span></li><li><b>Josenildo</b><span>PDT</span></li><li><b>Aline Gurgel</b><span>União</span></li><li><b>Márcio Serrão</b><span>União</span></li><li><b>Vinicius Gurgel</b><span>PL</span></li><li><b>Dorinaldo Malafaia</b><span>PDT</span></li><li><b>Professora Marcivânia</b><span>PCdoB</span></li><li><b>Dra. Erica</b><span>Podemos</span></li></ul>
+      <p class="note">Pela ordem de votos, com o partido da eleição. Alguns já trocaram de sigla.</p>
+      <a class="note" href="https://marcozeronews.com.br/pilula/2026-12-23-os-8-deputados-federais-do-amapa.html">Leia a pílula, com a fonte</a></div>
+  </div>
+</div></section>
+<section class="band apsec"><div class="wrap">
+  <h2 class="apt">O Amapá em números</h2>
+  <div class="nums">
+    <div class="fact"><div class="big">+7,94%</div><p>de alta nas vagas com carteira de janeiro a outubro de 2026, a maior alta proporcional do país.</p><a class="note" href="https://marcozeronews.com.br/pilula/2026-12-22-amapa-lidera-a-alta-do-emprego-com-carteira-em-2026.html">Ministério do Trabalho</a></div>
+    <div class="fact"><div class="big">R$ 103 mi</div><p>do governo federal para a nova maternidade de Santana, em obra pelo Novo PAC.</p><a class="note" href="https://marcozeronews.com.br/pilula/2026-12-22-santana-ganha-obra-de-nova-maternidade.html">ConectAmapá</a></div>
+    <div class="fact"><div class="big">3</div><p>descobertas de petróleo na costa do Amapá em 2026, todas no poço Morpho.</p><a class="note" href="https://marcozeronews.com.br/pilula/2026-12-22-petroleo-tres-descobertas-na-costa-do-amapa.html">Agência Senado</a></div>
+    <div class="fact"><div class="big">R$ 546 mi</div><p>de FPM, o repasse federal às prefeituras, para Macapá em 12 meses, até 10/12.</p><a class="note" href="https://brasil61.com/n/macapa-recebera-cerca-de-r-48-milhoes-do-fpm-neste-decendio-fpmu260137" target=_blank rel=noopener>Brasil 61</a></div>
+  </div>
+</div></section>
+<section class="band apsec"><div class="wrap">
   <div class="box">
-    <h2>Votos da bancada</h2>
+    <h2>Como a bancada votou</h2>
     <p class="muted" id="apMat" style="margin:0"></p>
     <div class="votes" id="apVotes"></div>
     <p class="note" id="apSrc" style="margin:0"></p>
   </div>
-  <div class="stack">
-    <div class="fact"><h3>Davi Alcolumbre preside o Senado</h3><p>O senador do Amapá (União) comanda o Senado e o Congresso, o que coloca o estado no centro das votações de Brasília.</p></div>
-    <div class="fact"><h3>Governo estadual muda em janeiro</h3><p>Dr. Furlan venceu a eleição de 2026 e toma posse em 6 de janeiro de 2027. A agenda do novo governo em Brasília entra no radar desde a primeira semana.</p><p class="note" style="margin-top:8px">Fontes: <a href="https://agenciabrasil.ebc.com.br/politica/noticia/2026-10/dr-furlan-e-eleito-governador-do-amapa-no-primeiro-turno" target="_blank" rel="noopener">Agência Brasil</a> e <a href="https://www.nsctotal.com.br/politica/dr-furlan-eleito-governador-amapa-2026" target="_blank" rel="noopener">NSC Total</a></p></div>
-    <div class="fact"><div class="big">R$ 48 mi</div><p style="margin-top:6px">de FPM para Macapá no primeiro decêndio de dezembro. <a class="note" href="https://brasil61.com/n/macapa-recebera-cerca-de-r-48-milhoes-do-fpm-neste-decendio-fpmu260137.amp" target="_blank" rel="noopener">Brasil 61</a></p></div>
-  </div>
-</div></section>
-<section class="band" style="padding-top:0"><div class="wrap">
-  <h2 style="font-size:26px;margin-bottom:16px">O que acompanhamos</h2>
-  <ul class="watch">
-    <li><b>Votos da bancada</b>Toda votação nominal importante na Câmara e no Senado, com o voto de cada parlamentar do Amapá.</li>
-    <li><b>Recursos federais</b>Emendas, convênios do Transferegov e repasses como FPM e FPE para o estado e os municípios.</li>
-    <li><b>Projetos que citam o Amapá</b>Propostas novas no Congresso com o estado na ementa.</li>
-    <li><b>Pautas do estado</b>Margem Equatorial, BR-156 e outros temas quando passam pelo governo federal, Congresso, STF ou TCU.</li>
-  </ul>
 </div></section>
 </div>
 
@@ -1090,7 +1112,7 @@ function home(){
   grupo();
   $('heroDate').textContent=((f.edicao&&f.edicao.titulo)||'Pílulas do dia')+' · '+longDate(f.data);
   $('heroWa').href=wa(whole(f));$('mbWa').href=wa(whole(f));store.hero=whole(f);
-  recado(f);hoje(f);assuntos();$('promoHome').innerHTML=promo();
+  recado(f);hoje(f);assuntos();amapa();$('promoHome').innerHTML=promo();
   $('lastDate').textContent=longDate(f.data)+' · '+f.pilulas.length+' pílulas';
   ultimas();
   const b=F.find(x=>x.bancada);
@@ -1129,6 +1151,14 @@ function archive(){
   $('archive').innerHTML=(termo?dias:dias.slice(0,ABERTOS)).map(dia).join('')+arq;
   const m=$('buscaMsg');m.hidden=!termo;m.textContent=n?`${n} ${n===1?'notícia encontrada':'notícias encontradas'}`:'Nenhuma notícia encontrada. Tente outra palavra ou escolha “Todos” nos assuntos.';
 }
+
+// página do Amapá: as listas de secretários e de órgãos vêm da pílula mais recente que tiver cada uma, e as datas que passaram ficam marcadas
+function amapa(){
+  document.querySelectorAll('.marcos li').forEach(l=>l.classList.toggle('foi',l.dataset.dia<HOJE));
+  const ult=k=>{for(const f of F){const p=f.pilulas.find(p=>p.selo==='Amapá'&&p.lista&&p.lista.some(x=>x[0].startsWith(k)));if(p)return{p,f}}};
+  [['apSec','Casa Civil'],['apOrg','Detran']].forEach(([id,k])=>{const u=ult(k),el=$(id);if(!u)return;
+    el.querySelector('ul').innerHTML=u.p.lista.map(([a,b])=>`<li><b>${esc(a.replace(' (novo)',''))}</b> ${esc(b)}</li>`).join('');
+    el.querySelector('p').innerHTML=`Nomes anunciados até ${esc(shortDate(u.f.data).toLowerCase())}. <a href="${esc(pilUrl(u.p,u.f.data))}">Leia a pílula, com a fonte</a>`;el.hidden=false})}
 
 // ---------- editorial do mês ----------
 const paras=t=>String(t||'').split(/\n\s*\n|\n/).filter(x=>x.trim());
