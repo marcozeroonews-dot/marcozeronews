@@ -6,7 +6,7 @@
       "titulo": "Feliz Natal",
       "papo": "Hoje tem recado de Natal pra você.",
       "recado": {
-        "titulo": "Feliz Natal, do Marco Zero",
+        "titulo": "Feliz Natal, do Marco Zero News",
         "botao": "Enviar a mensagem de Natal",
         "pilula": 0
       }
@@ -16,7 +16,7 @@
         "selo": "Cultura",
         "titulo": "Feliz Natal, do Marco Zero",
         "texto": "Hoje não tem notícia de Brasília e nem do Amapá. Obrigado por ler e compartilhar o Marco Zero News nestes primeiros dias. Tem sido muito importante pro nosso começo. Aproveite a ceia, a família, descanse e volte no sábado que já tem notícia e dica de filme pra ver nesse finalzinho de semana. Feliz Natal, pessoal!!",
-        "fonte_nome": "Marco Zero",
+        "fonte_nome": "Marco Zero News",
         "fonte_url": "https://marcozeronews.com.br/"
       },
       {
@@ -35,7 +35,7 @@
         "fonte_url": "https://portalamazonia.com/cultura/marabaixo-plano-de-salvaguarda/"
       }
     ],
-    "carrossel": 4
+    "carrossel": 5
   },
   {
     "data": "2026-12-23",

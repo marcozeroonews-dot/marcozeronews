@@ -89,9 +89,10 @@ def escrever(d: ImageDraw.ImageDraw, xy, linhas, f, lh, cor):
 
 
 def marca(d: ImageDraw.ImageDraw, x: int, y: int, cor="#ffffff"):
-    f = fonte("xbold", 40)
-    d.text((x, y), "Marco Zero", font=f, fill=cor)
-    d.text((x + largura("Marco Zero", f) + 10, y + 2), "0°", font=fonte("xbold", 26), fill=SOL)
+    """Logotipo Marco Zero News no canto (arte/logo_branco.png)."""
+    logo = Image.open(Path(__file__).parent / "arte" / "logo_branco.png").convert("RGBA")
+    logo = logo.resize((round(logo.width * 66 / logo.height), 66), Image.LANCZOS)
+    d._image.paste(logo, (x - 6, y - 12), logo)
 
 
 def a_direita(d, txt, f, x_dir, y, cor):
@@ -205,7 +206,7 @@ def final(total: int, cfg: dict) -> Image.Image:
     fi = fonte("med", 42)
     for linha in ["Todas as pílulas, prontas para o WhatsApp: link na bio",
                   "Newsletter toda sexta, de graça",
-                  "Salve este post e siga o Marco Zero"]:
+                  "Salve este post e siga o Marco Zero News"]:
         d.ellipse((PAD, y + 18, PAD + 18, y + 36), fill=SOL)
         y = escrever(d, (PAD + 44, y), quebrar(linha, fi, W - 2 * PAD - 44), fi, 56, "#ffffff") + 26
     d.text((PAD, H - 116), host(cfg), font=fonte("semi", 28), fill=CLARO)

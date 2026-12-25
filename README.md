@@ -1,4 +1,4 @@
-# Marco Zero
+# Marco Zero News
 
 Seu site de notícias para compartilhar no WhatsApp. Site, robô das pílulas e
 publicação automática.
@@ -126,7 +126,7 @@ nos posts. Ela tem a prévia com imagem, que aparece no WhatsApp quando o
 
 ## Bluesky automático
 
-1. Crie a conta do Marco Zero no Bluesky.
+1. Crie a conta do Marco Zero News no Bluesky.
 2. Em *Configurações › Privacidade e segurança › Senhas de app*, crie uma
    senha de app (não use a senha principal).
 3. No GitHub, crie os segredos `BLUESKY_HANDLE` (ex.: `marcozeronews.bsky.social`)

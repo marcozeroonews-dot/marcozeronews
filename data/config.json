@@ -1,6 +1,6 @@
 {
   "_leia": "Preencha os campos vazios. Deixe vazio o que ainda não tiver: o site esconde ou mostra 'em breve'.",
-  "nome_do_site": "Marco Zero",
+  "nome_do_site": "Marco Zero News",
   "site_url": "https://marcozeronews.com.br",
   "contato_email": "marcozeroonews@gmail.com",
   "pix": {
@@ -50,7 +50,7 @@
     "bloco_rodape": ""
   },
   "trilha": {
-    "titulo": "Trilha do Marco Zero",
+    "titulo": "Trilha do Marco Zero News",
     "descricao": "Marabaixo, batuque, carimbó, guitarrada, boi-bumbá e MPB amazônica para acompanhar a leitura.",
     "spotify": "https://open.spotify.com/playlist/78Fe27Lj1Gxr7A35gSRYtm",
     "youtube": ""
