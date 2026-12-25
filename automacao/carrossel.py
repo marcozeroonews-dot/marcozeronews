@@ -21,15 +21,15 @@ FONTES = Path(__file__).resolve().parent / "fontes"
 
 W, H = 1080, 1350
 PAD = 88
-VERDE = "#007a5e"
+VERDE = "#b23a1e"  # cor principal: urucum (o nome antigo ficou para não mexer no resto)
 SOL = "#ffd23f"
 TINTA = "#121614"
-CLARO = "#d9f2ea"
+CLARO = "#fbe6da"
 CINZA = "#56605b"
 
 # cor do selo sobre fundo verde (bolinha) e sobre fundo branco (texto do selo)
-SELO_CLARO = {"Planalto": "#ffd45c", "Economia": "#67d3ea", "Trabalho": "#f78fbd", "Câmara": "#62d39a",
-              "Senado": "#86b6f2", "STF": "#f08fb0", "STJ": "#c9b8ff", "Amapá": "#ff9a62", "Cultura": "#f9a8d4",
+SELO_CLARO = {"Planalto": "#ffd45c", "Economia": "#67d3ea", "Trabalho": "#ffb3d3", "Câmara": "#9be8c0",
+              "Senado": "#b5d3ff", "STF": "#ffc2d6", "STJ": "#d9ccff", "Amapá": "#ffbe99", "Cultura": "#f9a8d4",
               "Saúde": "#bef264"}
 SELO_ESCURO = {"Planalto": "#8a6400", "Economia": "#0e7490", "Trabalho": "#be185d", "Câmara": "#1f7a4d",
                "Senado": "#1d4e89", "STF": "#7a1f3d", "STJ": "#5b3fb5", "Amapá": "#c2410c", "Cultura": "#9d174d",
@@ -302,7 +302,7 @@ def bom_dia(f: dict, cfg: dict, noite: bool = False) -> Image.Image:
     # Hoje em Brasília
     ag = f.get("agenda") or []
     caixa_y = max(y + 10, SH - 560)
-    d.rounded_rectangle((PAD - 24, caixa_y, SW - PAD + 24, SH - 210), radius=36, fill="#22365f" if noite else "#00664f")
+    d.rounded_rectangle((PAD - 24, caixa_y, SW - PAD + 24, SH - 210), radius=36, fill="#22365f" if noite else "#8f2c15")
     d.text((PAD + 8, caixa_y + 34), "AMANHÃ EM BRASÍLIA" if noite and amanha.isoformat() != f["data"] else "HOJE EM BRASÍLIA", font=fonte("semi", 30), fill=SOL)
     yy = caixa_y + 92
     fa = fonte("med", 34)
