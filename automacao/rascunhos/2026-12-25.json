@@ -1,0 +1,27 @@
+{
+  "data": "2026-12-25",
+  "status": "rascunho",
+  "pilulas": [
+    {
+      "selo": "Economia",
+      "titulo": "GDF cria estatal para reestruturar o BRB",
+      "texto": "A governadora Celina Leão sancionou nesta quarta (24) a lei que cria uma empresa para reestruturar o BRB. Ela vai administrar e liquidar obrigações ligadas a depósitos judiciais, administrativos e precatórios. O banco vive crise por operações fraudulentas do Banco Master.",
+      "fonte_nome": "Agência Brasil",
+      "fonte_url": "https://agenciabrasil.ebc.com.br/politica/noticia/2026-12/gdf-cria-estatal-para-administrar-reestruturacao-do-brb"
+    },
+    {
+      "selo": "Economia",
+      "titulo": "Banco do Brasil passa a vender eSIM dos Correios pelo app",
+      "texto": "O eSIM Correios Celular já está no Shopping BB, dentro do aplicativo, e dispensa chip físico. Os planos pré-pagos custam de R$ 30 a R$ 75, com 10 GB a 35 GB de internet. O eSIM tem custo inicial de R$ 5.",
+      "fonte_nome": "Agência Brasil",
+      "fonte_url": "https://agenciabrasil.ebc.com.br/geral/noticia/2026-12/banco-do-brasil-passa-vender-esim-dos-correios-por-aplicativo"
+    },
+    {
+      "selo": "Economia",
+      "titulo": "Veja as regras para trocar presentes de Natal nas lojas",
+      "texto": "O Código de Defesa do Consumidor define os prazos de troca, que variam conforme o motivo e o local da compra. Em caso de defeito, são 90 dias para bens duráveis e 30 dias para não duráveis. Guarde nota fiscal e mantenha a etiqueta intacta.",
+      "fonte_nome": "Agência Brasil",
+      "fonte_url": "https://agenciabrasil.ebc.com.br/economia/noticia/2026-12/saiba-regras-para-trocar-e-devolver-compras-de-natal-em-lojas"
+    }
+  ]
+}
