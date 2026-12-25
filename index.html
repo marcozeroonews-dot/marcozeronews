@@ -122,7 +122,7 @@ a{color:inherit}button,input{font:inherit}
   <div class="wrap">
     <a class="logo" href="#inicio">Marco Zero <i>0°</i></a>
     <nav class="menu" aria-label="Seções">
-      <a href="#inicio">Início</a><a href="#compartilhar">Para compartilhar</a><a href="#justica">STF e STJ</a><a href="#amapa">Amapá</a><a href="#cultura">Cultura</a><a href="#newsletter">Newsletter</a><a href="#sobre">Sobre</a><a href="#contato">Contato</a>
+      <a href="#inicio">Início</a><a href="#compartilhar">Para compartilhar</a><a href="#justica">STF e STJ</a><a href="#amapa">Amapá</a><a href="#cultura">Cultura</a><a href="#coluna">Coluna</a><a href="#newsletter">Newsletter</a><a href="#sobre">Sobre</a><a href="#contato">Contato</a>
     </nav>
     <div class="topr"><span class="redes" data-redes></span><button class="tema" type="button" id="tema" aria-label="Alternar modo claro e escuro" title="Modo claro/escuro"><svg class="t-lua"><use href="#i-lua"/></svg><svg class="t-sol"><use href="#i-sol"/></svg></button><a class="btn sun" href="#apoie">Apoie</a></div>
   </div>
@@ -153,6 +153,7 @@ a{color:inherit}button,input{font:inherit}
 @media(prefers-reduced-motion:reduce){.luzes circle{animation:none}}
 .hero.recado{padding-top:clamp(66px,6vw,88px)}.hero.recado h1{color:var(--sun);font-size:clamp(40px,5.4vw,64px);max-width:12ch}.hero.recado .lead{font-size:clamp(18px,1.6vw,21px);line-height:1.55;opacity:1}
 @media(max-width:800px){.hero.recado .hoje{display:none}}
+.ft{margin:0}.ft img{display:block;width:100%;height:auto;max-height:340px;object-fit:contain;border-radius:12px;background:var(--tint)}.ft figcaption{margin-top:5px;font-size:12.5px;color:var(--soft)}
 .kick{font-size:14px;color:var(--sun);font-weight:600;margin-bottom:10px}
 .hero h1{font-size:clamp(32px,4.2vw,48px);max-width:16ch}
 .hero .lead{font-size:18px;max-width:50ch;opacity:.92;margin:18px 0 24px}
@@ -415,6 +416,39 @@ d.addEventListener('close',function(){v.pause()})})();
 @media(max-width:1000px){.tiles{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:620px){.tiles{grid-template-columns:repeat(2,minmax(0,1fr))}.tile .art2{height:90px}.tile .art2 svg{height:74px}.tile span{font-size:13px}.tile:last-child:nth-child(odd){grid-column:1/-1;display:grid;grid-template-columns:120px minmax(0,1fr);column-gap:14px;align-items:center}.tile:last-child:nth-child(odd) .art2{grid-row:1/3}}
 </style>
+<style>
+.part{background:var(--tint);scroll-margin-top:112px}
+.part .g{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:16px;align-items:start}
+.part .box h3{font-size:23px;line-height:1.15}.part .box p{margin:0}
+.opc{display:grid;gap:8px}
+.opc button{position:relative;display:flex;justify-content:space-between;align-items:center;gap:10px;width:100%;min-height:48px;padding:10px 16px;border:1.5px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink);font:600 15px/1.3 Inter,system-ui,sans-serif;text-align:left;cursor:pointer;overflow:hidden}
+.opc button:not(:disabled):hover{border-color:var(--field)}.opc button:disabled{cursor:default;opacity:1;color:var(--ink)}
+.opc button i{position:absolute;inset:0 auto 0 0;background:light-dark(#d5ede4,#17463a);transition:width .5s}.opc button>span,.opc button>b{position:relative}
+.opc .ok{border-color:#1f9d63;background:light-dark(#ddf3e7,#143a29)}.opc .no{border-color:#c4472b;background:light-dark(#fbe3dc,#4a2117)}
+.opc .meu{border-color:var(--field)}
+.quizp{font-size:14px;color:var(--soft)}
+.porque{padding:12px 14px;border-left:4px solid var(--sun);background:var(--card);border-radius:0 10px 10px 0;font-size:15px}
+.nota5{font:800 54px/1 Archivo,sans-serif;color:var(--ap)}
+.perg textarea,.perg input{width:100%;padding:12px 14px;border:1.5px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink);font:16px/1.4 Inter,system-ui,sans-serif}.perg textarea{min-height:104px;resize:vertical}
+.perg{display:grid;gap:10px}
+.colh{background:light-dark(#fff7d6,#2a2410)}
+.colh .wrap{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:20px;align-items:center}
+.colh .nm{font-size:clamp(30px,4.4vw,50px);line-height:1;margin:10px 0 8px}
+.eq{height:0;border-top:3px dashed #ffc400;margin:14px 0;max-width:420px}
+.colh p{margin:0;max-width:56ch}.colh .btn{background:#121614;color:#fff}:root[data-theme=dark] .colh .btn{background:#ffd23f;color:#121614}
+@media(max-width:700px){.colh .wrap{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="colh band" id="colHome" hidden aria-label="Coluna"></section>
+<section class="part band" id="participe" hidden aria-labelledby="partT"><div class="wrap">
+  <h2 class="h2" id="partT" style="margin-bottom:16px">Participe</h2>
+  <div class="g">
+    <div class="box" id="enq" hidden></div>
+    <div class="box" id="quiz" hidden></div>
+    <div class="box"><span class="sel" style="color:var(--ca);align-self:start">Pergunte ao Marco Zero</span><h3>Ficou com alguma dúvida?</h3><p>Mande a sua pergunta. A resposta pode virar pílula ou vídeo.</p>
+      <form class="perg" id="perg"><textarea id="pgT" required maxlength="600" aria-label="Sua pergunta" placeholder="Ex.: o que muda no Amapá com o novo governo?"></textarea><input id="pgN" maxlength="60" aria-label="Seu primeiro nome e cidade, se quiser" placeholder="Seu nome e cidade (se quiser)"><button class="btn sun" type="submit">Enviar por e-mail</button></form><p class="note">Abre o seu aplicativo de e-mail com a pergunta pronta.</p></div>
+  </div>
+</div></section>
+
 <section class="go band" style="padding-top:0"><div class="wrap">
   <h2 class="h2">O que você quer ver?</h2>
   <div class="tiles">
@@ -733,6 +767,13 @@ d.addEventListener('close',function(){v.pause()})})();
 </div></section>
 </div>
 
+<!-- ============ COLUNA ============ -->
+<div data-view="coluna" hidden>
+<style>.colp .sel{margin-bottom:10px}.colp h1{font-size:clamp(40px,7vw,76px)!important}.coled{border:1px solid var(--line);border-radius:16px;padding:22px;display:grid;gap:8px;background:var(--card);margin-bottom:14px}.coled h3{font-size:26px;margin:0}.coled p{margin:0}</style>
+<section class="pagehead band phill colp"><div class="wrap"><svg class="headart" viewBox="0 0 260 250" style="width:210px" aria-hidden="true"><use href="#i-mapa-ap"/></svg><span class="sel" style="color:var(--sun)">Opinião</span><h1 id="clN"></h1><div class="eq"></div><p id="clD"></p></div></section>
+<section class="band"><div class="wrap" style="max-width:860px"><div id="clL"></div><p class="note" id="clO"></p></div></section>
+</div>
+
 <!-- ============ CULTURA ============ -->
 <div data-view="cultura" hidden>
 <style>
@@ -847,11 +888,14 @@ d.addEventListener('close',function(){v.pause()})})();
       <li><b>Curto e sem juridiquês.</b> Até três linhas por pílula. Termo técnico só com explicação na mesma frase.</li>
       <li><b>Revisão humana.</b> A coleta e o primeiro rascunho são automáticos; nada é publicado sem revisão do editor.</li>
     </ul>
+    <h2 id="sobre-reproducao">Fotos e textos de outros veículos</h2>
+    <p>As pílulas são escritas por nós e trazem o link da fonte. Só reproduzimos uma matéria inteira quando o veículo autoriza, como fazem a Agência Brasil, a Agência Senado e a Agência Câmara, sempre com o nome do autor, do veículo e o link original.</p>
+    <p>Toda foto sai com o crédito do fotógrafo e do veículo, sem cortes nem montagens. Se você é autor de algum conteúdo e quer pedir correção ou retirada, <a href="#contato">fale com a gente</a>.</p>
     <h2 id="sobre-correcoes">Correções</h2>
     <p>Quando erramos, corrigimos a pílula e registramos aqui, com a data.</p>
     <div class="empty">Nenhuma correção registrada até agora.</div>
     <h2 id="sobre-privacidade">Privacidade</h2>
-    <p>Pedimos só o seu e-mail, e ele é usado apenas para enviar a newsletter.</p><p>Para saber quantas pessoas visitam o site, usamos um contador de visitas que não usa cookies nem identifica você. Quando houver anúncios do Google no site, eles podem usar cookies para escolher o que mostrar; você decide no aviso que aparece na primeira visita se aceita anúncios personalizados ou só os não personalizados, e pode mudar a escolha apagando os dados do site no navegador.</p><p> A inscrição é confirmada por e-mail, todo envio traz um link para sair, e você pode pedir a exclusão dos seus dados a qualquer momento, conforme a Lei Geral de Proteção de Dados (LGPD).</p>
+    <p>Pedimos só o seu e-mail, e ele é usado apenas para enviar a newsletter.</p><p>Na enquete e nas reações, guardamos só a soma dos votos. O seu navegador lembra que você já votou, e nada que identifique você é enviado.</p><p>Para saber quantas pessoas visitam o site, usamos um contador de visitas que não usa cookies nem identifica você. Quando houver anúncios do Google no site, eles podem usar cookies para escolher o que mostrar; você decide no aviso que aparece na primeira visita se aceita anúncios personalizados ou só os não personalizados, e pode mudar a escolha apagando os dados do site no navegador.</p><p> A inscrição é confirmada por e-mail, todo envio traz um link para sair, e você pode pedir a exclusão dos seus dados a qualquer momento, conforme a Lei Geral de Proteção de Dados (LGPD).</p>
     <h2 id="sobre-contato">Contato</h2>
     <p>Sugestões de pauta, correções e parcerias: <b id="cEmail">e-mail em breve</b>. Veja também a página <a href="#contato">Contato</a>.</p>
   </article>
@@ -1036,8 +1080,9 @@ function hoje(f){
     el.innerHTML=`<div class="tag"><span>${esc(f.edicao.rotulo||'Edição especial')}</span>${f.data===HOJE?'<span class="novo">Novo</span>':''}</div>
     <a href="${esc(dia)}"><img src="carrossel/${esc(f.data)}/01-capa.png" alt="Capa da edição ${esc(f.edicao.titulo||'')}" loading="eager"></a>
     <div class="acts"><a class="btn sun" href="${esc(dia)}">Ver a edição completa</a><a class="btn wa" href="${esc(wa(whole(f)))}" target="_blank" rel="noopener">Enviar no WhatsApp</a></div>`;return}
-  const p=f.pilulas[0];if(!p){el.innerHTML='';return}el.className='hoje';
+  const p=f.pilulas[0];if(!p){el.innerHTML='';return}el.className='hoje'+(p.foto?' cft':'');
   el.innerHTML=`<div class="tag"><span>Hoje no Marco Zero</span>${f.data===HOJE?'<span class="novo">Novo</span>':''}</div>
+  ${p.foto?`<figure class="ft"><img src="${esc(p.foto.arquivo)}" alt="${esc(p.foto.alt)}" loading="eager"><figcaption>Foto: ${esc(p.foto.autor===p.foto.veiculo?p.foto.autor:p.foto.autor+'/'+p.foto.veiculo)}</figcaption></figure>`:''}
   <div><span class="sel" style="color:${color(p.selo)}">${esc(p.selo)}</span></div>
   <h2><a href="${esc(pilUrl(p,f.data))}">${esc(p.titulo)}</a></h2><p class="t">${esc(p.texto)}</p>
   <div class="acts"><a class="btn sun" href="${esc(pilUrl(p,f.data))}">Ler</a><a class="btn wa" href="${esc(wa(one(p,f.data)))}" target="_blank" rel="noopener">Enviar no WhatsApp</a></div>
@@ -1152,6 +1197,49 @@ function archive(){
   const m=$('buscaMsg');m.hidden=!termo;m.textContent=n?`${n} ${n===1?'notícia encontrada':'notícias encontradas'}`:'Nenhuma notícia encontrada. Tente outra palavra ou escolha “Todos” nos assuntos.';
 }
 
+// ---------- participe: enquete, quiz e perguntas (data/interativo.json) ----------
+const guarda=(k,v)=>{try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch(e){return null}};
+const API='/api/votos';
+const lerVotos=c=>fetch(API+'?c='+encodeURIComponent(c)).then(r=>{if(!r.ok)throw 0;return r.json()}).then(x=>{if(!x.votos)throw 0;return x.votos});
+function enquete(q){
+  const el=$('enq');if(!q||(q.ate&&q.ate<HOJE))return;
+  const c='enquete:'+q.id,mk='mz-'+c;let meu=guarda(mk);
+  const pinta=vs=>{const t=q.opcoes.reduce((a,o)=>a+(vs[o[0]]||0),0),pc=k=>t?Math.round((vs[k]||0)*100/t):0,fim=!!meu;
+    store.enq=`*ENQUETE · Marco Zero*\n${q.pergunta}\n\n${q.opcoes.map(o=>'• '+o[1]).join('\n')}\n\nVote aqui: ${base()}#participe`;
+    el.innerHTML=`<span class="sel" style="color:var(--ap);align-self:start">Enquete da semana</span><h3>${esc(q.pergunta)}</h3><div class="opc">${q.opcoes.map(([k,n])=>`<button type="button" data-o="${esc(k)}"${fim?' disabled':''}${meu===k?' class="meu"':''}>${fim?`<i style="width:${pc(k)}%"></i>`:''}<span>${esc(n)}${meu===k?' ✓':''}</span>${fim?`<b>${pc(k)}%</b>`:''}</button>`).join('')}</div>
+    <p class="note" role="status">${fim?`${t} ${t===1?'voto':'votos'}. `:''}Enquete sem valor científico: mostra só a opinião de quem votou aqui.</p><a class="btn wa" href="${esc(wa(store.enq))}" target="_blank" rel="noopener">Mandar no grupo</a>`;el.hidden=false};
+  lerVotos(c).then(pinta).catch(()=>{});
+  el.addEventListener('click',e=>{const b=e.target.closest('[data-o]');if(!b||meu)return;const o=b.dataset.o;el.querySelectorAll('[data-o]').forEach(x=>x.disabled=true);
+    fetch(API,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({c,o})}).then(r=>{if(!r.ok)throw 0;return r.json()}).then(x=>{meu=o;guarda(mk,o);pinta(x.votos)}).catch(()=>{el.querySelectorAll('[data-o]').forEach(x=>x.disabled=false);el.querySelector('.note').textContent='O voto não foi registrado. Tente de novo.'})})}
+function quiz(q){
+  const el=$('quiz');if(!q||!q.perguntas||!q.perguntas.length)return;const N=q.perguntas.length;let i=-1,ac=0;
+  const cab='<span class="sel" style="color:var(--se);align-self:start">Quiz da semana</span>';
+  const foco=()=>{const h=el.querySelector('h3');h.tabIndex=-1;h.focus({preventScroll:true})};
+  const ini=()=>{el.innerHTML=`${cab}<h3>${esc(q.titulo)}</h3><p>${esc(q.chamada)}</p><button class="btn sun" type="button" data-q="ir">Começar</button>`};
+  const perg=()=>{const x=q.perguntas[i];el.innerHTML=`${cab}<div class="quizp">Pergunta ${i+1} de ${N}</div><h3>${esc(x.p)}</h3><div class="opc">${x.op.map((o,k)=>`<button type="button" data-r="${k}"><span>${esc(o)}</span></button>`).join('')}</div><div role="status" data-s></div>`;foco()};
+  const fim=()=>{const t=`*Você sabia?* Acertei ${ac} de ${N} no quiz do Marco Zero. ${'🟢'.repeat(ac)}${'⚪'.repeat(N-ac)}\nE você? ${base()}#participe`;
+    el.innerHTML=`${cab}<h3><span class="nota5">${ac} de ${N}</span></h3><p>${ac===N?'Acertou tudo! Você está por dentro.':ac>=N/2?'Muito bem! Você acompanhou a semana.':'Valeu por jogar! As pílulas da semana ajudam na próxima.'}</p><a class="btn wa" href="${esc(wa(t))}" target="_blank" rel="noopener">Desafiar o grupo</a><button class="btn" type="button" data-q="ir">Jogar de novo</button>`;foco()};
+  el.addEventListener('click',e=>{const g=e.target.closest('[data-q]'),b=e.target.closest('[data-r]');
+    if(g){if(g.dataset.q==='ir'){i=0;ac=0}else i++;return i<N?perg():fim()}
+    if(!b)return;const x=q.perguntas[i],k=+b.dataset.r,ok=k===x.certa;if(ok)ac++;
+    el.querySelectorAll('[data-r]').forEach(y=>{y.disabled=true;if(+y.dataset.r===x.certa)y.classList.add('ok')});if(!ok)b.classList.add('no');
+    el.querySelector('[data-s]').innerHTML=`<p class="porque"><b>${ok?'Certo!':'Não foi dessa vez.'}</b> ${esc(x.porque)} <a href="${esc(base()+'pilula/'+x.link+'.html')}">Ler a pílula</a></p><button class="btn sun" type="button" data-q="mais" style="margin-top:12px">${i+1<N?'Próxima':'Ver o resultado'}</button>`});
+  ini();el.hidden=false}
+$('perg').addEventListener('submit',e=>{e.preventDefault();const n=$('pgN').value.trim();
+  location.href='mailto:'+(CFG.contato_email||'marcozeroonews@gmail.com')+'?subject='+encodeURIComponent('Pergunta para o Marco Zero')+'&body='+encodeURIComponent($('pgT').value.trim()+(n?'\n\n'+n:''))});
+function participe(d){$('participe').hidden=false;if(d){enquete(d.enquete);quiz(d.quiz)}}
+
+// ---------- coluna (data/coluna.json) ----------
+const colUrl=e=>base()+'coluna/'+e.data+'-'+slug(e.titulo)+'.html';
+function coluna(c){
+  if(!c)return;const es=(c.edicoes||[]).filter(e=>e.data<=HOJE).sort((a,b)=>b.data.localeCompare(a.data)),u=es[0];
+  let px=c.estreia;while(px<=HOJE&&es.length||px<HOJE){const d=dt(px);d.setDate(d.getDate()+(c.intervalo_dias||14));px=isoD(d)}
+  const dia=x=>{const t=dt(x).toLocaleDateString('pt-BR',{weekday:'long',day:'numeric',month:'long'});return t};
+  $('clN').textContent=c.nome;$('clD').textContent=c.descricao+' Por '+c.autor+'.';
+  $('clL').innerHTML=es.map(e=>`<article class="coled"><span class="note">${esc(longDate(e.data))}</span><h3>${esc(e.titulo)}</h3><p>${esc(e.resumo)}</p><div style="display:flex;gap:8px;flex-wrap:wrap"><a class="btn sun" href="${esc(colUrl(e))}">Ler a coluna</a><a class="btn wa" href="${esc(wa(`*${c.nome.toUpperCase()}* · ${e.titulo}\n${e.resumo}\nPor ${c.autor}\n${colUrl(e)}`))}" target="_blank" rel="noopener">Enviar no WhatsApp</a></div></article>`).join('')+`<article class="coled"><span class="note">${es.length?'Próxima edição':'Estreia'}</span><h3>${esc(dia(px).replace(/^./,x=>x.toUpperCase()))}</h3><p>${es.length?'Volte aqui para ler.':'A primeira edição sai neste dia, aqui no site.'}</p></article>`;
+  $('clO').textContent='Coluna de opinião. O texto é do autor e não faz parte das notícias do Marco Zero.';
+  $('colHome').innerHTML=`<div class="wrap"><div><span class="sel" style="color:var(--ap)">${u?'Opinião':'Nova coluna'}</span><h2 class="nm">${esc(c.nome)}</h2><div class="eq"></div><p>${u?`<b>${esc(u.titulo)}</b><br>${esc(u.resumo)}`:esc(c.descricao)}</p><p class="note" style="margin-top:6px">Por ${esc(c.autor)}${u?' · '+esc(shortDate(u.data)):' · Estreia '+esc(dia(px))}</p></div><a class="btn" href="${u?esc(colUrl(u)):'#coluna'}">${u?'Ler a coluna':'Conhecer a coluna'}</a></div>`;$('colHome').hidden=false}
+
 // página do Amapá: as listas de secretários e de órgãos vêm da pílula mais recente que tiver cada uma, e as datas que passaram ficam marcadas
 function amapa(){
   document.querySelectorAll('.marcos li').forEach(l=>l.classList.toggle('foi',l.dataset.dia<HOJE));
@@ -1197,19 +1285,19 @@ function pausa(){
   const h=D.find(d=>d.destaque)||D[0];
   if(h)$('homePausa').innerHTML=`<div class="homeart ${ART[h.tipo]||''}">${ico(h.tipo,84)}</div><span class="sel" style="color:var(--pl);align-self:start">Dica cultural · ${esc(h.tipo)}</span><h3>${esc(h.titulo)}</h3><div class="muted">${esc(h.autor)}</div><p style="margin:0">${esc(h.texto)}</p><div class="more" style="display:flex;gap:10px;flex-wrap:wrap"><a class="btn" href="${esc(h.link)}" target="_blank" rel="noopener">${esc(h.link_nome||'Abrir')}</a><a class="btn" href="#cultura">Todas as dicas</a></div>`;
 }
-const VIEWS=['inicio','compartilhar','justica','newsletter','amapa','cultura','apoie','sobre','contato'];
+const VIEWS=['inicio','compartilhar','justica','newsletter','amapa','cultura','coluna','apoie','sobre','contato'];
 // STF e STJ saem do menu e da página inicial durante o recesso e voltam sozinhos nesta data. A página continua no ar para quem tem o link
 const VOLTA_JUSTICA='2027-02-01';
 if(HOJE<VOLTA_JUSTICA)document.querySelectorAll('.menu a[href="#justica"],.tile[href="#justica"],footer li:has(>a[href="#justica"])').forEach(e=>e.remove());
 $('ano').textContent=HOJE.slice(0,4);
-const TITULOS={inicio:document.title,compartilhar:'Para compartilhar',justica:'STF e STJ',amapa:'Amapá em Brasília',cultura:'Cultura',newsletter:'Newsletter de sexta',apoie:'Apoie',sobre:'Sobre',contato:'Contato'};
+const TITULOS={inicio:document.title,compartilhar:'Para compartilhar',justica:'STF e STJ',amapa:'Amapá em Brasília',cultura:'Cultura',coluna:'Coluna Linha do Equador',newsletter:'Newsletter de sexta',apoie:'Apoie',sobre:'Sobre',contato:'Contato'};
 function route(){
   let h=location.hash.slice(1);if(h.startsWith('sobre-'))h='sobre';
   const v=VIEWS.includes(h)?h:'inicio';
   document.body.dataset.v=v;document.title=v==='inicio'?TITULOS.inicio:(TITULOS[v]||v)+' · Marco Zero News';document.querySelectorAll('[data-view]').forEach(el=>el.hidden=el.dataset.view!==v);
   document.querySelectorAll('.menu a').forEach(a=>{if(a.getAttribute('href')==='#'+v){a.setAttribute('aria-current','page');const m=a.parentElement;m.scrollTo({left:a.offsetLeft-m.clientWidth/2+a.clientWidth/2,behavior:'smooth'})}else a.removeAttribute('aria-current')});
   const anchor=location.hash.slice(1);
-  if(anchor.startsWith('sobre-')){const t=document.getElementById(anchor);if(t)t.scrollIntoView()}else window.scrollTo(0,0);
+  if(anchor==='participe'){$('participe').scrollIntoView()}else if(anchor.startsWith('sobre-')){const t=document.getElementById(anchor);if(t)t.scrollIntoView()}else window.scrollTo(0,0);
 }
 addEventListener('hashchange',route);route();
 let tt;function toast(m){const t=$('toast');t.textContent=m;t.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('on'),2200)}
@@ -1326,7 +1414,7 @@ function loadAds(c){
     el.querySelector('.wrap').innerHTML=`<ins class="adsbygoogle" style="display:block" data-ad-client="${esc(ad.cliente)}" data-ad-slot="${esc(id)}" data-ad-format="auto" data-full-width-responsive="true"></ins>`;
     try{window.adsbygoogle.push({})}catch(e){}});
 }
-Promise.all([fetch('data/fechamentos.json',{cache:'no-cache'}).then(r=>r.json()),fetch('data/cultura.json',{cache:'no-cache'}).then(r=>r.json()),fetch('data/config.json',{cache:'no-cache'}).then(r=>r.json()).catch(()=>({})),fetch('data/bancada.json',{cache:'no-cache'}).then(r=>r.ok?r.json():null).catch(()=>null),fetch('data/alerta.json',{cache:'no-cache'}).then(r=>r.ok?r.json():null).catch(()=>null)]).then(([a,b,c,g,al])=>{BANC=g;if(g&&$('homeDica'))$('homeDica').hidden=false;CFG=Object.assign(CFG,c);F=a.sort((x,y)=>y.data.localeCompare(x.data));D=b;applyConfig();home();alerta(al);archive();justica();pausa();editorialHome();trilha()}).catch(()=>{$('lastPills').innerHTML='<p class="muted">Não foi possível carregar as pílulas.</p>'});
+Promise.all([fetch('data/fechamentos.json',{cache:'no-cache'}).then(r=>r.json()),fetch('data/cultura.json',{cache:'no-cache'}).then(r=>r.json()),fetch('data/config.json',{cache:'no-cache'}).then(r=>r.json()).catch(()=>({})),fetch('data/bancada.json',{cache:'no-cache'}).then(r=>r.ok?r.json():null).catch(()=>null),fetch('data/alerta.json',{cache:'no-cache'}).then(r=>r.ok?r.json():null).catch(()=>null),fetch('data/interativo.json',{cache:'no-cache'}).then(r=>r.ok?r.json():null).catch(()=>null),fetch('data/coluna.json',{cache:'no-cache'}).then(r=>r.ok?r.json():null).catch(()=>null)]).then(([a,b,c,g,al,itv,cln])=>{BANC=g;if(g&&$('homeDica'))$('homeDica').hidden=false;CFG=Object.assign(CFG,c);F=a.sort((x,y)=>y.data.localeCompare(x.data));D=b;applyConfig();home();alerta(al);archive();justica();pausa();editorialHome();trilha();participe(itv);coluna(cln);if(location.hash==='#participe')$('participe').scrollIntoView()}).catch(()=>{$('lastPills').innerHTML='<p class="muted">Não foi possível carregar as pílulas.</p>'});
 }
 </script>
 <script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>

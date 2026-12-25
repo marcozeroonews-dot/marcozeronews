@@ -227,3 +227,15 @@ Status e os Stories) com **3 notícias** e a caixa **Hoje em Brasília**.
 A página inicial mostra o primeiro item de `data/videos.json`. Para trocar, ponha o vídeo
 (.mp4) e a capa (.jpg, 540×960) na pasta `video/` e acrescente um item no começo da lista.
 O link `/?v=id-do-video` abre o site com aquele vídeo pronto para tocar.
+
+---
+
+## Fotos, matérias reproduzidas, coluna, enquete e quiz
+
+- **Foto** (campo `foto` da pílula): `{"arquivo": "fotos/nome.jpg", "alt": "...", "autor": "Nome do fotógrafo", "veiculo": "Agência Brasil", "url": "link original"}`.
+  A foto da primeira pílula do dia aparece na página inicial, inteira e com o crédito.
+- **Matéria reproduzida** (campo `reproducao`): `{"texto", "autor", "veiculo", "url"}`.
+- O robô **não publica** foto ou matéria sem crédito. Fora de Agência Brasil, Agência Senado e Agência Câmara, exige o campo `autorizacao`.
+- **Coluna**: rascunho `automacao/rascunhos/coluna-AAAA-MM-DD.json` com `{"tipo": "coluna", "data", "titulo", "resumo", "texto"}`. Sai às 06h30 do dia marcado.
+- **Enquete e quiz**: `data/interativo.json`. Troque o `id` a cada semana.
+- **Contador** da enquete e das reações: `functions/api/votos.js`, com um banco D1 ligado ao projeto do Cloudflare Pages com o nome `VOTOS`.
