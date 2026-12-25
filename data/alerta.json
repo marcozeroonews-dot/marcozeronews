@@ -1,22 +1,24 @@
 {
-  "_leia": "Aviso amarelo no topo da página inicial. Para tirar antes da data, troque ativo para false.",
+  "_leia": "Aviso amarelo no topo da página inicial. Para tirar antes da data, troque ativo para false. A pílula é opcional: sem ela, o aviso leva ao vídeo.",
   "ativo": true,
   "ate": "2027-01-10",
   "rotulo": "Ponto de atenção",
-  "titulo": "Mpox: confira antes de compartilhar",
-  "texto": "O Brasil registra 3.379 casos e cinco mortes em 2026, segundo o balanço de 22/12. Os casos caem nos estados mais afetados, mas há leve alta em outros. Veja o que é verdade e o que fazer.",
-  "pilula": {
-    "data": "2026-12-22",
-    "titulo": "Mpox: vacinar todo mundo não é a recomendação, diz Padilha"
-  },
+  "titulo": "Nova variante da covid: confira antes de compartilhar",
+  "texto": "Não há prova de que a PJ.2.1 cause doença mais grave, e as vacinas do SUS continuam protegendo, principalmente contra os casos graves. Veja o que é fato e o que é boato.",
   "fontes": [
     [
-      "Ministério da Saúde",
-      "https://www.gov.br/saude/pt-br/assuntos/saude-de-a-a-z/m/mpox"
+      "Fiocruz",
+      "https://agencia.fiocruz.br/pj21-virologista-da-fiocruz-explica-nova-linhagem-do-coronavirus-em-circulacao-no-brasil"
     ],
     [
-      "Agência Brasil",
-      "https://agenciabrasil.ebc.com.br/saude/noticia/2026-12/brasil-com-3379-casos-de--mpox-em-2026-brasil-reforca-importancia-vacinacao"
+      "Ministério da Saúde",
+      "https://www.gov.br/saude/pt-br/assuntos/noticias/2026/dezembro/covid-19-ministerio-da-saude-mantem-alerta-para-aumento-de-casos-da-doenca-reforca-a-prevencao-e-a-vacinacao-dos-grupos-recomendados"
     ]
-  ]
+  ],
+  "video": {
+    "id": "covid-variante",
+    "arquivo": "video/covid-variante.mp4",
+    "capa": "video/covid-variante.jpg",
+    "duracao": "1min24"
+  }
 }

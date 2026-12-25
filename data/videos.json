@@ -1,1 +1,11 @@
-[]
+[
+  {
+    "id": "covid-variante",
+    "data": "2026-12-26",
+    "titulo": "Nova variante da covid: o que é fato e o que é boato",
+    "texto": "Ela é mais grave? A vacina ainda protege? Veja também quem deve se vacinar e o que fazer se tiver sintomas.",
+    "duracao": "1 minuto e 24 segundos",
+    "arquivo": "video/covid-variante.mp4",
+    "capa": "video/covid-variante.jpg"
+  }
+]

@@ -1131,12 +1131,12 @@ function ultimas(){
 // aviso no topo: preencha data/alerta.json. Some sozinho depois da data "ate" e só aparece quando a pílula dele está publicada
 function alerta(a){
   const el=$('alerta');if(!a||!a.ativo||(a.ate&&HOJE>a.ate))return;
-  const f=F.find(x=>x.data===a.pilula.data),p=f&&f.pilulas.find(x=>x.titulo===a.pilula.titulo);if(!p)return;
-  const u=pilUrl(p,f.data),q=p.perguntas||[];
-  const t=`*${a.rotulo.toUpperCase()}* · ${a.titulo}\n${a.texto}\n${u}\n\n${q.map(([x,y])=>`*${x}*\n${y}`).join('\n\n')}${a.video?'\n\nAssista: '+base()+'?v='+a.video.id:''}\n\nFontes: ${a.fontes.map(x=>x[0]).join(' e ')}`;
+  const ap=a.pilula,f=ap&&F.find(x=>x.data===ap.data),p=f&&f.pilulas.find(x=>x.titulo===ap.titulo);if(!p&&(ap||!a.video))return;
+  const u=p?pilUrl(p,f.data):'',q=p&&p.perguntas||[];
+  const t=`*${a.rotulo.toUpperCase()}* · ${a.titulo}\n${a.texto}${u?'\n'+u:''}${q.length?'\n\n'+q.map(([x,y])=>`*${x}*\n${y}`).join('\n\n'):''}${a.video?'\n\nAssista: '+base()+'?v='+a.video.id:''}\n\nFontes: ${a.fontes.map(x=>x[0]).join(' e ')}`;
   const v=a.video;
-  el.innerHTML=`<div class="wrap${v?'':' sem'}">${v?`<button class="cap" type="button" aria-label="Assistir ao vídeo: ${esc(a.titulo)}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3v18l16-9Z"/></svg>${esc(v.duracao)}</button>`:''}<div class="tit"><div class="rot">${esc(a.rotulo)}</div><h2>${esc(a.titulo)}</h2></div><div class="acts"><a class="btn" href="${esc(u)}">Tire suas dúvidas</a><a class="btn wa" href="${esc(wa(t))}" target="_blank" rel="noopener" aria-label="Enviar o aviso no WhatsApp"><svg width="15" height="15"><use href="#i-zap"/></svg>Enviar</a></div></div>`;
-  const cb=el.querySelector('.cap');if(cb)cb.onclick=()=>window.mzVideo?window.mzVideo(v.arquivo,v.capa,true):location.assign(v.arquivo);
+  el.innerHTML=`<div class="wrap${v?'':' sem'}">${v?`<button class="cap" type="button" aria-label="Assistir ao vídeo: ${esc(a.titulo)}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3v18l16-9Z"/></svg>${esc(v.duracao)}</button>`:''}<div class="tit"><div class="rot">${esc(a.rotulo)}</div><h2>${esc(a.titulo)}</h2></div><div class="acts">${u?`<a class="btn" href="${esc(u)}">Tire suas dúvidas</a>`:'<button class="btn ver" type="button">Ver o vídeo</button>'}<a class="btn wa" href="${esc(wa(t))}" target="_blank" rel="noopener" aria-label="Enviar o aviso no WhatsApp"><svg width="15" height="15"><use href="#i-zap"/></svg>Enviar</a></div></div>`;
+  el.querySelectorAll('.cap,.ver').forEach(b=>b.onclick=()=>window.mzVideo?window.mzVideo(v.arquivo,v.capa,true):location.assign(v.arquivo));
   el.hidden=false}
 let modoGrupo=null;
 function grupo(){
