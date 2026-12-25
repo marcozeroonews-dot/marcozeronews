@@ -222,6 +222,10 @@ Status e os Stories) com **3 notícias** e a caixa **Hoje em Brasília**.
 - Edição especial (com `"edicao"`) sai de manhã, então a seleção dela é do próprio dia; as pílulas da
   noite viram a seleção do dia seguinte.
 
+## Selo da patinha (boatos)
+
+Quando a notícia desmente um boato, a pílula em `data/fechamentos.json` leva `"boato": true`. O site mostra o selo preto e amarelo "É boato", com a patinha do Tucuju, ao lado do assunto. O título diz a verdade, nunca repete o boato, e a fonte precisa ser oficial ou citar quem desmentiu. Não usar em notícia triste.
+
 ## Vídeo do dia
 
 A página inicial mostra o primeiro item de `data/videos.json`. Para trocar, ponha o vídeo
