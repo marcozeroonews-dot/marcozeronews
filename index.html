@@ -41,6 +41,7 @@ a{color:inherit}button,input{font:inherit}
 .wrap{max-width:1240px;margin:0 auto}
 :focus-visible{outline:3px solid var(--sun);outline-offset:2px}
 .sel{display:inline-block;font-size:13px;font-weight:600;padding:2px 9px;border-radius:999px;border:1.5px solid currentColor;white-space:nowrap}
+.bt{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:700;padding:3px 11px;border-radius:999px;background:#121614;color:#ffd23f;white-space:nowrap;vertical-align:middle}.sel+.bt{margin-left:6px}
 .btn{min-height:40px;display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:0 16px;border-radius:999px;font-weight:600;font-size:13px;letter-spacing:.01em;text-decoration:none;cursor:pointer;border:1px solid var(--line);background:transparent;color:var(--ink);transition:transform .15s,box-shadow .15s,background .15s}
 .btn:hover{transform:translateY(-1px);box-shadow:0 6px 16px rgba(0,0,0,.12)}
 .btn:active{transform:translateY(0)}
@@ -1044,8 +1045,10 @@ const xUrl=(p,d)=>'https://x.com/intent/post?text='+encodeURIComponent(curto(p,d
 const bsUrl=(p,d)=>'https://bsky.app/intent/compose?text='+encodeURIComponent(curto(p,d));
 let F=[],D=[];const store={};
 const PILL={};
+// selo da patinha do Tucuju: aparece quando a pílula tem "boato": true
+const SELO_BOATO='<span class="bt" title="Checado pelo Marco Zero"><svg viewBox="0 0 120 112" width="15" height="14" aria-hidden="true"><g fill="currentColor"><path d="M60 50C84 50 102 76 98 93C94 108 75 101 60 101C45 101 26 108 22 93C18 76 36 50 60 50Z"/><ellipse cx="17" cy="50" rx="12" ry="17" transform="rotate(-24 17 50)"/><ellipse cx="44" cy="24" rx="13" ry="19" transform="rotate(-8 44 24)"/><ellipse cx="76" cy="24" rx="13" ry="19" transform="rotate(8 76 24)"/><ellipse cx="103" cy="50" rx="12" ry="17" transform="rotate(24 103 50)"/></g></svg>É boato</span>';
 function pillHTML(p,key,data,showDate){store[key]=one(p,data);PILL[key]={p,data};return `<div class="pill">
-  <div><span class="sel" style="color:${color(p.selo)}">${esc(p.selo)}</span>${data===HOJE?'<span class="novo">Novo</span>':''}</div>
+  <div><span class="sel" style="color:${color(p.selo)}">${esc(p.selo)}</span>${p.boato?SELO_BOATO:''}${data===HOJE?'<span class="novo">Novo</span>':''}</div>
   <div><h3><a class="plink" href="${esc(pilUrl(p,data))}">${esc(p.titulo)}</a></h3>${p.lista?`<ul class="nomes">${p.lista.map(([a,b])=>`<li><b>${esc(a)}</b> ${esc(b)}</li>`).join('')}</ul>`:`<p>${esc(p.texto)}</p>`}${showDate&&p.simples?`<details class="simp"><summary>Notícia simplificada</summary><p>${esc(p.simples)}</p></details>`:''}<div class="src">${showDate?esc(shortDate(data))+' · ':''}Fonte: <a href="${esc(p.fonte_url)}" target="_blank" rel="noopener">${esc(p.fonte_nome)}</a></div></div>
   <div class="mini"><a class="wa" href="${esc(wa(one(p,data)))}" target="_blank" rel="noopener" aria-label="Enviar esta pílula no WhatsApp"><svg width="15" height="15"><use href="#i-zap"/></svg>WhatsApp</a><button class="st" type="button" data-status="${key}" aria-label="Criar imagem para o Status"><span class="dot"></span>Status</button><details class="mais"><summary aria-label="Mais opções para compartilhar" title="Mais opções"><svg width="18" height="18" viewBox="0 0 24 24"><circle cx="5" cy="12" r="2" fill="currentColor"/><circle cx="12" cy="12" r="2" fill="currentColor"/><circle cx="19" cy="12" r="2" fill="currentColor"/></svg></summary><div class="menu"><button type="button" data-insta="${key}"><span class="ic ig"><svg><use href="#i-ig"/></svg></span>Instagram</button><a href="${esc(xUrl(p,data))}" target="_blank" rel="noopener"><span class="ic xx"><svg><use href="#i-x"/></svg></span>X</a><a href="${esc(bsUrl(p,data))}" target="_blank" rel="noopener"><span class="ic bs"><svg><use href="#i-bsky"/></svg></span>Bluesky</a><button type="button" data-copy="${key}"><span class="ic cp"><svg><use href="#i-copia"/></svg></span>Copiar texto</button></div></details></div></div>`}
 let BANC=null;

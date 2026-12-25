@@ -543,7 +543,7 @@ def pagina_dia(f: dict, anterior: str | None, proximo: str | None, cfg: dict) ->
         simples = (f'<details><summary>Notícia simplificada</summary><p>{e(p["simples"])}</p></details>'
                    if p.get("simples") else "")
         cards.append(f"""<article id="p{n}">
-  <span class="sel" style="color:{cor_selo(p['selo'])}">{e(p['selo'])}</span>
+  <span class="sel" style="color:{cor_selo(p['selo'])}">{e(p['selo'])}</span> {SELO_BOATO if p.get("boato") else ""}
   <h2><a href="../pilula/{id_pilula(f, p)}.html" style="color:inherit;text-decoration:none">{e(p['titulo'])}</a></h2>{corpo_html(p)}{simples}
   <p class="src">Fonte: <a href="{e(p['fonte_url'])}" rel="noopener">{e(p['fonte_nome'])}</a></p>
   <p class="acts"><a class="wa" href="https://wa.me/?text={q(txt_wa)}">WhatsApp</a>
@@ -708,6 +708,10 @@ def aprovar_coluna(f: dict) -> None:
     cmd_paginas()
 
 
+# selo da patinha do Tucuju: aparece quando a pílula tem "boato": true
+SELO_BOATO = ('<span class="bt" title="Checado pelo Marco Zero"><svg viewBox="0 0 120 112" width="15" height="14" aria-hidden="true"><g fill="currentColor"><path d="M60 50C84 50 102 76 98 93C94 108 75 101 60 101C45 101 26 108 22 93C18 76 36 50 60 50Z"/><ellipse cx="17" cy="50" rx="12" ry="17" transform="rotate(-24 17 50)"/><ellipse cx="44" cy="24" rx="13" ry="19" transform="rotate(-8 44 24)"/><ellipse cx="76" cy="24" rx="13" ry="19" transform="rotate(8 76 24)"/><ellipse cx="103" cy="50" rx="12" ry="17" transform="rotate(24 103 50)"/></g></svg>É boato</span> ')
+
+
 def pagina_pilula(f: dict, p: dict, cfg: dict) -> str:
     e, q = html.escape, urllib.parse.quote
     d = dt.date.fromisoformat(f["data"])
@@ -716,7 +720,7 @@ def pagina_pilula(f: dict, p: dict, cfg: dict) -> str:
     og_img = f"{base}og/{pid}.jpg" if (SITE_DATA.parent / "og" / f"{pid}.jpg").exists() else f"{base}og-image.png"
     txt_wa = f"*{p['selo'].upper()}* · {p['titulo']}\n{corpo_texto(p)}\n{url}\nFonte: {p['fonte_url']}"
     curto = f"{p['titulo']}\n\n{url}"
-    topo = (f'<div class="pil"><span class="sel" style="color:{cor_selo(p["selo"])}">{e(p["selo"])}</span> '
+    topo = (f'<div class="pil"><span class="sel" style="color:{cor_selo(p["selo"])}">{e(p["selo"])}</span> {SELO_BOATO if p.get("boato") else ""}'
             f'<span class="src">{e(data_longa(d).capitalize())}</span><h1>{e(p["titulo"])}</h1></div>')
     simples = (f'<details><summary>Notícia simplificada</summary><p>{e(p["simples"])}</p></details>' if p.get("simples") else "")
     canal = (cfg.get("redes") or {}).get("canal_whatsapp")
@@ -783,6 +787,7 @@ header{{background:var(--field);color:#fff;padding:12px max(5vw,16px);display:fl
 main{{max-width:760px;margin:0 auto;padding:24px 16px 48px}}h1{{font:800 32px/1.1 Arial,sans-serif;margin:8px 0 20px}}
 article{{border-bottom:1px solid var(--line);padding:18px 0;scroll-margin-top:16px}}h2{{font:800 calc(var(--lfs) + 5px)/1.15 Arial,sans-serif;margin:8px 0}}
 .sel{{display:inline-block;font-size:13px;font-weight:600;padding:1px 9px;border:1.5px solid currentColor;border-radius:999px}}
+.bt{{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:700;padding:3px 11px;border-radius:999px;background:#121614;color:#ffd23f;white-space:nowrap;vertical-align:middle}}
 .src{{font-size:14px;color:var(--soft)}}.src a{{color:var(--ink)}}
 .acts{{display:flex;gap:8px;flex-wrap:wrap}}.acts a{{font-size:13px;font-weight:600;text-decoration:none;color:var(--ink);border:1px solid var(--line);border-radius:999px;padding:8px 14px}}
 .acts a.wa{{background:#25d366;border-color:#25d366;color:#06301a}}
