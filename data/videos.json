@@ -1,5 +1,14 @@
 [
   {
+    "id": "cnpj-tecnico",
+    "data": "2026-12-26",
+    "titulo": "CNPJ técnico: quem precisa e até quando fazer",
+    "texto": "Trabalha por conta própria no CPF? Veja quem precisa, quem está dispensado, o prazo e como fazer de graça.",
+    "duracao": "1 minuto e 21 segundos",
+    "arquivo": "video/cnpj-tecnico.mp4",
+    "capa": "video/cnpj-tecnico.jpg"
+  },
+  {
     "id": "covid-variante",
     "data": "2026-12-26",
     "titulo": "Nova variante da covid: o que é fato e o que é boato",
