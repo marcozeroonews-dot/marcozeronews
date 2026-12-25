@@ -533,7 +533,7 @@ def pagina_dia(f: dict, anterior: str | None, proximo: str | None, cfg: dict) ->
     url = f"{base}dia/{f['data']}.html" if base else ""
     titulo = f"{(f.get('edicao') or {}).get('titulo') or 'Pílulas do dia'} · {data_longa(d)} · {cfg.get('nome_do_site', 'Marco Zero')}"
     resumo = " · ".join(p["titulo"] for p in f["pilulas"][:3])
-    og_img = f"{base}og/{f['data']}.jpg" if (SITE_DATA.parent / "og" / f"{f['data']}.jpg").exists() else f"{base}og-image.png"
+    og_img = f"{base}og/{f['data']}.jpg{V_OG}" if (SITE_DATA.parent / "og" / f"{f['data']}.jpg").exists() else f"{base}og-image.png{V_OG}"
     cards = []
     for n, p in enumerate(f["pilulas"], 1):
         purl = f"{base}pilula/{id_pilula(f, p)}.html"
@@ -672,7 +672,7 @@ def pagina_coluna(c: dict, ed: dict, cfg: dict) -> str:
     e, q, base = html.escape, urllib.parse.quote, base_url(cfg)
     nome = f"{ed['data']}-{slug(ed['titulo'])}"
     url = f"{base}coluna/{nome}.html"
-    og = f"{base}{ed['foto']['arquivo']}" if ed.get("foto") else f"{base}og-image.png"
+    og = f"{base}{ed['foto']['arquivo']}" if ed.get("foto") else f"{base}og-image.png{V_OG}"
     d = data_longa(dt.date.fromisoformat(ed["data"]))
     topo = (f'<div class="pil"><span class="sel" style="color:#c2410c">Opinião</span> <span class="src">{e(c["nome"])} · {e(d)}</span>'
             f'<h1>{e(ed["titulo"])}</h1><p class="src">Por <b>{e(c["autor"])}</b></p></div>')
@@ -712,12 +712,16 @@ def aprovar_coluna(f: dict) -> None:
 SELO_BOATO = ('<span class="bt" title="Checado pelo Marco Zero"><svg viewBox="0 0 120 112" width="15" height="14" aria-hidden="true"><g fill="currentColor"><path d="M60 50C84 50 102 76 98 93C94 108 75 101 60 101C45 101 26 108 22 93C18 76 36 50 60 50Z"/><ellipse cx="17" cy="50" rx="12" ry="17" transform="rotate(-24 17 50)"/><ellipse cx="44" cy="24" rx="13" ry="19" transform="rotate(-8 44 24)"/><ellipse cx="76" cy="24" rx="13" ry="19" transform="rotate(8 76 24)"/><ellipse cx="103" cy="50" rx="12" ry="17" transform="rotate(24 103 50)"/></g></svg>É boato</span> ')
 
 
+# muda quando o desenho das imagens de link muda, para o WhatsApp e o X buscarem de novo
+V_OG = "?v=3"
+
+
 def pagina_pilula(f: dict, p: dict, cfg: dict) -> str:
     e, q = html.escape, urllib.parse.quote
     d = dt.date.fromisoformat(f["data"])
     base, pid = base_url(cfg), id_pilula(f, p)
     url = f"{base}pilula/{pid}.html" if base else ""
-    og_img = f"{base}og/{pid}.jpg" if (SITE_DATA.parent / "og" / f"{pid}.jpg").exists() else f"{base}og-image.png"
+    og_img = f"{base}og/{pid}.jpg{V_OG}" if (SITE_DATA.parent / "og" / f"{pid}.jpg").exists() else f"{base}og-image.png{V_OG}"
     txt_wa = f"*{p['selo'].upper()}* · {p['titulo']}\n{corpo_texto(p)}\n{url}\nFonte: {p['fonte_url']}"
     curto = f"{p['titulo']}\n\n{url}"
     topo = (f'<div class="pil"><span class="sel" style="color:{cor_selo(p["selo"])}">{e(p["selo"])}</span> {SELO_BOATO if p.get("boato") else ""}'
