@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="google-adsense-account" content="ca-pub-9813918810119486">
 <script>try{var t=localStorage.getItem("mz-theme");if(t)document.documentElement.dataset.theme=t;if(localStorage.getItem("mz-leitura")==="1")document.documentElement.classList.add("leitura");var f=localStorage.getItem("mz-lfs");if(f)document.documentElement.style.setProperty("--lfs",f+"px")}catch(e){}</script>
-<title>Marco Zero</title>
+<title>Marco Zero News: notícias do Amapá e de Brasília para o WhatsApp</title>
 <meta name="claude:search" content="Site do Marco Zero, canal de notícias políticas em pílulas curtas para WhatsApp sobre governo federal, Congresso, STF e o Amapá em Brasília. Tem as pílulas do dia com botões de copiar, enviar e gerar imagem para o Status, uma página de STF e STJ, arquivo de edições, prévia da newsletter de sexta, página do Amapá com votos da bancada, seção Cultura com dicas de música, filme, documentário, vídeo e entrevista, e um gerador de imagem vertical de cada pílula para o Status do WhatsApp, uma seleção da manhã para repassar, uma página de apoio por Pix ("pague um açaí para a redação") e páginas institucionais. Ilustrações do Congresso, do mapa do Amapá com o rio Amazonas, da bandeira do Amapá com uma caixa de marabaixo e atalhos ilustrados para cada seção. Visual de portal de notícias com faixa verde-escura e linha do Equador amarela.">
 <meta name="description" content="Seu site de notícias para compartilhar no WhatsApp: pílulas sobre o governo federal, o Congresso e o Amapá.">
 <meta property="og:title" content="Marco Zero">
@@ -414,7 +414,7 @@ d.addEventListener('close',function(){v.pause()})})();
 <div class="ad band" data-slot="entre" hidden style="padding-block:8px"><div class="wrap"></div></div>
 <style>
 .go h2{margin-bottom:18px}
-.tiles{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
 .tile{display:flex;flex-direction:column;gap:8px;text-decoration:none;border-radius:18px;padding:16px;background:var(--card);border:1px solid var(--line);transition:transform .15s,box-shadow .15s}
 .tile:hover{transform:translateY(-3px);box-shadow:0 10px 24px rgba(0,0,0,.1)}
 .tile .art2{height:110px;border-radius:12px;display:grid;place-items:center;overflow:hidden}
@@ -423,7 +423,7 @@ d.addEventListener('close',function(){v.pause()})})();
 .tile span{font-size:14px;color:var(--soft)}
 .t1{background:#e6f7ef}.t2{background:linear-gradient(150deg,#007a5e,#0a5c8a)}.t3{background:#dff0fb}.t4{background:#7a2e10}.t5{background:#4a1747}
 @media(max-width:1000px){.tiles{grid-template-columns:repeat(3,minmax(0,1fr))}}
-@media(max-width:620px){.tiles{grid-template-columns:repeat(2,minmax(0,1fr))}.tile .art2{height:90px}.tile .art2 svg{height:74px}.tile span{font-size:13px}.tile:last-child{grid-column:1/-1;display:grid;grid-template-columns:120px minmax(0,1fr);column-gap:14px;align-items:center}.tile:last-child .art2{grid-row:1/3}}
+@media(max-width:620px){.tiles{grid-template-columns:repeat(2,minmax(0,1fr))}.tile .art2{height:90px}.tile .art2 svg{height:74px}.tile span{font-size:13px}.tile:last-child:nth-child(odd){grid-column:1/-1;display:grid;grid-template-columns:120px minmax(0,1fr);column-gap:14px;align-items:center}.tile:last-child:nth-child(odd) .art2{grid-row:1/3}}
 </style>
 <section class="go band" style="padding-top:0"><div class="wrap">
   <h2 class="h2">O que você quer ver?</h2>
@@ -432,7 +432,6 @@ d.addEventListener('close',function(){v.pause()})})();
     <a class="tile" href="#justica"><div class="art2 t2"><svg viewBox="0 0 200 100" aria-hidden="true"><use href="#i-stf"/></svg></div><b>STF e STJ</b><span>Decisões explicadas de forma simples</span></a>
     <a class="tile" href="#amapa"><div class="art2 t3"><svg viewBox="0 0 250 130" aria-hidden="true"><use href="#i-bandeira" x="0" y="8" width="132" height="99"/><use href="#i-marabaixo" x="128" y="0" width="120" height="130"/></svg></div><b>Amapá</b><span>O estado em Brasília</span></a>
     <a class="tile" href="#cultura"><div class="art2 t4"><svg viewBox="0 0 210 110" aria-hidden="true"><use href="#i-vinil" x="0" y="10" width="100" height="100"/><use href="#i-claquete" x="96" y="4" width="100" height="100"/></svg></div><b>Cultura</b><span>Música, filme e mais</span></a>
-    <a class="tile" href="#apoie"><div class="art2 t5"><svg viewBox="0 0 170 140" aria-hidden="true"><use href="#i-acai"/></svg></div><b>Apoie</b><span>Pague um açaí para a redação</span></a>
   </div>
   <div id="promoHome"></div>
 </div></section>
@@ -583,18 +582,17 @@ d.addEventListener('close',function(){v.pause()})})();
 .mfoot{padding:16px 20px;border-top:1px solid var(--line);font-size:13px;color:var(--soft)}
 @media(max-width:860px){.nlwrap{grid-template-columns:minmax(0,1fr)}}
 </style>
-<section class="pagehead band phill"><div class="wrap"><svg class="headart" viewBox="0 0 130 100" style="width:170px" aria-hidden="true"><use href="#i-envelope"/></svg><h1>Newsletter de sexta</h1><p>As pílulas da semana num e-mail só, montado e enviado automaticamente toda sexta às 18h.</p></div></section>
+<section class="pagehead band phill"><div class="wrap"><svg class="headart" viewBox="0 0 130 100" style="width:170px" aria-hidden="true"><use href="#i-envelope"/></svg><h1>Newsletter de sexta</h1><p>As pílulas da semana num e-mail só, toda sexta. A estreia é em janeiro de 2027.</p></div></section>
 <section class="band"><div class="wrap nlwrap">
   <div>
     <h2 style="font-size:26px">Assine de graça</h2>
     <p class="muted">Um e-mail por semana. Você confirma a inscrição e pode sair quando quiser.</p>
     <form class="form" data-form><input id="email2" type="email" required placeholder="seu@email.com" aria-label="Seu e-mail"><button type="submit">Assinar</button></form>
     <div class="msg" role="status"></div>
-    <h3 style="font-size:20px;margin-top:32px">Edições anteriores</h3>
-    <ul class="issues"><li><span>18/12 · Big techs, escala 5x2 e a equipe do novo mandato</span><a href="#newsletter">Ler</a></li></ul>
-    <p class="note">A primeira edição de verdade sai na primeira sexta de 2027.</p>
+    <p class="note" style="margin-top:24px">O e-mail que aparece nesta página é um exemplo, feito com notícias reais de dezembro de 2026.</p>
   </div>
-  <article class="mail" aria-label="Prévia da newsletter">
+  <article class="mail" aria-label="Exemplo da newsletter">
+    <div style="padding:8px 20px;background:#ffd23f;color:#121614;font-weight:600;font-size:14px">Exemplo de como o e-mail vai chegar</div>
     <div class="mhead"><div>De: <b>Marco Zero</b></div><div>Assunto: <b>Big techs, escala 5x2 e a equipe do novo mandato</b></div><div>Sexta-feira, 18 de dezembro de 2026</div></div>
     <div class="mbody">
       <div class="mbanner"><h3>Marco Zero da semana</h3><p>14 a 18 de dezembro · última semana de votações do ano</p></div>
@@ -737,7 +735,6 @@ d.addEventListener('close',function(){v.pause()})})();
 <section class="band"><div class="wrap">
   <div class="filters" id="pfilters" role="group" aria-label="Filtrar por tipo"></div>
   <div class="pgrid" id="pgrid"></div>
-  <p class="note" style="margin-top:18px">No site publicado, vídeos com código do YouTube tocam direto aqui na página.</p>
 </div></section>
 </div>
 
@@ -940,7 +937,7 @@ footer .legal{grid-column:1/-1;border-top:1px solid rgba(255,255,255,.15);paddin
     <div><h4>Seções</h4><ul><li><a href="#compartilhar">Para compartilhar</a></li><li><a href="#justica">STF e STJ</a></li><li><a href="#newsletter">Newsletter</a></li><li><a href="#amapa">Amapá em Brasília</a></li><li><a href="#cultura">Cultura</a></li></ul></div>
     <div><h4>Institucional</h4><ul><li><a href="#sobre">Sobre</a></li><li><a href="#sobre">Linha editorial</a></li><li><a href="#sobre">Correções</a></li><li><a href="#sobre">Privacidade</a></li></ul></div>
     <div><h4>Acompanhe</h4><ul><li><a href="#apoie">Apoie o Marco Zero</a></li><li><a data-indicar target="_blank" rel="noopener">Indique para um amigo</a></li><li><a href="#contato">Contato</a></li><li class="fredes"><span class="redes" data-redes></span></li><li><a href="#newsletter">Newsletter de sexta</a></li></ul></div>
-    <div class="legal">© 2026 Marco Zero · <a href="https://marcozeronews.com.br" style="color:inherit">marcozeronews.com.br</a> · Fontes: Câmara dos Deputados, Senado Federal, STF, STJ, Diário Oficial da União e Agência Brasil · <a href="#contato" style="color:inherit">Contato</a> · <a href="#sobre-privacidade" style="color:inherit">Privacidade</a></div>
+    <div class="legal">© <span id="ano">2026</span> Marco Zero · <a href="https://marcozeronews.com.br" style="color:inherit">marcozeronews.com.br</a> · Fontes: Câmara dos Deputados, Senado Federal, STF, STJ, Diário Oficial da União e Agência Brasil · <a href="#contato" style="color:inherit">Contato</a> · <a href="#sobre-privacidade" style="color:inherit">Privacidade</a></div>
   </div>
 </footer>
 
@@ -1171,10 +1168,15 @@ function pausa(){
   if(h)$('homePausa').innerHTML=`<div class="homeart ${ART[h.tipo]||''}">${ico(h.tipo,84)}</div><span class="sel" style="color:var(--pl);align-self:start">Dica cultural · ${esc(h.tipo)}</span><h3>${esc(h.titulo)}</h3><div class="muted">${esc(h.autor)}</div><p style="margin:0">${esc(h.texto)}</p><div class="more" style="display:flex;gap:10px;flex-wrap:wrap"><a class="btn" href="${esc(h.link)}" target="_blank" rel="noopener">${esc(h.link_nome||'Abrir')}</a><a class="btn" href="#cultura">Todas as dicas</a></div>`;
 }
 const VIEWS=['inicio','compartilhar','justica','newsletter','amapa','cultura','apoie','sobre','contato'];
+// STF e STJ saem do menu e da página inicial durante o recesso e voltam sozinhos nesta data. A página continua no ar para quem tem o link
+const VOLTA_JUSTICA='2027-02-01';
+if(HOJE<VOLTA_JUSTICA)document.querySelectorAll('.menu a[href="#justica"],.tile[href="#justica"],footer li:has(>a[href="#justica"])').forEach(e=>e.remove());
+$('ano').textContent=HOJE.slice(0,4);
+const TITULOS={inicio:document.title,compartilhar:'Para compartilhar',justica:'STF e STJ',amapa:'Amapá em Brasília',cultura:'Cultura',newsletter:'Newsletter de sexta',apoie:'Apoie',sobre:'Sobre',contato:'Contato'};
 function route(){
   let h=location.hash.slice(1);if(h.startsWith('sobre-'))h='sobre';
   const v=VIEWS.includes(h)?h:'inicio';
-  document.body.dataset.v=v;document.querySelectorAll('[data-view]').forEach(el=>el.hidden=el.dataset.view!==v);
+  document.body.dataset.v=v;document.title=v==='inicio'?TITULOS.inicio:(TITULOS[v]||v)+' · Marco Zero News';document.querySelectorAll('[data-view]').forEach(el=>el.hidden=el.dataset.view!==v);
   document.querySelectorAll('.menu a').forEach(a=>{if(a.getAttribute('href')==='#'+v){a.setAttribute('aria-current','page');const m=a.parentElement;m.scrollTo({left:a.offsetLeft-m.clientWidth/2+a.clientWidth/2,behavior:'smooth'})}else a.removeAttribute('aria-current')});
   const anchor=location.hash.slice(1);
   if(anchor.startsWith('sobre-')){const t=document.getElementById(anchor);if(t)t.scrollIntoView()}else window.scrollTo(0,0);
