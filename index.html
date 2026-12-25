@@ -147,6 +147,8 @@ a{color:inherit}button,input{font:inherit}
 .alerta .tit{grid-row:1/3}.alerta .acts{display:flex;gap:8px;grid-row:1/3}
 .alerta .btn{border-color:transparent;background:#121614;color:#fff;box-shadow:none}.alerta .btn.wa{background:#fff;color:#121614}
 @media(max-width:760px){.alerta .wrap{grid-template-columns:auto minmax(0,1fr);gap:10px 14px}.alerta .cap{align-self:stretch}.alerta .tit{grid-row:1;align-self:end}.alerta .acts{grid-row:2;grid-column:2;align-self:start}}
+.alerta .wrap.sem{grid-template-columns:minmax(0,1fr) auto}
+@media(max-width:760px){.alerta .wrap.sem{grid-template-columns:minmax(0,1fr)}.alerta .sem .acts{grid-column:1}}
 </style>
 <section class="alerta band" id="alerta" hidden aria-label="Ponto de atenção"></section>
 
@@ -1133,7 +1135,7 @@ function alerta(a){
   const u=pilUrl(p,f.data),q=p.perguntas||[];
   const t=`*${a.rotulo.toUpperCase()}* · ${a.titulo}\n${a.texto}\n${u}\n\n${q.map(([x,y])=>`*${x}*\n${y}`).join('\n\n')}${a.video?'\n\nAssista: '+base()+'?v='+a.video.id:''}\n\nFontes: ${a.fontes.map(x=>x[0]).join(' e ')}`;
   const v=a.video;
-  el.innerHTML=`<div class="wrap">${v?`<button class="cap" type="button" aria-label="Assistir ao vídeo: ${esc(a.titulo)}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3v18l16-9Z"/></svg>${esc(v.duracao)}</button>`:''}<div class="tit"><div class="rot">${esc(a.rotulo)}</div><h2>${esc(a.titulo)}</h2></div><div class="acts"><a class="btn" href="${esc(u)}">Tire suas dúvidas</a><a class="btn wa" href="${esc(wa(t))}" target="_blank" rel="noopener" aria-label="Enviar o aviso no WhatsApp"><svg width="15" height="15"><use href="#i-zap"/></svg>Enviar</a></div></div>`;
+  el.innerHTML=`<div class="wrap${v?'':' sem'}">${v?`<button class="cap" type="button" aria-label="Assistir ao vídeo: ${esc(a.titulo)}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3v18l16-9Z"/></svg>${esc(v.duracao)}</button>`:''}<div class="tit"><div class="rot">${esc(a.rotulo)}</div><h2>${esc(a.titulo)}</h2></div><div class="acts"><a class="btn" href="${esc(u)}">Tire suas dúvidas</a><a class="btn wa" href="${esc(wa(t))}" target="_blank" rel="noopener" aria-label="Enviar o aviso no WhatsApp"><svg width="15" height="15"><use href="#i-zap"/></svg>Enviar</a></div></div>`;
   const cb=el.querySelector('.cap');if(cb)cb.onclick=()=>window.mzVideo?window.mzVideo(v.arquivo,v.capa,true):location.assign(v.arquivo);
   el.hidden=false}
 let modoGrupo=null;
