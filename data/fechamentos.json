@@ -706,12 +706,7 @@
         "perguntas_fonte": [
           "Ministério da Saúde",
           "https://www.gov.br/saude/pt-br/assuntos/saude-de-a-a-z/m/mpox"
-        ],
-        "video": {
-          "id": "mpox",
-          "arquivo": "video/mpox.mp4",
-          "capa": "video/mpox.jpg"
-        }
+        ]
       }
     ],
     "manha": [

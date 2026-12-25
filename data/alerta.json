@@ -18,11 +18,5 @@
       "Agência Brasil",
       "https://agenciabrasil.ebc.com.br/saude/noticia/2026-12/brasil-com-3379-casos-de--mpox-em-2026-brasil-reforca-importancia-vacinacao"
     ]
-  ],
-  "video": {
-    "id": "mpox",
-    "arquivo": "video/mpox.mp4",
-    "capa": "video/mpox.jpg",
-    "duracao": "1min28"
-  }
+  ]
 }
