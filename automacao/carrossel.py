@@ -373,6 +373,26 @@ def cartao_dia(f: dict, cfg: dict) -> Image.Image:
     return im
 
 
+def cartao_video(v: dict, cfg: dict) -> Image.Image:
+    """Imagem que aparece quando alguém manda o link de um vídeo: a capa à esquerda e o título à direita."""
+    im = Image.new("RGB", (OW, OH), "#0f4a38")
+    d = ImageDraw.Draw(im)
+    cp = Image.open(RAIZ / v["capa"]).convert("RGB")
+    larg = 480  # a capa em pé entra larga, cortada em cima e embaixo, onde só há margem
+    cp = cp.resize((larg, round(cp.height * larg / cp.width)), Image.LANCZOS)
+    y0 = min(35, max(0, cp.height - OH))
+    im.paste(cp.crop((0, y0, larg, y0 + OH)), (0, 0))
+    d.rectangle((larg, 0, larg + 8, OH), fill=SOL)
+    x = larg + 56
+    d.ellipse((x, 56, x + 104, 160), fill=SOL)
+    d.polygon([(x + 40, 80), (x + 40, 136), (x + 82, 108)], fill=TINTA)
+    d.text((x + 128, 86), "Assista ao vídeo", font=fonte("semi", 36), fill="#ffffff")
+    ft, linhas, lh = caber(v["titulo"], "black", 68, 40, OW - x - 48, 330, 1.08)
+    escrever(d, (x, 198), linhas, ft, lh, "#ffffff")
+    d.text((x, OH - 74), host(cfg), font=fonte("semi", 30), fill=SOL)
+    return im
+
+
 def gerar(f: dict, cfg: dict | None = None, raiz: Path = RAIZ) -> int:
     """Gera as imagens do dia `f` e devolve quantas foram feitas."""
     cfg = cfg or {}

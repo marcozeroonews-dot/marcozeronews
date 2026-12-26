@@ -33,6 +33,7 @@ from __future__ import annotations
 
 import argparse
 import datetime as dt
+import hashlib
 import html
 import json
 import time
@@ -846,6 +847,44 @@ def imagens_do_link(todos: list[dict], cfg: dict) -> None:
         aviso(f"imagens do link não geradas ({e})")
 
 
+def paginas_video(cfg: dict) -> list[str]:
+    """Uma página por vídeo de data/videos.json (v/<id>.html), com a capa do vídeo na imagem do link."""
+    e, q, base, raiz = html.escape, urllib.parse.quote, base_url(cfg), SITE_DATA.parent
+    arq = SITE_DATA / "videos.json"
+    videos = json.loads(arq.read_text(encoding="utf-8")) if arq.exists() else []
+    pasta = raiz / "v"
+    pasta.mkdir(exist_ok=True)
+    urls = []
+    for v in videos:
+        og_img = f"{base}og-image.png{V_OG}"
+        try:
+            import carrossel
+            img = raiz / "og" / f"video-{v['id']}.jpg"
+            carrossel.cartao_video(v, cfg).save(img, quality=88)
+            # o código no fim muda quando a capa muda, para o WhatsApp buscar de novo
+            og_img = f"{base}og/{img.name}?v={hashlib.md5(img.read_bytes()).hexdigest()[:8]}"
+        except Exception as x:  # noqa: BLE001  sem a imagem, vale a imagem geral do site
+            aviso(f"imagem do vídeo {v['id']} não gerada ({x})")
+        url = f"{base}v/{v['id']}.html"
+        txt = f"*{v['titulo']}*\n{v['texto']}\n\nAssista: {url}"
+        topo = (f'<div class="pil"><span class="sel" style="color:var(--acc)">Vídeo</span> <span class="src">{e(data_longa(dt.date.fromisoformat(v["data"])).capitalize())}</span>'
+                f'<h1>{e(v["titulo"])}</h1></div>')
+        corpo = (f'<video class="vp" src="../{e(v["arquivo"])}" poster="../{e(v["capa"])}" controls playsinline preload="none"></video>'
+                 f'<div class="pil"><p class="tx">{e(v["texto"])}</p><p class="src">Vídeo de {e(v["duracao"])}, com legenda.</p>'
+                 f'<p class="acts"><a class="wa" href="https://wa.me/?text={q(txt)}">Enviar no WhatsApp</a>'
+                 f'<a href="../{e(v["arquivo"])}" download="Marco-Zero-{e(v["id"])}.mp4">Baixar vídeo</a></p></div>')
+        (pasta / f"{v['id']}.html").write_text(
+            moldura(f"{v['titulo']} · Marco Zero News", v["texto"], url, og_img, topo, corpo,
+                    '<a href="../index.html">Ver as notícias de hoje</a>', cfg), encoding="utf-8")
+        urls.append(url)
+    for velho in pasta.glob("*.html"):  # vídeo retirado do site: o link antigo leva para a página inicial
+        if velho.stem not in {v["id"] for v in videos}:
+            velho.write_text('<!DOCTYPE html><html lang="pt-BR"><meta charset="utf-8"><meta name="robots" content="noindex">'
+                             '<meta http-equiv="refresh" content="0;url=../index.html"><title>Marco Zero News</title><a href="../index.html">Página inicial</a></html>', encoding="utf-8")
+            (raiz / "og" / f"video-{velho.stem}.jpg").unlink(missing_ok=True)
+    return urls
+
+
 def cmd_paginas(_a=None) -> None:
     cfg = config()
     todos = json.loads((SITE_DATA / "fechamentos.json").read_text(encoding="utf-8"))
@@ -854,6 +893,7 @@ def cmd_paginas(_a=None) -> None:
     pasta.mkdir(exist_ok=True)
     por_data = {f["data"]: f for f in todos}
     imagens_do_link(todos, cfg)
+    url_videos = paginas_video(cfg)
     pp = SITE_DATA.parent / "pilula"
     pp.mkdir(exist_ok=True)
     atuais = set()
@@ -879,7 +919,7 @@ def cmd_paginas(_a=None) -> None:
             (pc / f"{ed['data']}-{slug(ed['titulo'])}.html").write_text(pagina_coluna(col, ed, cfg), encoding="utf-8")
     base = base_url(cfg)
     if base:
-        urls = [f"{base}"] + [f"{base}coluna/{x['data']}-{slug(x['titulo'])}.html" for x in (col or {}).get("edicoes", [])]
+        urls = [f"{base}"] + url_videos + [f"{base}coluna/{x['data']}-{slug(x['titulo'])}.html" for x in (col or {}).get("edicoes", [])]
         for d in reversed(datas):
             urls += [f"{base}dia/{d}.html"] + [f"{base}pilula/{id_pilula(por_data[d], p)}.html" for p in por_data[d]["pilulas"]]
         xml = "".join(f"<url><loc>{html.escape(u)}</loc></url>" for u in urls)

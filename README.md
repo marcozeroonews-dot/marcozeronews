@@ -231,6 +231,10 @@ Quando a notícia desmente um boato, a pílula em `data/fechamentos.json` leva `
 A página inicial mostra o primeiro item de `data/videos.json`. Para trocar, ponha o vídeo
 (.mp4) e a capa (.jpg, 540×960) na pasta `video/` e acrescente um item no começo da lista.
 O link `/?v=id-do-video` abre o site com aquele vídeo pronto para tocar.
+Cada vídeo da lista ganha a página `v/id-do-video.html`, que é o link dos botões de WhatsApp. A imagem
+desse link mostra a capa do vídeo. O robô gera a página sozinho quando `data/videos.json` ou a pasta
+`video/` muda (`videos.yml`). À mão: `cd automacao && python fechamento.py paginas`.
+Se o vídeo sai da lista, o link dele passa a levar para a página inicial.
 
 ---
 
