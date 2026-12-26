@@ -1,0 +1,37 @@
+{
+  "data": "2026-12-28",
+  "edicao": {
+    "rotulo": "Especial Amapá",
+    "titulo": "O Amapá em Brasília em 2026"
+  },
+  "pilulas": [
+    {
+      "selo": "Amapá",
+      "titulo": "O que o Amapá levou de Brasília em 2026",
+      "texto": "Uma universidade federal em Oiapoque, aprovada pelo Senado em setembro. Três descobertas de petróleo no poço Morpho, na Margem Equatorial. E reajuste de 24,32% para PMs e bombeiros do ex-território.",
+      "fonte_nome": "Agência Senado",
+      "fonte_url": "https://www12.senado.leg.br/noticias/materias/2026/09/03/senado-aprova-criacao-da-universidade-federal-da-fronteira-norte-no-amapa"
+    },
+    {
+      "selo": "Câmara",
+      "titulo": "PEC dos ex-territórios avançou, mas ainda espera",
+      "texto": "A CCJ da Câmara aprovou em setembro a PEC 47/2023, que amplia o direito de servidores dos ex-territórios passarem para o quadro da União. Falta a comissão especial e duas votações no plenário, com pelo menos 308 votos cada.",
+      "fonte_nome": "Folha BV",
+      "fonte_url": "https://www.folhabv.com.br/politica/ccj-aprova-pec-47-que-estende-enquadramento-a-servidores-que-trabalharam-nos-ex-territorios-ate-1998/"
+    },
+    {
+      "selo": "Amapá",
+      "titulo": "Governador eleito ainda depende do TSE",
+      "texto": "Dr. Furlan foi diplomado em 11/12, mas o TSE ainda não terminou de julgar o recurso contra o registro da candidatura dele. Não há data para a decisão. A posse está marcada para 6 de janeiro.",
+      "fonte_nome": "TV Sim Brasil",
+      "fonte_url": "https://tvsimbrasil.com.br/brasil/eleicoes-2026/noticia/2026/12/18/diplomacao-2026-termina-furlan-dallagnol-seguem-tse"
+    },
+    {
+      "selo": "Planalto",
+      "titulo": "Adicional de fronteira: aumento vetado",
+      "texto": "A Lei 15.563 ampliou as carreiras que recebem o adicional, mas Lula vetou a alta de R$ 91 para R$ 191 por dia aprovada pelo Congresso. O veto ainda pode ser derrubado, sem data marcada.",
+      "fonte_nome": "A Crítica",
+      "fonte_url": "https://acritica.net/noticias/lula-veta-reajuste-e-adicional-de-fronteira-fica-em-r-91-por-dia/"
+    }
+  ]
+}
