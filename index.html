@@ -1078,7 +1078,7 @@ const horaBelem=()=>+new Date().toLocaleString('en-US',{timeZone:'America/Belem'
 const ehNoite=()=>{const x=horaBelem();return x>=18||x<5};
 const SAUDA={dia:{t:'Bom dia, grupo!',e:'☀️☕',p:'Passa o café que as notícias já chegaram. São só 3, rapidinho.'},
   noite:{t:'Boa noite, grupo!',e:'🌙',p:'Antes de dormir, 3 notícias pra você não ficar por fora.'}};
-const sauda=f=>{const s=SAUDA[ehNoite()?'noite':'dia'],e=f&&f.edicao;return e&&e.papo?{...s,p:e.papo}:s};
+const sauda=f=>{const s=SAUDA[ehNoite()?'noite':'dia'],e=f&&(f.papo||f.edicao&&f.edicao.papo);return e?{...s,p:e}:s};
 const agTit=f=>{const a=isoD(diaManha(f)),h=dt(HOJE);h.setDate(h.getDate()+1);return a===isoD(h)?'Amanhã em Brasília':'Hoje em Brasília'};
 const diaGrupo=f=>{const a=isoD(diaManha(f));return a>HOJE?HOJE:ehNoite()?HOJE:a};
 const manhaText=f=>{const ag=f.agenda||[],s=sauda(f);
@@ -1093,7 +1093,7 @@ function hoje(f){
     <div class="acts"><a class="btn sun" href="${esc(dia)}">Ver a edição completa</a><a class="btn wa" href="${esc(wa(whole(f)))}" target="_blank" rel="noopener">Enviar no WhatsApp</a></div>`;return}
   const p=f.pilulas[0];if(!p){el.innerHTML='';return}el.className='hoje'+(p.foto?' cft':'');
   el.innerHTML=`<div class="tag"><span>Hoje no Marco Zero News</span>${f.data===HOJE?'<span class="novo">Novo</span>':''}</div>
-  ${p.foto?`<figure class="ft"><img src="${esc(p.foto.arquivo)}" alt="${esc(p.foto.alt)}" loading="eager"><figcaption>Foto: ${esc(p.foto.autor===p.foto.veiculo?p.foto.autor:p.foto.autor+'/'+p.foto.veiculo)}</figcaption></figure>`:''}
+  ${p.foto?`<figure class="ft"><img src="${esc(p.foto.arquivo)}" alt="${esc(p.foto.alt)}" loading="eager"><figcaption>${esc(p.foto.rotulo||'Foto')}: ${esc(p.foto.autor===p.foto.veiculo?p.foto.autor:p.foto.autor+'/'+p.foto.veiculo)}</figcaption></figure>`:''}
   <div><span class="sel" style="color:${color(p.selo)}">${esc(p.selo)}</span></div>
   <h2><a href="${esc(pilUrl(p,f.data))}">${esc(p.titulo)}</a></h2><p class="t">${esc(p.texto)}</p>
   <div class="acts"><a class="btn sun" href="${esc(pilUrl(p,f.data))}">Ler</a><a class="btn wa" href="${esc(wa(one(p,f.data)))}" target="_blank" rel="noopener">Enviar no WhatsApp</a></div>
@@ -1169,7 +1169,7 @@ function home(){
   $('heroDate').textContent=((f.edicao&&f.edicao.titulo)||'Pílulas do dia')+' · '+longDate(f.data);
   $('heroWa').href=wa(whole(f));$('mbWa').href=wa(whole(f));store.hero=whole(f);
   recado(f);hoje(f);assuntos();amapa();$('promoHome').innerHTML=promo();
-  $('lastDate').textContent=longDate(f.data)+' · '+f.pilulas.length+' pílulas';
+  $('lastDate').textContent=longDate(f.data)+' · '+f.pilulas.length+(f.pilulas.length===1?' pílula':' pílulas');
   ultimas();
   const b=F.find(x=>x.bancada);
   if(b){$('homeMat').textContent=`${b.bancada.materia}. ${b.bancada.resultado} na ${shortDate(b.data).toLowerCase()}.`;$('homeVotes').innerHTML=votesHTML(b.bancada);

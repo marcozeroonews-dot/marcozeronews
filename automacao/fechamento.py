@@ -507,7 +507,7 @@ def texto_manha(f: dict, cfg: dict) -> str:
         hoje = "\n\n*Hoje em Brasília*\n" + "\n".join(f"• {(x.get('hora') + ' · ') if x.get('hora') else ''}{x['texto']}" for x in ag)
     elif nota:
         hoje = f"\n\n*Hoje em Brasília*\n{nota}"
-    return (f"*Bom dia, grupo!* ☀️☕\nPassa o café que as notícias já chegaram. São só 3, rapidinho.\n_Marco Zero News · {dia}, {d.strftime('%d/%m')}_\n\n"
+    return (f"*Bom dia, grupo!* ☀️☕\n{f.get("papo") or "Passa o café que as notícias já chegaram. São só 3, rapidinho."}\n_Marco Zero News · {dia}, {d.strftime('%d/%m')}_\n\n"
             + "\n\n".join(itens) + hoje + link)
 
 
@@ -644,7 +644,7 @@ def foto_html(p: dict) -> str:
     cred = e(credito(x))
     if x.get("url"):
         cred = f'<a href="{e(x["url"])}" rel="noopener">{cred}</a>'
-    return f'<figure class="ft"><img src="../{e(x["arquivo"])}" alt="{e(x["alt"])}"><figcaption>Foto: {cred}</figcaption></figure>'
+    return f'<figure class="ft"><img src="../{e(x["arquivo"])}" alt="{e(x["alt"])}"><figcaption>{e(x.get("rotulo") or "Foto")}: {cred}</figcaption></figure>'
 
 
 def reproducao_html(p: dict) -> str:
