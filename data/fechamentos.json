@@ -1,5 +1,28 @@
 [
   {
+    "data": "2026-12-26",
+    "papo": "Hoje tem dica de filme pro fim de semana.",
+    "pilulas": [
+      {
+        "selo": "Cultura",
+        "titulo": "Dica de filme: Noites Alienígenas",
+        "texto": "O filme mostra o impacto da chegada do crime organizado às cidades da Amazônia na vida de três amigos de infância. Rodado em Rio Branco, no Acre, venceu o Festival de Gramado em 2022, com menção honrosa para Adanilo. Está no Globoplay. Drama, 1h31, 16 anos.",
+        "fonte_nome": "AdoroCinema",
+        "fonte_url": "https://www.adorocinema.com/filmes/filme-306309/",
+        "foto": {
+          "arquivo": "fotos/dica-de-filme.jpg",
+          "alt": "Ilustração: Tomzinho e o gato Tucuju, de costas no sofá, diante de uma tela com o título Dica de filme",
+          "autor": "Marco Zero News",
+          "veiculo": "Marco Zero News",
+          "rotulo": "Ilustração",
+          "autorizacao": "ilustração própria"
+        }
+      }
+    ],
+    "de_manha": true,
+    "carrossel": 3
+  },
+  {
     "data": "2026-12-24",
     "edicao": {
       "rotulo": "Edição de Natal",
