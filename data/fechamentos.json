@@ -1,8 +1,16 @@
 [
   {
     "data": "2026-12-26",
-    "papo": "Hoje tem dica de filme pro fim de semana.",
+    "papo": "Hoje tem notícia urgente e dica de filme.",
     "pilulas": [
+      {
+        "selo": "Planalto",
+        "urgente": "2026-12-26T21:26:00-03:00",
+        "titulo": "Advogado é preso suspeito de incitar atentado contra Lula",
+        "texto": "A prisão foi neste sábado (26), em Minas Gerais. A Polícia Federal investiga um vídeo em que ele incentiva violência contra o presidente na posse, em 5 de janeiro. As reportagens consultadas não trazem a versão da defesa. A investigação continua.",
+        "fonte_nome": "SBT News",
+        "fonte_url": "https://sbtnews.sbt.com.br/noticia/politica/pf-prende-advogado-investigado-por-incitar-atentado-contra-lula"
+      },
       {
         "selo": "Cultura",
         "titulo": "Dica de filme: Noites Alienígenas",
@@ -20,7 +28,7 @@
       }
     ],
     "de_manha": true,
-    "carrossel": 3
+    "carrossel": 4
   },
   {
     "data": "2026-12-24",

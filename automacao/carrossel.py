@@ -347,6 +347,12 @@ def cartao_pilula(p: dict, cfg: dict) -> Image.Image:
     w = largura(selo, fs) + 44
     d.rounded_rectangle((64, 146, 64 + w, 202), radius=28, fill=SELO_CLARO.get(p["selo"], SOL))
     d.text((86, 154), selo, font=fs, fill=TINTA)
+    if p.get("urgente"):  # com data e hora, para a imagem não enganar quem abrir depois
+        u = p["urgente"]
+        t = f"URGENTE · {u[8:10]}/{u[5:7]}, {u[11:16].replace(':', 'h')}"
+        x = 64 + w + 16
+        d.rounded_rectangle((x, 146, x + largura(t, fs) + 44, 202), radius=28, fill="#ffffff")
+        d.text((x + 22, 154), t, font=fs, fill="#b3001b")
     ft, linhas, lh = caber(p["titulo"], "black", 88, 48, OW - 128, 296, 1.06)
     escrever(d, (64, 224), linhas, ft, lh, "#ffffff")
     return im

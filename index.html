@@ -41,6 +41,7 @@ a{color:inherit}button,input{font:inherit}
 .wrap{max-width:1240px;margin:0 auto}
 :focus-visible{outline:3px solid var(--sun);outline-offset:2px}
 .sel{display:inline-block;font-size:13px;font-weight:600;padding:2px 9px;border-radius:999px;border:1.5px solid currentColor;white-space:nowrap}
+.ur{display:inline-flex;align-items:center;gap:7px;font-size:13px;font-weight:700;padding:3px 11px;border-radius:999px;background:#c8102e;color:#fff;white-space:nowrap;vertical-align:middle}.ur::before{content:"";width:8px;height:8px;border-radius:50%;background:#fff;animation:ur 1.2s ease-in-out infinite}.ur[hidden]{display:none}@keyframes ur{50%{opacity:.25}}@media(prefers-reduced-motion:reduce){.ur::before{animation:none}}
 .bt{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:700;padding:3px 11px;border-radius:999px;background:#121614;color:#ffd23f;white-space:nowrap;vertical-align:middle}.pill>div:first-child{display:flex;flex-wrap:wrap;gap:6px;align-items:flex-start;align-content:flex-start}
 .btn{min-height:40px;display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:0 16px;border-radius:999px;font-weight:600;font-size:13px;letter-spacing:.01em;text-decoration:none;cursor:pointer;border:1px solid var(--line);background:transparent;color:var(--ink);transition:transform .15s,box-shadow .15s,background .15s}
 .btn:hover{transform:translateY(-1px);box-shadow:0 6px 16px rgba(0,0,0,.12)}
@@ -1031,7 +1032,11 @@ const longDate=s=>{const d=dt(s);return `${DIAS[d.getDay()]}, ${d.getDate()} de 
 const shortDate=s=>{const d=dt(s);return `${DIAS[d.getDay()].replace('-feira','')}, ${String(d.getDate()).padStart(2,'0')}/${String(d.getMonth()+1).padStart(2,'0')}`};
 const color=s=>`var(--${SELO[s]||'pl'})`;
 const corpoP=p=>p.lista?p.lista.map(([a,b])=>`• ${a}: ${b}`).join('\n'):p.texto;
-const one=(p,d)=>`*${p.selo.toUpperCase()}* · ${p.titulo}\n${corpoP(p)}\n${d?pilUrl(p,d)+'\n':''}Fonte: ${p.fonte_url}`;
+// selo "Urgente": campo "urgente" da pílula, com data e hora. Some sozinho 12 horas depois
+const urg=p=>!!p.urgente&&Date.now()-new Date(p.urgente)<432e5;
+const urgH=p=>p.urgente.slice(11,16).replace(':','h');
+const SELO_URG=p=>urg(p)?`<span class="ur">Urgente · ${urgH(p)}</span>`:'';
+const one=(p,d)=>`*${urg(p)?'URGENTE · ':''}${p.selo.toUpperCase()}* · ${p.titulo}\n${corpoP(p)}\n${d?pilUrl(p,d)+'\n':''}Fonte: ${p.fonte_url}`;
 // mesma regra da função slug() em automacao/fechamento.py: se mudar uma, mude a outra
 const sem=t=>String(t).toLowerCase().normalize('NFD').replace(/\p{M}/gu,'');
 const slug=t=>sem(t).replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,'').slice(0,70).replace(/-+$/,'');
@@ -1051,7 +1056,7 @@ const PILL={};
 // selo da patinha do Tucuju: aparece quando a pílula tem "boato": true
 const SELO_BOATO='<span class="bt" title="Checado pelo Marco Zero News"><svg viewBox="0 0 120 112" width="15" height="14" aria-hidden="true"><g fill="currentColor"><path d="M60 50C84 50 102 76 98 93C94 108 75 101 60 101C45 101 26 108 22 93C18 76 36 50 60 50Z"/><ellipse cx="17" cy="50" rx="12" ry="17" transform="rotate(-24 17 50)"/><ellipse cx="44" cy="24" rx="13" ry="19" transform="rotate(-8 44 24)"/><ellipse cx="76" cy="24" rx="13" ry="19" transform="rotate(8 76 24)"/><ellipse cx="103" cy="50" rx="12" ry="17" transform="rotate(24 103 50)"/></g></svg>É boato</span>';
 function pillHTML(p,key,data,showDate){store[key]=one(p,data);PILL[key]={p,data};return `<div class="pill">
-  <div><span class="sel" style="color:${color(p.selo)}">${esc(p.selo)}</span>${p.boato?SELO_BOATO:''}${data===HOJE?'<span class="novo">Novo</span>':''}</div>
+  <div><span class="sel" style="color:${color(p.selo)}">${esc(p.selo)}</span>${SELO_URG(p)}${p.boato?SELO_BOATO:''}${data===HOJE&&!urg(p)?'<span class="novo">Novo</span>':''}</div>
   <div><h3><a class="plink" href="${esc(pilUrl(p,data))}">${esc(p.titulo)}</a></h3>${p.lista?`<ul class="nomes">${p.lista.map(([a,b])=>`<li><b>${esc(a)}</b> ${esc(b)}</li>`).join('')}</ul>`:`<p>${esc(p.texto)}</p>`}${showDate&&p.simples?`<details class="simp"><summary>Notícia simplificada</summary><p>${esc(p.simples)}</p></details>`:''}<div class="src">${showDate?esc(shortDate(data))+' · ':''}Fonte: <a href="${esc(p.fonte_url)}" target="_blank" rel="noopener">${esc(p.fonte_nome)}</a></div></div>
   <div class="mini"><a class="wa" href="${esc(wa(one(p,data)))}" target="_blank" rel="noopener" aria-label="Enviar esta pílula no WhatsApp"><svg width="15" height="15"><use href="#i-zap"/></svg>WhatsApp</a><button class="st" type="button" data-status="${key}" aria-label="Criar imagem para o Status"><span class="dot"></span>Status</button><details class="mais"><summary aria-label="Mais opções para compartilhar" title="Mais opções"><svg width="18" height="18" viewBox="0 0 24 24"><circle cx="5" cy="12" r="2" fill="currentColor"/><circle cx="12" cy="12" r="2" fill="currentColor"/><circle cx="19" cy="12" r="2" fill="currentColor"/></svg></summary><div class="menu"><button type="button" data-insta="${key}"><span class="ic ig"><svg><use href="#i-ig"/></svg></span>Instagram</button><a href="${esc(xUrl(p,data))}" target="_blank" rel="noopener"><span class="ic xx"><svg><use href="#i-x"/></svg></span>X</a><a href="${esc(bsUrl(p,data))}" target="_blank" rel="noopener"><span class="ic bs"><svg><use href="#i-bsky"/></svg></span>Bluesky</a><button type="button" data-copy="${key}"><span class="ic cp"><svg><use href="#i-copia"/></svg></span>Copiar texto</button></div></details></div></div>`}
 let BANC=null;
@@ -1094,7 +1099,7 @@ function hoje(f){
   const p=f.pilulas[0];if(!p){el.innerHTML='';return}el.className='hoje'+(p.foto?' cft':'');
   el.innerHTML=`<div class="tag"><span>Hoje no Marco Zero News</span>${f.data===HOJE?'<span class="novo">Novo</span>':''}</div>
   ${p.foto?`<figure class="ft"><img src="${esc(p.foto.arquivo)}" alt="${esc(p.foto.alt)}" loading="eager"><figcaption>${esc(p.foto.rotulo||'Foto')}: ${esc(p.foto.autor===p.foto.veiculo?p.foto.autor:p.foto.autor+'/'+p.foto.veiculo)}</figcaption></figure>`:''}
-  <div><span class="sel" style="color:${color(p.selo)}">${esc(p.selo)}</span></div>
+  <div><span class="sel" style="color:${color(p.selo)}">${esc(p.selo)}</span> ${SELO_URG(p)}</div>
   <h2><a href="${esc(pilUrl(p,f.data))}">${esc(p.titulo)}</a></h2><p class="t">${esc(p.texto)}</p>
   <div class="acts"><a class="btn sun" href="${esc(pilUrl(p,f.data))}">Ler</a><a class="btn wa" href="${esc(wa(one(p,f.data)))}" target="_blank" rel="noopener">Enviar no WhatsApp</a></div>
   ${f.pilulas.length>1?`<ul>${f.pilulas.slice(1,3).map(q=>`<li><a href="${esc(pilUrl(q,f.data))}"><span class="sel" style="color:${color(q.selo)}">${esc(q.selo)}</span><b>${esc(q.titulo)}</b></a></li>`).join('')}</ul>`:''}`;
@@ -1346,8 +1351,8 @@ async function makeCard(p,data,fm){
   x.fillStyle='rgba(255,255,255,.75)';x.font='500 34px Inter, Arial, sans-serif';x.fillText(longDate(data),M,top+72);
   const ly=top+120;x.fillStyle='rgba(255,255,255,.25)';x.fillRect(M,ly,W-2*M,3);
   let y=ly+(fmt==='status'?170:110);
-  x.font='700 36px Inter, Arial, sans-serif';const sw=x.measureText(p.selo.toUpperCase()).width+56;
-  x.fillStyle=CORES[p.selo]||'#ffd45c';x.beginPath();x.roundRect(M,y-48,sw,68,34);x.fill();x.fillStyle='#0d3b36';x.fillText(p.selo.toUpperCase(),M+28,y);
+  x.font='700 36px Inter, Arial, sans-serif';const sl=(urg(p)?'URGENTE · ':'')+p.selo.toUpperCase(),sw=x.measureText(sl).width+56;
+  x.fillStyle=CORES[p.selo]||'#ffd45c';x.beginPath();x.roundRect(M,y-48,sw,68,34);x.fill();x.fillStyle='#0d3b36';x.fillText(sl,M+28,y);
   y+=60;
   const foot=fmt==='status'?440:170;let ts=fmt==='status'?92:74,bs=fmt==='status'?46:38,T,B;
   for(let i=0;i<8;i++){x.font=`800 ${ts}px Archivo, Arial, sans-serif`;T=wrap(x,p.titulo,W-2*M);x.font=`500 ${bs}px Inter, Arial, sans-serif`;B=wrap(x,p.texto,W-2*M);

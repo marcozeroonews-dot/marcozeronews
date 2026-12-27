@@ -226,6 +226,10 @@ Status e os Stories) com **3 notícias** e a caixa **Hoje em Brasília**.
 
 Quando a notícia desmente um boato, a pílula em `data/fechamentos.json` leva `"boato": true`. O site mostra o selo preto e amarelo "É boato", com a patinha do Tucuju, ao lado do assunto. O título diz a verdade, nunca repete o boato, e a fonte precisa ser oficial ou citar quem desmentiu. Não usar em notícia triste.
 
+## Selo Urgente
+
+A pílula com `"urgente": "2026-12-26T21:30:00-03:00"` (hora da publicação) ganha o selo vermelho "Urgente", com a hora, no site e no texto do WhatsApp. O selo some sozinho 12 horas depois.
+
 ## Vídeo do dia
 
 A página inicial mostra o primeiro item de `data/videos.json`. Para trocar, ponha o vídeo
