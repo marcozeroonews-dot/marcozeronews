@@ -1,5 +1,42 @@
 [
   {
+    "data": "2026-12-27",
+    "papo": "Hoje tem brasileiros de volta para casa e novidade na política do Amapá.",
+    "pilulas": [
+      {
+        "selo": "Planalto",
+        "titulo": "Seis brasileiros presos na Rússia voltam para casa",
+        "texto": "A atleta Letícia Villar, do futebol de areia, e outros cinco brasileiros chegaram a Brasília neste domingo (27), após negociação do Itamaraty. O Brasil também extraditou o russo Sergey Cherkasov. O governo não confirmou que tenha sido uma troca de presos.",
+        "fonte_nome": "Agência Brasil",
+        "fonte_url": "https://agenciabrasil.ebc.com.br/radioagencia-nacional/geral/audio/2026-12/atleta-brasileira-que-estava-presa-na-russia-retorna-ao-brasil",
+        "foto": {
+          "arquivo": "fotos/brasileiros-russia.jpg",
+          "alt": "Ilustração: avião chega a Brasília ao pôr do sol, com o Congresso Nacional ao fundo",
+          "autor": "Marco Zero News",
+          "veiculo": "Marco Zero News",
+          "rotulo": "Ilustração",
+          "autorizacao": "ilustração própria"
+        }
+      },
+      {
+        "selo": "Amapá",
+        "titulo": "PT decide participar do governo Furlan",
+        "texto": "O diretório estadual aprovou a entrada na quarta (23), por 27 votos a 12. Randolfe Rodrigues e Dorinaldo Malafaia assinaram um manifesto contra. A Secretaria da Pesca é citada para o partido, mas sem confirmação oficial.",
+        "fonte_nome": "Seles Nafes",
+        "fonte_url": "https://selesnafes.com/2026/12/pt-de-randolfe-e-dorinaldo-integrara-governo-furlan-e-alianca-com-pl/",
+        "foto": {
+          "arquivo": "fotos/pt-amapa-votacao.jpg",
+          "alt": "Ilustração: urna do PT do Amapá com duas cédulas, 27 a favor e 12 contra",
+          "autor": "Marco Zero News",
+          "veiculo": "Marco Zero News",
+          "rotulo": "Ilustração",
+          "autorizacao": "ilustração própria"
+        }
+      }
+    ],
+    "carrossel": 4
+  },
+  {
     "data": "2026-12-26",
     "papo": "Hoje tem notícia urgente e dica de filme.",
     "pilulas": [

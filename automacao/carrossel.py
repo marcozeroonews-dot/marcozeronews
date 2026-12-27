@@ -342,6 +342,16 @@ def _base_cartao(cfg: dict):
 def cartao_pilula(p: dict, cfg: dict) -> Image.Image:
     """Imagem que aparece quando alguém manda o link de uma pílula."""
     im, d = _base_cartao(cfg)
+    borda = OW - 128
+    if p.get("foto"):  # a imagem da notícia ocupa a direita do cartão
+        ft_im = Image.open(RAIZ / p["foto"]["arquivo"]).convert("RGB")
+        lado = 480
+        e = max(lado / ft_im.width, OH / ft_im.height)
+        ft_im = ft_im.resize((round(ft_im.width * e), round(ft_im.height * e)), Image.LANCZOS)
+        x0, y0 = (ft_im.width - lado) // 2, (ft_im.height - OH) // 2
+        im.paste(ft_im.crop((x0, y0, x0 + lado, y0 + OH)), (OW - lado, 0))
+        d.rectangle((OW - lado - 8, 0, OW - lado, OH), fill=SOL)
+        borda -= lado - 20
     fs = fonte("semi", 32)
     selo = p["selo"].upper()
     w = largura(selo, fs) + 44
@@ -353,7 +363,7 @@ def cartao_pilula(p: dict, cfg: dict) -> Image.Image:
         x = 64 + w + 16
         d.rounded_rectangle((x, 146, x + largura(t, fs) + 44, 202), radius=28, fill="#ffffff")
         d.text((x + 22, 154), t, font=fs, fill="#b3001b")
-    ft, linhas, lh = caber(p["titulo"], "black", 88, 48, OW - 128, 296, 1.06)
+    ft, linhas, lh = caber(p["titulo"], "black", 88, 40, borda, 296, 1.06)
     escrever(d, (64, 224), linhas, ft, lh, "#ffffff")
     return im
 
