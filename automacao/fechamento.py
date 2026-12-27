@@ -725,7 +725,7 @@ def selo_urgente(p: dict) -> str:
     if not u:
         return ""
     return (f'<span class="ur" data-u="{html.escape(u)}" hidden>Urgente · {u[11:16].replace(":", "h")}</span> '
-            '<script>(function(){var s=document.currentScript.previousElementSibling;if(Date.now()-new Date(s.dataset.u)<432e5)s.hidden=false})()</script>')
+            '<script>(function(){var s=document.currentScript.previousElementSibling;if(Date.now()-new Date(s.dataset.u)<432e5){s.hidden=false;addEventListener("DOMContentLoaded",function(){var w=(s.closest("article")||document).querySelector("a.wa");if(w)w.href=w.href.replace("text=%2A","text=%2AURGENTE%20%C2%B7%20")})}})()</script>')
 
 
 def pagina_pilula(f: dict, p: dict, cfg: dict) -> str:
