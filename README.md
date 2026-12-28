@@ -234,6 +234,8 @@ A pílula com `"urgente": "2026-12-26T21:30:00-03:00"` (hora da publicação) ga
 
 A página inicial mostra o primeiro item de `data/videos.json`. Para trocar, ponha o vídeo
 (.mp4) e a capa (.jpg, 540×960) na pasta `video/` e acrescente um item no começo da lista.
+O vídeo fica na página inicial no dia da `data` dele e no dia seguinte. Depois, aparece só na aba Vídeos (`#videos`), que mostra a lista inteira.
+Para tirar um vídeo do ar de vez, apague o item da lista.
 O link `/?v=id-do-video` abre o site com aquele vídeo pronto para tocar.
 Cada vídeo da lista ganha a página `v/id-do-video.html`, que é o link dos botões de WhatsApp. A imagem
 desse link mostra a capa do vídeo. O robô gera a página sozinho quando `data/videos.json` ou a pasta

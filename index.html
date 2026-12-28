@@ -129,7 +129,7 @@ a{color:inherit}button,input{font:inherit}
   <div class="wrap">
     <a class="logo" href="#inicio" aria-label="Marco Zero News, página inicial"><svg class="mz" viewBox="0 0 2719 600" aria-hidden="true"><use href="#i-logo"/></svg></a>
     <nav class="menu" aria-label="Seções">
-      <a href="#inicio">Início</a><a href="#compartilhar">Para compartilhar</a><a href="#justica">STF e STJ</a><a href="#amapa">Amapá</a><a href="#cultura">Cultura</a><a href="#coluna">Coluna</a><a href="#newsletter">Newsletter</a><a href="#sobre">Sobre</a><a href="#contato">Contato</a>
+      <a href="#inicio">Início</a><a href="#compartilhar">Para compartilhar</a><a href="#justica">STF e STJ</a><a href="#amapa">Amapá</a><a href="#videos">Vídeos</a><a href="#cultura">Cultura</a><a href="#coluna">Coluna</a><a href="#newsletter">Newsletter</a><a href="#sobre">Sobre</a><a href="#contato">Contato</a>
     </nav>
     <div class="topr"><span class="redes" data-redes></span><button class="tema" type="button" id="tema" aria-label="Alternar modo claro e escuro" title="Modo claro/escuro"><svg class="t-lua"><use href="#i-lua"/></svg><svg class="t-sol"><use href="#i-sol"/></svg></button><a class="btn sun" href="#apoie">Apoie</a></div>
   </div>
@@ -262,6 +262,8 @@ a{color:inherit}button,input{font:inherit}
 @media(max-width:860px){.vcomo .vgrid.com{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:460px){.vdia{grid-template-columns:132px minmax(0,1fr);gap:16px}.vdia .vcapa{width:132px}.vdia .acts .btn{width:100%}.vdia .vcapa i{width:48px;height:48px;bottom:12px}}
 .vcomo .vbtn{display:flex;align-items:center;gap:20px;width:100%;max-width:620px;padding:12px;border:1px solid var(--line);border-radius:20px;background:var(--tint);color:inherit;font:inherit;text-align:left;cursor:pointer}
+.vlado{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:14px}.vcomo .vgrid.com .vlado{grid-template-columns:minmax(0,1fr)}.vcomo a.vbtn{text-decoration:none}.vcomo .vbtn[hidden]{display:none}.vcomo .vgrid:not(.com) .vbtn{max-width:none}
+.vids{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,430px),1fr));gap:34px 30px}.vids .vdia{align-items:start}.vids .vdia .vcapa{width:clamp(124px,15vw,170px)}.vids .vdia h2{font-size:clamp(20px,2vw,25px);margin:4px 0 8px}.vids .vdia p{font-size:16px}
 .vcomo .vbtn:hover{border-color:var(--marca)}
 .vcomo .vth{position:relative;flex:none;width:84px;height:112px;border-radius:12px;overflow:hidden;background:var(--marca)}
 .vcomo .vth img{width:100%;height:100%;object-fit:cover;display:block}
@@ -277,7 +279,8 @@ a{color:inherit}button,input{font:inherit}
 </style>
 <section class="vcomo band" aria-label="Vídeos do Marco Zero News"><div class="wrap"><div class="vgrid" id="vgrid">
   <div class="vdia" id="vdia" hidden></div>
-  <button type="button" class="vbtn" id="vabre"><span class="vth"><img src="video/como-usar.jpg" alt="" width="540" height="960" loading="lazy"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3v18l16-9Z"/></svg></i></span><span class="vtx"><strong>Primeira vez aqui? Veja como usar</strong><span>Mande no WhatsApp, crie a imagem do Status ou poste nas redes. Vídeo de 47 segundos.</span></span></button>
+  <div class="vlado"><button type="button" class="vbtn" id="vabre"><span class="vth"><img src="video/como-usar.jpg" alt="" width="540" height="960" loading="lazy"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3v18l16-9Z"/></svg></i></span><span class="vtx"><strong>Primeira vez aqui? Veja como usar</strong><span>Mande no WhatsApp, crie a imagem do Status ou poste nas redes. Vídeo de 47 segundos.</span></span></button>
+  <a class="vbtn" id="vtodos" href="#videos" hidden></a></div>
 </div></div></section>
 <dialog id="vdlg" aria-label="Vídeo do Marco Zero News"><button type="button" id="vfecha">Fechar</button><video src="video/como-usar.mp4" poster="video/como-usar.jpg" controls playsinline preload="none"></video></dialog>
 <script>
@@ -285,15 +288,20 @@ a{color:inherit}button,input{font:inherit}
 function abre(arq,capa,toca){if(!d.showModal){location.href=arq;return}if(v.getAttribute('src')!==arq){v.setAttribute('src',arq);v.poster=capa}d.showModal();if(toca){var p=v.play();if(p&&p.catch)p.catch(function(){})}}
 window.mzVideo=abre;
 $('vabre').onclick=function(){abre('video/como-usar.mp4','video/como-usar.jpg',true)};
-/* Vídeo do dia: o primeiro item de data/videos.json. O link ?v=id já abre o vídeo. */
+/* Vídeos: data/videos.json, do mais novo para o mais antigo. O primeiro fica na página inicial no dia em que sai e no dia seguinte; depois, só na aba Vídeos. O link ?v=id já abre o vídeo. */
 fetch('data/videos.json',{cache:'no-cache'}).then(function(r){return r.ok?r.json():[]}).then(function(l){if(!l.length)return;
-var t=l[0],c=$('vdia'),e=function(x){var n=document.createElement('i');n.textContent=x;return n.innerHTML.replace(/"/g,'&quot;')};
+var e=function(x){var n=document.createElement('i');n.textContent=x;return n.innerHTML.replace(/"/g,'&quot;')};
+var hoje=new Date().toLocaleDateString('en-CA',{timeZone:'America/Belem'}),dias=function(d){return Math.round((new Date(hoje)-new Date(d))/864e5)};
+function monta(c,t,selo){
 var link=new URL('v/'+encodeURIComponent(t.id)+'.html',location.href.split('#')[0]).href;
-c.innerHTML='<button type="button" class="vcapa" aria-label="Assistir: '+e(t.titulo)+'"><img src="'+e(t.capa)+'" alt="" width="540" height="960"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3v18l16-9Z"/></svg></i></button><div><div class="kick3">'+(t.data===new Date().toLocaleDateString('en-CA',{timeZone:'America/Belem'})?'Vídeo do dia':'Último vídeo')+'</div><h2>'+e(t.titulo)+'</h2><p>'+e(t.texto)+'</p><p class="note">Vídeo de '+e(t.duracao)+', com legenda.</p><div class="acts"><button type="button" class="btn sun vver">Assistir</button><a class="btn wa" target="_blank" rel="noopener"><svg width="15" height="15"><use href="#i-zap"/></svg>Enviar no WhatsApp</a><a class="btn vbaixa" href="'+e(t.arquivo)+'" download="Marco-Zero-'+e(t.id)+'.mp4"><svg width="15" height="15" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M6.5 10.500 12 16l5.500-5.500M4 20.500h16" fill="none" stroke="currentColor" stroke-width="2.400" stroke-linecap="round" stroke-linejoin="round"/></svg>Baixar vídeo</a></div></div>';
+c.innerHTML='<button type="button" class="vcapa" aria-label="Assistir: '+e(t.titulo)+'"><img src="'+e(t.capa)+'" alt="" width="540" height="960" loading="lazy"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3v18l16-9Z"/></svg></i></button><div><div class="kick3">'+e(selo)+'</div><h2>'+e(t.titulo)+'</h2><p>'+e(t.texto)+'</p><p class="note">Vídeo de '+e(t.duracao)+', com legenda.</p><div class="acts"><button type="button" class="btn sun vver">Assistir</button><a class="btn wa" target="_blank" rel="noopener"><svg width="15" height="15"><use href="#i-zap"/></svg>Enviar no WhatsApp</a><a class="btn vbaixa" href="'+e(t.arquivo)+'" download="Marco-Zero-'+e(t.id)+'.mp4"><svg width="15" height="15" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M6.5 10.500 12 16l5.500-5.500M4 20.500h16" fill="none" stroke="currentColor" stroke-width="2.400" stroke-linecap="round" stroke-linejoin="round"/></svg>Baixar vídeo</a></div></div>';
 c.querySelector('a.wa').href='https://wa.me/?text='+encodeURIComponent('*'+t.titulo+'*\n'+t.texto+'\n\nAssista: '+link);
-var ver=function(){abre(t.arquivo,t.capa,true)};c.querySelector('.vcapa').onclick=ver;c.querySelector('.vver').onclick=ver;
-c.hidden=false;$('vgrid').classList.add('com');
-var q=new URLSearchParams(location.search).get('v'),x=l.filter(function(i){return i.id===q})[0];if(x)abre(x.arquivo,x.capa,false)}).catch(function(){});
+var ver=function(){abre(t.arquivo,t.capa,true)};c.querySelector('.vcapa').onclick=ver;c.querySelector('.vver').onclick=ver}
+if(dias(l[0].data)<2){monta($('vdia'),l[0],l[0].data===hoje?'Vídeo do dia':'Último vídeo');$('vdia').hidden=false;$('vgrid').classList.add('com')}
+var o=l[dias(l[0].data)<2&&l[1]?1:0];
+$('vtodos').innerHTML='<span class="vth"><img src="'+e(o.capa)+'" alt="" width="540" height="960" loading="lazy"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3v18l16-9Z"/></svg></i></span><span class="vtx"><strong>Todos os vídeos</strong><span>Reveja os que já saíram e mande para quem precisa.</span></span>';$('vtodos').hidden=false;
+var g=document.getElementById('vids');if(g)l.forEach(function(t){var c=document.createElement('article');c.className='vdia';var d=t.data.split('-');monta(c,t,d[2]+'/'+d[1]+'/'+d[0]);g.appendChild(c)});
+var q=new URLSearchParams(location.search).get('v'),x=l.filter(function(i){return i.id===q})[0];if(x)abre(x.arquivo,x.capa,false)});
 document.getElementById('vfecha').onclick=function(){d.close()};
 d.addEventListener('click',function(e){if(e.target===d)d.close()});
 d.addEventListener('close',function(){v.pause()})})();
@@ -785,6 +793,10 @@ d.addEventListener('close',function(){v.pause()})})();
 </div>
 
 <!-- ============ CULTURA ============ -->
+<div data-view="videos" hidden>
+<section class="pagehead band phill"><div class="wrap"><svg class="headart" viewBox="0 0 120 130" style="width:150px" aria-hidden="true"><use href="#i-celular"/></svg><h1>Vídeos</h1><p>Política explicada de forma simples, em cerca de um minuto. Assista, baixe ou mande para os seus grupos.</p></div></section>
+<section class="band"><div class="wrap"><div class="vids" id="vids"></div></div></section>
+</div>
 <div data-view="cultura" hidden>
 <style>
 .pausahead{background:linear-gradient(160deg,var(--marca),#cf5a34);color:var(--onf)}
@@ -1010,7 +1022,7 @@ footer .legal{grid-column:1/-1;border-top:1px solid rgba(255,255,255,.15);paddin
 <footer class="band">
   <div class="wrap">
     <div class="brand"><a class="logo" href="#inicio" aria-label="Marco Zero News, página inicial"><svg class="mz" viewBox="0 0 2719 600" aria-hidden="true"><use href="#i-logo"/></svg></a><p style="opacity:.8;margin:10px 0 0;max-width:34ch">O dia em Brasília, do Planalto ao Amapá, em pílulas para o WhatsApp.</p></div>
-    <div><h4>Seções</h4><ul><li><a href="#compartilhar">Para compartilhar</a></li><li><a href="#justica">STF e STJ</a></li><li><a href="#newsletter">Newsletter</a></li><li><a href="#amapa">Amapá em Brasília</a></li><li><a href="#cultura">Cultura</a></li></ul></div>
+    <div><h4>Seções</h4><ul><li><a href="#compartilhar">Para compartilhar</a></li><li><a href="#justica">STF e STJ</a></li><li><a href="#newsletter">Newsletter</a></li><li><a href="#amapa">Amapá em Brasília</a></li><li><a href="#videos">Vídeos</a></li><li><a href="#cultura">Cultura</a></li></ul></div>
     <div><h4>Institucional</h4><ul><li><a href="#sobre">Sobre</a></li><li><a href="#sobre">Linha editorial</a></li><li><a href="#sobre">Correções</a></li><li><a href="#sobre">Privacidade</a></li></ul></div>
     <div><h4>Acompanhe</h4><ul><li><a href="#apoie">Apoie o Marco Zero News</a></li><li><a data-indicar target="_blank" rel="noopener">Indique para um amigo</a></li><li><a href="#contato">Contato</a></li><li class="fredes"><span class="redes" data-redes></span></li><li><a href="#newsletter">Newsletter de sexta</a></li></ul></div>
     <div class="legal">© <span id="ano">2026</span> Marco Zero News · <a href="https://marcozeronews.com.br" style="color:inherit">marcozeronews.com.br</a> · Fontes: Câmara dos Deputados, Senado Federal, STF, STJ, Diário Oficial da União e Agência Brasil · <a href="#contato" style="color:inherit">Contato</a> · <a href="#sobre-privacidade" style="color:inherit">Privacidade</a></div>
@@ -1304,12 +1316,12 @@ function pausa(){
   const h=D.find(d=>d.destaque)||D[0];
   if(h)$('homePausa').innerHTML=`<div class="homeart ${ART[h.tipo]||''}">${ico(h.tipo,84)}</div><span class="sel" style="color:var(--pl);align-self:start">Dica cultural · ${esc(h.tipo)}</span><h3>${esc(h.titulo)}</h3><div class="muted">${esc(h.autor)}</div><p style="margin:0">${esc(h.texto)}</p><div class="more" style="display:flex;gap:10px;flex-wrap:wrap"><a class="btn" href="${esc(h.link)}" target="_blank" rel="noopener">${esc(h.link_nome||'Abrir')}</a><a class="btn" href="#cultura">Todas as dicas</a></div>`;
 }
-const VIEWS=['inicio','compartilhar','justica','newsletter','amapa','cultura','coluna','apoie','sobre','contato'];
+const VIEWS=['inicio','compartilhar','justica','newsletter','amapa','videos','cultura','coluna','apoie','sobre','contato'];
 // STF e STJ saem do menu e da página inicial durante o recesso e voltam sozinhos nesta data. A página continua no ar para quem tem o link
 const VOLTA_JUSTICA='2027-02-01';
 if(HOJE<VOLTA_JUSTICA)document.querySelectorAll('.menu a[href="#justica"],.tile[href="#justica"],footer li:has(>a[href="#justica"])').forEach(e=>e.remove());
 $('ano').textContent=HOJE.slice(0,4);
-const TITULOS={inicio:document.title,compartilhar:'Para compartilhar',justica:'STF e STJ',amapa:'Amapá em Brasília',cultura:'Cultura',coluna:'Coluna Linha do Equador',newsletter:'Newsletter de sexta',apoie:'Apoie',sobre:'Sobre',contato:'Contato'};
+const TITULOS={inicio:document.title,compartilhar:'Para compartilhar',justica:'STF e STJ',amapa:'Amapá em Brasília',videos:'Vídeos',cultura:'Cultura',coluna:'Coluna Linha do Equador',newsletter:'Newsletter de sexta',apoie:'Apoie',sobre:'Sobre',contato:'Contato'};
 function route(){
   let h=location.hash.slice(1);if(h.startsWith('sobre-'))h='sobre';
   const v=VIEWS.includes(h)?h:'inicio';
