@@ -1,13 +1,29 @@
 [
   {
     "data": "2026-12-28",
-    "papo": "Urgente: Cuba rompeu relações com os Estados Unidos depois do ataque a Havana. O Brasil condenou o bombardeio.",
+    "papo": "Urgente: Cuba rompeu relações com os Estados Unidos, e Lula prepara carta à ONU contra o ataque.",
     "pilulas": [
+      {
+        "selo": "Planalto",
+        "urgente": "2026-12-28T19:44:00-03:00",
+        "titulo": "Lula prepara carta à ONU contra ataque a Cuba",
+        "texto": "O presidente fez reunião de emergência nesta segunda (28) e vai divulgar uma carta aberta aos membros do Conselho de Segurança, segundo Celso Amorim. O Conselho se reúne na terça (29), às 12h de Brasília. O embaixador em Havana diz que nenhum dos cerca de 160 brasileiros na cidade foi afetado.",
+        "fonte_nome": "Correio Braziliense",
+        "fonte_url": "https://www.correiobraziliense.com.br/mundo/2026/12/7560506-amorim-diz-que-lula-divulgara-carta-a-conselho-da-onu-sobre-ataque-a-cuba.html",
+        "foto": {
+          "arquivo": "fotos/lula-carta-onu.jpg",
+          "alt": "Ilustração: carta com a bandeira do Brasil saindo de um envelope",
+          "autor": "Marco Zero News",
+          "veiculo": "Marco Zero News",
+          "rotulo": "Ilustração",
+          "autorizacao": "ilustração própria"
+        }
+      },
       {
         "selo": "Mundo",
         "urgente": "2026-12-28T12:48:00-03:00",
         "titulo": "Cuba rompe relações com os EUA e pede reunião urgente da ONU",
-        "texto": "O chanceler Bruno Rodríguez anunciou o rompimento nesta segunda (28), horas depois do bombardeio a Havana, que deixou um ferido, segundo Cuba. Diplomatas americanos terão prazo para sair do país. Ele pediu reunião de emergência da Assembleia Geral e do Conselho de Segurança da ONU. Trump disse ao Wall Street Journal que não busca novos ataques, mas ameaça agir se Cuba reagir.",
+        "texto": "O chanceler Bruno Rodríguez anunciou o rompimento nesta segunda (28), horas depois do bombardeio a Havana, que deixou um ferido, segundo Cuba. Diplomatas americanos terão prazo para sair do país. Ele pediu reunião de emergência da Assembleia Geral e do Conselho de Segurança da ONU. Trump, que antes disse não buscar novos ataques, afirmou depois que os EUA \"podem ir até o fim\".",
         "fonte_nome": "Agência Brasil",
         "fonte_url": "https://agenciabrasil.ebc.com.br/internacional/noticia/2026-12/cuba-rompe-relacoes-diplomaticas-com-os-eua-e-pede-acao-da-onu",
         "foto": {
@@ -128,7 +144,7 @@
       }
     ],
     "de_manha": true,
-    "carrossel": 10
+    "carrossel": 11
   },
   {
     "data": "2026-12-27",
