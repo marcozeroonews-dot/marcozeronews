@@ -20,6 +20,36 @@
         }
       },
       {
+        "selo": "Amapá",
+        "titulo": "Monumento Marco Zero ganha nova iluminação nesta terça",
+        "texto": "O Governo do Amapá entrega a revitalização na terça (29), em Macapá. A programação começa às 17h, e às 19h acende a nova iluminação, com piso estrelado. Depois tem shows até a meia-noite.",
+        "fonte_nome": "Blog de Rocha",
+        "fonte_url": "https://blogderocha.com.br/governador-clecio-luis-entrega-revitalizacao-do-monumento-marco-zero-com-nova-iluminacao-cenica-e-programacao-cultural",
+        "foto": {
+          "arquivo": "fotos/monumento-marco-zero-luz.jpg",
+          "alt": "Ilustração: monumento Marco Zero iluminado à noite, sobre a linha do Equador",
+          "autor": "Marco Zero News",
+          "veiculo": "Marco Zero News",
+          "rotulo": "Ilustração",
+          "autorizacao": "ilustração própria"
+        }
+      },
+      {
+        "selo": "Amapá",
+        "titulo": "Furlan diz ter 30 nomes definidos; TSE ainda não decidiu",
+        "texto": "O governador diplomado vem anunciando a equipe aos poucos, pelas redes sociais. A posse está marcada para 6 de janeiro. O TSE ainda não terminou de julgar o recurso contra o registro da candidatura dele.",
+        "fonte_nome": "O Palaciano",
+        "fonte_url": "https://opalaciano.com.br/brasil/furlan-fecha-30-nomes-do-governo-com-recurso-no-tse-ainda-pendente/",
+        "foto": {
+          "arquivo": "fotos/furlan-30-nomes.jpg",
+          "alt": "Ilustração: trinta figuras de pessoas ao lado de uma ampulheta",
+          "autor": "Marco Zero News",
+          "veiculo": "Marco Zero News",
+          "rotulo": "Ilustração",
+          "autorizacao": "ilustração própria"
+        }
+      },
+      {
         "selo": "Planalto",
         "urgente": "2026-12-28T09:44:00-03:00",
         "titulo": "Brasil condena ataque dos EUA a Cuba e pede o fim do bloqueio",
@@ -98,7 +128,7 @@
       }
     ],
     "de_manha": true,
-    "carrossel": 8
+    "carrossel": 10
   },
   {
     "data": "2026-12-27",
