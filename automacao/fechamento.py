@@ -81,7 +81,7 @@ MANTER = re.compile(
 
 MESES_NOME = ["janeiro", "fevereiro", "março", "abril", "maio", "junho", "julho", "agosto",
               "setembro", "outubro", "novembro", "dezembro"]
-SELOS = ["Planalto", "Economia", "Trabalho", "Câmara", "Senado", "STF", "STJ", "Saúde", "Amapá", "Cultura"]
+SELOS = ["Planalto", "Economia", "Trabalho", "Câmara", "Senado", "STF", "STJ", "Saúde", "Mundo", "Amapá", "Cultura"]
 
 INSTRUCOES_IA = f"""Você escreve as pílulas do Marco Zero News, canal de notícias políticas para WhatsApp.
 Linha editorial: foco nas entregas e ações do governo federal e no que o Amapá conquista em Brasília.
@@ -514,12 +514,12 @@ def texto_manha(f: dict, cfg: dict) -> str:
 # ---------------------------------------------------------------- páginas por dia
 CORES = {"Planalto": "#8a6400", "Economia": "#0e7490", "Trabalho": "#be185d", "Câmara": "#1f7a4d",
          "Senado": "#1d4e89", "STF": "#7a1f3d", "STJ": "#5b3fb5", "Amapá": "#c2410c", "Cultura": "#9d174d",
-         "Saúde": "#3f6212"}
+         "Saúde": "#3f6212", "Mundo": "#3730a3"}
 
 
 CORES_ESCURO = {"Planalto": "#ffd45c", "Economia": "#67d3ea", "Trabalho": "#f78fbd", "Câmara": "#62d39a",
                 "Senado": "#86b6f2", "STF": "#f08fb0", "STJ": "#c9b8ff", "Amapá": "#ff9a62", "Cultura": "#f9a8d4",
-                "Saúde": "#bef264"}
+                "Saúde": "#bef264", "Mundo": "#c7d2fe"}
 
 
 def cor_selo(selo: str) -> str:

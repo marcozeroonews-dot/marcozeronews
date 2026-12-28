@@ -30,10 +30,10 @@ CINZA = "#56605b"
 # cor do selo sobre fundo verde (bolinha) e sobre fundo branco (texto do selo)
 SELO_CLARO = {"Planalto": "#ffd45c", "Economia": "#67d3ea", "Trabalho": "#ffb3d3", "Câmara": "#9be8c0",
               "Senado": "#b5d3ff", "STF": "#ffc2d6", "STJ": "#d9ccff", "Amapá": "#ffbe99", "Cultura": "#f9a8d4",
-              "Saúde": "#bef264"}
+              "Saúde": "#bef264", "Mundo": "#c7d2fe"}
 SELO_ESCURO = {"Planalto": "#8a6400", "Economia": "#0e7490", "Trabalho": "#be185d", "Câmara": "#1f7a4d",
                "Senado": "#1d4e89", "STF": "#7a1f3d", "STJ": "#5b3fb5", "Amapá": "#c2410c", "Cultura": "#9d174d",
-               "Saúde": "#3f6212"}
+               "Saúde": "#3f6212", "Mundo": "#3730a3"}
 
 DIAS = ["Segunda", "Terça", "Quarta", "Quinta", "Sexta", "Sábado", "Domingo"]
 MESES = ["janeiro", "fevereiro", "março", "abril", "maio", "junho", "julho", "agosto",

@@ -1,8 +1,24 @@
 [
   {
     "data": "2026-12-28",
-    "papo": "Urgente: os Estados Unidos atacaram Cuba, e o Brasil condenou. Veja também a montagem dos novos governos.",
+    "papo": "Urgente: Cuba rompeu relações com os Estados Unidos depois do ataque a Havana. O Brasil condenou o bombardeio.",
     "pilulas": [
+      {
+        "selo": "Mundo",
+        "urgente": "2026-12-28T12:48:00-03:00",
+        "titulo": "Cuba rompe relações com os EUA e pede reunião urgente da ONU",
+        "texto": "O chanceler Bruno Rodríguez anunciou o rompimento nesta segunda (28), horas depois do bombardeio a Havana, que deixou um ferido, segundo Cuba. Diplomatas americanos terão prazo para sair do país. Ele pediu reunião de emergência da Assembleia Geral e do Conselho de Segurança da ONU. Trump disse ao Wall Street Journal que não busca novos ataques, mas ameaça agir se Cuba reagir.",
+        "fonte_nome": "Agência Brasil",
+        "fonte_url": "https://agenciabrasil.ebc.com.br/internacional/noticia/2026-12/cuba-rompe-relacoes-diplomaticas-com-os-eua-e-pede-acao-da-onu",
+        "foto": {
+          "arquivo": "fotos/cuba-rompe-relacoes-eua.jpg",
+          "alt": "Ilustração: bandeiras de Cuba e dos Estados Unidos separadas por uma rachadura",
+          "autor": "Marco Zero News",
+          "veiculo": "Marco Zero News",
+          "rotulo": "Ilustração",
+          "autorizacao": "ilustração própria"
+        }
+      },
       {
         "selo": "Planalto",
         "urgente": "2026-12-28T09:44:00-03:00",
@@ -82,7 +98,7 @@
       }
     ],
     "de_manha": true,
-    "carrossel": 7
+    "carrossel": 8
   },
   {
     "data": "2026-12-27",
