@@ -1,13 +1,29 @@
 [
   {
     "data": "2026-12-28",
-    "papo": "Urgente: os Estados Unidos atacaram Cuba. Veja também a montagem dos novos governos.",
+    "papo": "Urgente: os Estados Unidos atacaram Cuba, e o Brasil condenou. Veja também a montagem dos novos governos.",
     "pilulas": [
+      {
+        "selo": "Planalto",
+        "urgente": "2026-12-28T09:44:00-03:00",
+        "titulo": "Brasil condena ataque dos EUA a Cuba e pede o fim do bloqueio",
+        "texto": "Em nota, o Itamaraty condenou a ação \"nos mais veementes termos\" e disse que ela viola o direito internacional e a Carta da ONU. O governo brasileiro declarou solidariedade ao povo cubano, pediu diálogo e lembrou que a América Latina e o Caribe são uma \"zona de paz\".",
+        "fonte_nome": "Brasil de Fato",
+        "fonte_url": "https://www.brasildefato.com.br/2026/12/28/brasil-condena-nos-mais-veementes-termos-ataque-dos-eua-contra-cuba/",
+        "foto": {
+          "arquivo": "fotos/brasil-condena-ataque-cuba.jpg",
+          "alt": "Ilustração: bandeiras do Brasil e de Cuba lado a lado",
+          "autor": "Marco Zero News",
+          "veiculo": "Marco Zero News",
+          "rotulo": "Ilustração",
+          "autorizacao": "ilustração própria"
+        }
+      },
       {
         "selo": "Planalto",
         "urgente": "2026-12-28T07:37:00-03:00",
         "titulo": "EUA atacam Cuba, e Celso Amorim vê violação da Carta da ONU",
-        "texto": "Os Estados Unidos bombardearam o porto de Havana na madrugada desta segunda (28). Trump diz que destruiu um estaleiro e uma instalação militar usados para drones. Cuba afirma que o ataque viola o direito internacional. No X, o vice-chanceler Carlos Fernández de Cossío, número dois da diplomacia cubana, escreveu: \"Pátria ou morte, venceremos!\". Assessor de Lula, Amorim chamou a ação de \"agressão\" e de séria ameaça à paz na região. Não há balanço de vítimas.",
+        "texto": "Os Estados Unidos bombardearam o porto de Havana na madrugada desta segunda (28). Trump diz que destruiu um estaleiro e uma instalação militar usados para drones. Cuba afirma que o ataque viola o direito internacional. No X, o vice-chanceler Carlos Fernández de Cossío, número dois da diplomacia cubana, escreveu: \"Pátria ou morte, venceremos!\". Assessor de Lula, Amorim chamou a ação de \"agressão\" e de séria ameaça à paz na região. O presidente cubano, Miguel Díaz-Canel, informou que uma pessoa ficou ferida.",
         "fonte_nome": "O Tempo",
         "fonte_url": "https://www.otempo.com.br/mundo/2026/12/28/patria-ou-morte-cuba-acusa-eua-de-violar-direito-internacional-em-ataque-e-cita-lema-de-revolucao",
         "foto": {
@@ -66,7 +82,7 @@
       }
     ],
     "de_manha": true,
-    "carrossel": 6
+    "carrossel": 7
   },
   {
     "data": "2026-12-27",
