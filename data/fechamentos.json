@@ -447,10 +447,11 @@
       },
       {
         "selo": "Planalto",
-        "titulo": "Moretti, Marina e Boulos devem continuar no governo",
-        "texto": "Aliados de Lula dão como provável a permanência de Bruno Moretti no Planejamento, Marina Silva no Meio Ambiente e Guilherme Boulos na Secretaria-Geral. Nenhum dos três foi anunciado oficialmente até agora.",
+        "titulo": "Boulos e Moretti devem continuar no governo",
+        "texto": "Aliados de Lula deram como provável a permanência de Bruno Moretti no Planejamento e de Guilherme Boulos na Secretaria-Geral. Boulos foi confirmado em 23/12. Correção em 27/12: esta pílula dizia que Marina Silva seguiria no Meio Ambiente, mas ela deixou o ministério em abril. O ministro atual é João Paulo Capobianco.",
         "fonte_nome": "ND Mais, com informações de O Globo",
-        "fonte_url": "https://ndmais.com.br/politica/lula-anuncia-ministros-2027-data-confirmados/"
+        "fonte_url": "https://ndmais.com.br/politica/lula-anuncia-ministros-2027-data-confirmados/",
+        "slug": "moretti-marina-e-boulos-devem-continuar-no-governo"
       },
       {
         "selo": "Planalto",

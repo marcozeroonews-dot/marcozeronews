@@ -603,7 +603,7 @@ def corpo_html(p: dict, classe: str = "") -> str:
 
 
 def id_pilula(f: dict, p: dict) -> str:
-    return f"{f['data']}-{slug(p['titulo'])}"
+    return f"{f['data']}-{p.get('slug') or slug(p['titulo'])}"  # "slug" guarda o endereço antigo quando o título é corrigido
 
 
 # Veículos públicos que autorizam reproduzir texto e foto com crédito. Fora desta lista, só com o campo "autorizacao" preenchido.
