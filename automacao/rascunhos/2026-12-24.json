@@ -1,0 +1,27 @@
+{
+  "data": "2026-12-24",
+  "status": "rascunho",
+  "pilulas": [
+    {
+      "selo": "Economia",
+      "titulo": "Decreto fixa salário mínimo em R$ 1.743 a partir de 1º de janeiro",
+      "texto": "A Presidência publicou o decreto em edição extra do Diário Oficial nesta quarta (23). O aumento é de R$ 122 (7,5%) sobre os atuais R$ 1.621. O valor diário será de R$ 58,10.",
+      "fonte_nome": "Agência Brasil",
+      "fonte_url": "https://agenciabrasil.ebc.com.br/economia/noticia/2026-12/decreto-que-fixa-salario-minimo-em-r-1743-e-publicado"
+    },
+    {
+      "selo": "Economia",
+      "titulo": "PREVBarcos fazem mais de 58 mil atendimentos em 105 municípios",
+      "texto": "Os barcos da Previdência levaram serviços a regiões de difícil acesso da Amazônia e injetaram cerca de R$ 160 milhões na economia local. Na Região Norte, foram mais de 46,6 mil análises, com cerca de 41 mil benefícios concedidos. A frota ganhou dois barcos neste ano.",
+      "fonte_nome": "Agência Brasil",
+      "fonte_url": "https://agenciabrasil.ebc.com.br/economia/noticia/2026-12/barcos-da-previdencia-fazem-mais-de-58-mil-atendimentos-em-2026"
+    },
+    {
+      "selo": "Planalto",
+      "titulo": "PRF reforça fiscalização nas rodovias federais do Rio no Natal",
+      "texto": "A Operação Natal começou nesta quinta (24) e vai até domingo (27), com aumento esperado no fluxo de veículos. Entre as prioridades estão o uso do cinto de segurança, inclusive no banco traseiro, e o transporte correto de crianças em cadeirinhas.",
+      "fonte_nome": "Agência Brasil",
+      "fonte_url": "https://agenciabrasil.ebc.com.br/geral/noticia/2026-12/prf-intensifica-fiscalizacao-nas-rodovias-que-cortam-o-rio"
+    }
+  ]
+}
