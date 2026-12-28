@@ -652,7 +652,7 @@ def reproducao_html(p: dict) -> str:
     if not x:
         return ""
     paras = "".join(f"<p>{e(t.strip())}</p>" for t in x["texto"].split("\n") if t.strip())
-    return (f'<section class="rep"><h2>Leia a matéria completa</h2><p class="src">Texto de {e(x["autor"])}, publicado originalmente por '
+    return (f'<section class="rep"><h2>{e(x.get("rotulo") or "Leia a matéria completa")}</h2><p class="src">Texto de {e(x["autor"])}, publicado originalmente por '
             f'<a href="{e(x["url"])}" rel="noopener">{e(x["veiculo"])}</a>.</p>{paras}</section>')
 
 

@@ -1,15 +1,15 @@
 [
   {
     "data": "2026-12-28",
-    "papo": "Urgente: Cuba rompeu relações com os Estados Unidos, e Lula prepara carta à ONU contra o ataque.",
+    "papo": "Urgente: Lula divulgou carta aberta ao Conselho de Segurança da ONU contra o ataque dos EUA a Cuba.",
     "pilulas": [
       {
         "selo": "Planalto",
-        "urgente": "2026-12-28T19:44:00-03:00",
-        "titulo": "Lula prepara carta à ONU contra ataque a Cuba",
-        "texto": "O presidente fez reunião de emergência nesta segunda (28) e vai divulgar uma carta aberta aos membros do Conselho de Segurança, segundo Celso Amorim. O Conselho se reúne na terça (29), às 12h de Brasília. O embaixador em Havana diz que nenhum dos cerca de 160 brasileiros na cidade foi afetado.",
-        "fonte_nome": "Correio Braziliense",
-        "fonte_url": "https://www.correiobraziliense.com.br/mundo/2026/12/7560506-amorim-diz-que-lula-divulgara-carta-a-conselho-da-onu-sobre-ataque-a-cuba.html",
+        "urgente": "2026-12-28T20:40:00-03:00",
+        "titulo": "Lula divulga carta à ONU e chama ataque a Cuba de inaceitável",
+        "texto": "A carta aberta, desta segunda (28), vai aos cinco membros permanentes do Conselho de Segurança: EUA, China, Rússia, França e Reino Unido. Lula diz que o ataque afronta a América Latina e o Caribe como zona de paz, critica o embargo a Cuba e o uso abusivo do veto, e pede que o Conselho se reúna com urgência. Leia a carta inteira abaixo.",
+        "fonte_nome": "Palácio do Planalto",
+        "fonte_url": "https://www.gov.br/planalto/pt-br/acompanhe-o-planalto/noticias/2026/12/carta-aberta-do-Presidente-Lula-aos-paises-membros-permanentes-do-conselho-de-seguranca-das-nacoes-unidas",
         "foto": {
           "arquivo": "fotos/lula-carta-onu.jpg",
           "alt": "Ilustração: carta com a bandeira do Brasil saindo de um envelope",
@@ -17,6 +17,15 @@
           "veiculo": "Marco Zero News",
           "rotulo": "Ilustração",
           "autorizacao": "ilustração própria"
+        },
+        "slug": "lula-prepara-carta-a-onu-contra-ataque-a-cuba",
+        "reproducao": {
+          "rotulo": "Leia a carta na íntegra",
+          "texto": "As inaceitáveis ações militares dos Estados Unidos contra Cuba, realizadas na manhã de hoje (28/12), afrontam a preservação da América Latina e do Caribe como zona de paz e desafiam novamente o Conselho de Segurança da ONU.\nDepois das tragédias no Iraque, na Líbia, na Ucrânia, em Gaza e no Irã, este é mais um exemplo de como as grandes potências distorcem a realidade para subordiná-la aos seus interesses.\nNo momento em que as Nações Unidas atravessam a pior crise de liderança de sua história, o Conselho tem a obrigação de resgatar a força do multilateralismo e a credibilidade da Organização.\nA verdadeira ameaça à paz e à segurança com a qual se confronta a comunidade internacional é o unilateralismo.\nO povo cubano é vítima, há décadas, de um embargo ilegal, agora agravado pelo bloqueio energético imposto pelo governo dos Estados Unidos.\nQuem paga pelas ações e omissões dos mais poderosos, no mundo todo, são civis inocentes, sobretudo mulheres, idosos e crianças.\nA paralisia do Conselho de Segurança, causada inclusive pelo uso abusivo da prerrogativa do veto, só beneficia aqueles que desejam dividir o mundo em zonas de influência.\nPermitir esse anacronismo significa sujeitar todos a um futuro de instabilidade e de arbitrariedade.\nÉ urgente que os membros do Conselho de Segurança se reúnam para cumprir o propósito pelo qual o órgão foi criado – a defesa do multilateralismo e a busca do diálogo e da paz.\nLuiz Inácio Lula da Silva, Presidente da República Federativa do Brasil, 28 de dezembro de 2026.",
+          "autor": "Luiz Inácio Lula da Silva",
+          "veiculo": "Palácio do Planalto",
+          "url": "https://www.gov.br/planalto/pt-br/acompanhe-o-planalto/noticias/2026/12/carta-aberta-do-Presidente-Lula-aos-paises-membros-permanentes-do-conselho-de-seguranca-das-nacoes-unidas",
+          "autorizacao": "texto oficial da Presidência da República, publicado no gov.br; reprodução integral com crédito"
         }
       },
       {
