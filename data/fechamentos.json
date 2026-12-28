@@ -1,5 +1,57 @@
 [
   {
+    "data": "2026-12-28",
+    "papo": "Hoje o assunto é a montagem dos novos governos, em Brasília e no Amapá.",
+    "pilulas": [
+      {
+        "selo": "Planalto",
+        "titulo": "Por que Marina Silva pode ficar fora do Meio Ambiente",
+        "texto": "Segundo o Brasil de Fato, a pasta deve ir para a cota do PT, e governadores do Norte pediram a Lula que não a reconduza. O apoio dentro do governo ao petróleo na Amazônia também pesa. Agora o mais cotado é Jorge Viana (PT), ex-governador do Acre; Randolfe Rodrigues, do Amapá, também foi citado. Lula ainda não anunciou o nome.",
+        "fonte_nome": "Brasil de Fato",
+        "fonte_url": "https://www.brasildefato.com.br/2026/12/09/lula-deve-passar-ministerio-do-meio-ambiente-para-o-pt-e-marina-silva-fica-distante-da-pasta/",
+        "foto": {
+          "arquivo": "fotos/meio-ambiente-ministerio.jpg",
+          "alt": "Ilustração: cadeira vazia com uma folha no encosto, diante da floresta",
+          "autor": "Marco Zero News",
+          "veiculo": "Marco Zero News",
+          "rotulo": "Ilustração",
+          "autorizacao": "ilustração própria"
+        }
+      },
+      {
+        "selo": "Planalto",
+        "titulo": "Kassab e Fátima Bezerra entram: já são 20 ministros",
+        "texto": "Gilberto Kassab (PSD) vai para Cidades e Fátima Bezerra (PT), para Mulheres. Lula fez os anúncios no sábado (26), e o total pode chegar a 41 pastas. Novos nomes podem sair em 31/12 ou 1º/1.",
+        "fonte_nome": "CNN Brasil",
+        "fonte_url": "https://www.cnnbrasil.com.br/politica/lula-diz-ter-quase-todos-os-ministros-escolhidos-mas-guardara-parte-dos-anuncios-para-o-ano-novo/",
+        "foto": {
+          "arquivo": "fotos/ministros-20-de-41.jpg",
+          "alt": "Ilustração: 20 de 41 ministros confirmados",
+          "autor": "Marco Zero News",
+          "veiculo": "Marco Zero News",
+          "rotulo": "Ilustração",
+          "autorizacao": "ilustração própria"
+        }
+      },
+      {
+        "selo": "Amapá",
+        "titulo": "Randolfe defende um novo caminho para a esquerda no Amapá",
+        "texto": "Com Dorinaldo Malafaia, Camilo Capiberibe e outros nomes, o senador assinou um manifesto contra cargos do PT no governo Furlan. O grupo quer reorganizar o partido nos 16 municípios, apoiando o que for bom para a população e cobrando o resto. O diretório estadual decidiu o contrário: aprovou a entrada no governo por 27 a 12.",
+        "fonte_nome": "Seles Nafes",
+        "fonte_url": "https://selesnafes.com/2026/12/liderancas-defendem-independencia-mas-pt-avalia-integrar-governo-furlan/",
+        "foto": {
+          "arquivo": "fotos/esquerda-amapa-caminho.jpg",
+          "alt": "Ilustração: estrada com placas para governo e autonomia",
+          "autor": "Marco Zero News",
+          "veiculo": "Marco Zero News",
+          "rotulo": "Ilustração",
+          "autorizacao": "ilustração própria"
+        }
+      }
+    ],
+    "carrossel": 5
+  },
+  {
     "data": "2026-12-27",
     "papo": "Hoje tem brasileiros de volta para casa e novidade na política do Amapá.",
     "pilulas": [
