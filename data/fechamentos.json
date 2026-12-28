@@ -1,8 +1,24 @@
 [
   {
     "data": "2026-12-28",
-    "papo": "Hoje o assunto é a montagem dos novos governos, em Brasília e no Amapá.",
+    "papo": "Urgente: os Estados Unidos atacaram Cuba. Veja também a montagem dos novos governos.",
     "pilulas": [
+      {
+        "selo": "Planalto",
+        "urgente": "2026-12-28T07:37:00-03:00",
+        "titulo": "EUA atacam Cuba, e Celso Amorim vê violação da Carta da ONU",
+        "texto": "Os Estados Unidos bombardearam o porto de Havana na madrugada desta segunda (28). Trump diz que destruiu um estaleiro e uma instalação militar usados para drones. Cuba afirma que o ataque viola o direito internacional. Assessor de Lula, Amorim chamou a ação de \"agressão\" e de séria ameaça à paz na região. Não há balanço de vítimas.",
+        "fonte_nome": "O Tempo",
+        "fonte_url": "https://www.otempo.com.br/mundo/2026/12/28/patria-ou-morte-cuba-acusa-eua-de-violar-direito-internacional-em-ataque-e-cita-lema-de-revolucao",
+        "foto": {
+          "arquivo": "fotos/eua-atacam-cuba.jpg",
+          "alt": "Ilustração: bandeira de Cuba hasteada em Havana, com fumaça no porto",
+          "autor": "Marco Zero News",
+          "veiculo": "Marco Zero News",
+          "rotulo": "Ilustração",
+          "autorizacao": "ilustração própria"
+        }
+      },
       {
         "selo": "Planalto",
         "titulo": "Por que Marina Silva pode ficar fora do Meio Ambiente",
@@ -49,7 +65,8 @@
         }
       }
     ],
-    "carrossel": 5
+    "de_manha": true,
+    "carrossel": 6
   },
   {
     "data": "2026-12-27",

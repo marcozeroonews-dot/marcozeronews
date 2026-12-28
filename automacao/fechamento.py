@@ -1024,6 +1024,8 @@ def cmd_aprovar(a) -> None:
         sys.exit("Ainda há pílulas marcadas com \"revisar\":\n- " + "\n- ".join(pend))
     f.pop("status", None)
     destino = SITE_DATA / "fechamentos.json"
+    if f["data"] == dt.date.today().isoformat() and dt.datetime.now().hour < 12:
+        f.setdefault("de_manha", True)  # saiu de manhã: o "Bom dia, grupo!" leva a data de hoje, não a de amanhã
     todos = json.loads(destino.read_text(encoding="utf-8")) if destino.exists() else []
     try:  # imagens do carrossel do Instagram (precisa do Pillow)
         import carrossel

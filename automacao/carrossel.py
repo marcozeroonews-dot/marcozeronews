@@ -280,8 +280,8 @@ def bom_dia(f: dict, cfg: dict, noite: bool = False) -> Image.Image:
     l1, l2 = data_longa(f["data"] if noite else amanha.isoformat())
     d.text((PAD, 196), f"{l1} {l2}", font=fonte("med", 34), fill=CLARO)
     y = escrever(d, (PAD, 246), [saud, "grupo!"], fonte("black", 116), 116, "#ffffff") + 18
-    d.text((PAD, y), papo, font=fonte("semi", 38), fill=SOL)
-    y += 72
+    fp, linhas_p, lhp = caber(papo, "semi", 38, 30, SW - 2 * PAD, 100, 1.24)  # recado comprido quebra em até 3 linhas
+    y = max(y + 72, escrever(d, (PAD, y), linhas_p, fp, lhp, SOL) + 24)
     d.rectangle((0, y, SW, y + 10), fill=SOL)
     y += 60
     ps = f["pilulas"]
@@ -361,6 +361,8 @@ def cartao_pilula(p: dict, cfg: dict) -> Image.Image:
         u = p["urgente"]
         t = f"URGENTE · {u[8:10]}/{u[5:7]}, {u[11:16].replace(':', 'h')}"
         x = 64 + w + 16
+        while 64 + w + 16 + largura(t, fs) + 44 > 64 + borda and fs.size > 24:  # não encosta na foto
+            fs = fonte("semi", fs.size - 1)
         d.rounded_rectangle((x, 146, x + largura(t, fs) + 44, 202), radius=28, fill="#ffffff")
         d.text((x + 22, 154), t, font=fs, fill="#b3001b")
     ft, linhas, lh = caber(p["titulo"], "black", 88, 40, borda, 296, 1.06)
