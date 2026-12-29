@@ -1,5 +1,66 @@
 [
   {
+    "data": "2026-12-29",
+    "papo": "Urgente: na ONU, o Brasil chamou de \"ficção\" o motivo dos EUA para atacar Cuba.",
+    "pilulas": [
+      {
+        "selo": "Planalto",
+        "urgente": "2026-12-29T15:54:00-03:00",
+        "titulo": "Na ONU, Brasil chama de \"ficção\" motivo dos EUA para atacar Cuba",
+        "texto": "O embaixador Sérgio Danese falou nesta terça (29) no Conselho de Segurança e rejeitou a versão americana de que Cuba seria uma ameaça. China e Rússia também criticaram o ataque, que os EUA defenderam como proteção aos americanos. A reunião terminou sem votação.",
+        "fonte_nome": "SBT News",
+        "fonte_url": "https://sbtnews.sbt.com.br/noticia/politica/ameaca-cubana-e-uma-ficcao-dos-eua-diz-embaixador-do-brasil-na-onu",
+        "slug": "brasil-chama-de-ficcao-motivo-dos-eua-para-atacar-cuba",
+        "foto": {
+          "arquivo": "fotos/brasil-onu-cuba.jpg",
+          "alt": "Ilustração: púlpito com microfone ao lado da bandeira do Brasil",
+          "autor": "Marco Zero News",
+          "veiculo": "Marco Zero News",
+          "rotulo": "Ilustração",
+          "autorizacao": "ilustração própria"
+        }
+      },
+      {
+        "selo": "Economia",
+        "titulo": "Desemprego cai a 5%, o menor da série do IBGE",
+        "texto": "A taxa ficou em 5% no trimestre até novembro. Em agosto, era de 5,3%. A pesquisa começou em 2012. Há 103,8 milhões de pessoas trabalhando, um recorde. O IBGE lembra que o fim de ano costuma aquecer as contratações.",
+        "fonte_nome": "CNN Brasil",
+        "fonte_url": "https://www.cnnbrasil.com.br/economia/money/macroeconomia/desemprego-brasil-pnad-ibge-29-dezembro-2026/",
+        "foto": {
+          "arquivo": "fotos/desemprego-5-por-cento.jpg",
+          "alt": "Ilustração: carteira de trabalho com o número 5% e uma seta para baixo",
+          "autor": "Marco Zero News",
+          "veiculo": "Marco Zero News",
+          "rotulo": "Ilustração",
+          "autorizacao": "ilustração própria"
+        }
+      },
+      {
+        "selo": "Amapá",
+        "titulo": "Clécio entrega obras até a véspera da posse de Furlan",
+        "texto": "A lista começa nesta terça (29) pelo monumento Marco Zero e inclui o Teatro das Bacabeiras, o Parque Tecnológico e a Orla do Aturiá. O teatro está previsto para segunda (4), às 18h, mas a agenda pode mudar.",
+        "fonte_nome": "Seles Nafes",
+        "fonte_url": "https://selesnafes.com/2026/12/clecio-finaliza-mandato-com-entrega-do-bacabeiras-marco-zero-parque-tecnologico-e-orla-do-aturia/",
+        "foto": {
+          "arquivo": "fotos/monumento-marco-zero-luz.jpg",
+          "alt": "Ilustração: monumento Marco Zero iluminado à noite, sobre a linha do Equador",
+          "autor": "Marco Zero News",
+          "veiculo": "Marco Zero News",
+          "rotulo": "Ilustração",
+          "autorizacao": "ilustração própria"
+        }
+      },
+      {
+        "selo": "Planalto",
+        "titulo": "Luciana Santos deve ir para o Empreendedorismo",
+        "texto": "Fontes do Planalto dizem que Lula decidiu nesta terça (29) tirar a ministra da Ciência e Tecnologia para dar a ela a nova pasta. Falta o anúncio oficial.",
+        "fonte_nome": "SBT News",
+        "fonte_url": "https://sbtnews.sbt.com.br/colunas/coluna-do-gayer/lula-escolhe-luciana-santos-para-o-ministerio-do-empreendedorismo"
+      }
+    ],
+    "carrossel": 6
+  },
+  {
     "data": "2026-12-28",
     "papo": "Urgente: Lula divulgou carta aberta ao Conselho de Segurança da ONU contra o ataque dos EUA a Cuba.",
     "pilulas": [
