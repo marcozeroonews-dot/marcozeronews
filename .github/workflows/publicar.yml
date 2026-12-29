@@ -74,5 +74,6 @@ jobs:
           git add -A data dia pilula og carrossel sitemap.xml robots.txt ads.txt feed.xml automacao/rascunhos 2>/dev/null || true
           if [ -d coluna ]; then git add -A coluna; fi
           if [ -d v ]; then git add -A v; fi
+          git add -A sobre contato privacidade linha-editorial correcoes 2>/dev/null || true
           git commit -m "Publica pílulas $(TZ=America/Sao_Paulo date +%F)" || echo "Nada novo"
           git push
