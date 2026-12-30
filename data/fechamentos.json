@@ -1,8 +1,25 @@
 [
   {
     "data": "2026-12-30",
-    "papo": "Urgente: Cuba diz que não vai se render, e Trump fala em conversas.",
+    "papo": "Urgente: Moraes nega reduzir a pena de Bolsonaro, que segue em 27 anos e 3 meses.",
     "pilulas": [
+      {
+        "selo": "STF",
+        "urgente": "2026-12-30T16:10:00-03:00",
+        "titulo": "Moraes nega reduzir a pena de Bolsonaro, que segue em 27 anos e 3 meses",
+        "texto": "A defesa queria usar a Lei da Dosimetria para diminuir a condenação pela trama golpista. Para o ministro, a nova regra não vale para quem liderou o grupo. Os pedidos de aliados como Braga Netto, Augusto Heleno e Anderson Torres também foram negados. Bolsonaro, porém, poderá passar mais cedo para o semiaberto.",
+        "fonte_nome": "BP Money",
+        "fonte_url": "https://bpmoney.com.br/politica/moraes-nega-pedido-bolsonaro-mantem-pena-27-anos-trama-golpista/",
+        "slug": "moraes-nega-reduzir-a-pena-de-bolsonaro",
+        "foto": {
+          "arquivo": "fotos/moraes-mantem-pena.jpg",
+          "alt": "Ilustração: martelo de juiz ao lado de um cartão com o número 27 anos",
+          "autor": "Marco Zero News",
+          "veiculo": "Marco Zero News",
+          "rotulo": "Ilustração",
+          "autorizacao": "ilustração própria"
+        }
+      },
       {
         "selo": "Mundo",
         "urgente": "2026-12-30T16:02:00-03:00",
@@ -50,7 +67,7 @@
         }
       }
     ],
-    "carrossel": 5
+    "carrossel": 6
   },
   {
     "data": "2026-12-29",
