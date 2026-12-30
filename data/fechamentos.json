@@ -1,8 +1,25 @@
 [
   {
     "data": "2026-12-30",
-    "papo": "Urgente: Moraes nega reduzir a pena de Bolsonaro, que segue em 27 anos e 3 meses.",
+    "papo": "Urgente: Lula completou a equipe do novo governo, com 41 ministros.",
     "pilulas": [
+      {
+        "selo": "Planalto",
+        "urgente": "2026-12-30T19:21:00-03:00",
+        "titulo": "Lula anuncia mais 21 ministros e completa a equipe, com 41 nomes",
+        "texto": "O anúncio foi nesta quarta (30), ao vivo com o deputado André Janones. Marco Aurélio de Carvalho vai para a Justiça, Rafael Fonteles para a Educação, Jorge Viana para o Meio Ambiente, Joenia Wapichana para os Povos Indígenas, Luciana Santos para o Empreendedorismo e o general Tomás Paiva para o GSI. A posse é em 5 de janeiro.",
+        "fonte_nome": "Metrópoles",
+        "fonte_url": "https://www.metropoles.com/brasil/lula-anuncia-mais-21-ministros-e-completa-equipe-do-4o-governo-veja-lista",
+        "slug": "lula-anuncia-mais-21-ministros-e-completa-a-equipe",
+        "foto": {
+          "arquivo": "fotos/lula-41-ministros.jpg",
+          "alt": "Ilustração: grupo de pessoas acima de uma placa com o número 41",
+          "autor": "Marco Zero News",
+          "veiculo": "Marco Zero News",
+          "rotulo": "Ilustração",
+          "autorizacao": "ilustração própria"
+        }
+      },
       {
         "selo": "STF",
         "urgente": "2026-12-30T16:10:00-03:00",
@@ -67,7 +84,7 @@
         }
       }
     ],
-    "carrossel": 6
+    "carrossel": 7
   },
   {
     "data": "2026-12-29",
