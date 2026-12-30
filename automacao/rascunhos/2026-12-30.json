@@ -1,0 +1,27 @@
+{
+  "data": "2026-12-30",
+  "status": "rascunho",
+  "pilulas": [
+    {
+      "selo": "Planalto",
+      "titulo": "TV Brasil transmite ao vivo a posse de Lula e Alckmin na terça (5)",
+      "texto": "A cobertura da TV Brasil começa às 8h e acompanha as solenidades até cerca de 14h30. À noite, às 20h, TV Brasil e Rádio Nacional transmitem os shows do Festival do Brasil, direto da Esplanada dos Ministérios.",
+      "fonte_nome": "Agência Brasil",
+      "fonte_url": "https://agenciabrasil.ebc.com.br/politica/noticia/2026-12/ebc-tera-programacao-especial-para-cobertura-da-posse-e-de-shows"
+    },
+    {
+      "selo": "Trabalho",
+      "titulo": "Marinho vê cenário externo e tarifas dos EUA pesando no emprego",
+      "texto": "O ministro do Trabalho citou guerras e tarifas de Trump ao comentar o Caged. O Brasil perdeu 12 mil vagas formais em novembro, mas o saldo do ano segue positivo.",
+      "fonte_nome": "Agência Brasil",
+      "fonte_url": "https://agenciabrasil.ebc.com.br/economia/noticia/2026-12/marinho-cenario-externo-e-tarifaco-dos-eua-afetaram-emprego-no-brasil"
+    },
+    {
+      "selo": "Economia",
+      "titulo": "Dívida pública federal sobe 1,82% em novembro e chega a R$ 9,67 tri",
+      "texto": "O aumento foi de R$ 173,20 bilhões sobre outubro, segundo o Tesouro. Novas emissões de títulos e juros incorporados explicam a alta, e 95% desse montante vêm dos juros. No ano, a dívida avança 12,03%.",
+      "fonte_nome": "Agência Brasil",
+      "fonte_url": "https://agenciabrasil.ebc.com.br/economia/noticia/2026-12/divida-publica-federal-sobre-182-em-novembro-e-vai-r-967-tri"
+    }
+  ]
+}
