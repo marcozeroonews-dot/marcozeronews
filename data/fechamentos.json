@@ -1,5 +1,58 @@
 [
   {
+    "data": "2026-12-30",
+    "papo": "Urgente: Cuba diz que não vai se render, e Trump fala em conversas.",
+    "pilulas": [
+      {
+        "selo": "Mundo",
+        "urgente": "2026-12-30T16:02:00-03:00",
+        "titulo": "Cuba diz que não vai se render; Trump fala em conversas",
+        "texto": "Em entrevista no rádio nesta quarta (30), Díaz-Canel descartou ceder aos EUA depois do ataque. Trump diz que os dois lados conversam todo dia, mas não conta com quem. Cuba não confirma. Segundo a Euronews, ONGs relatam mais repressão na ilha desde o bombardeio.",
+        "fonte_nome": "O Povo",
+        "fonte_url": "https://www.opovo.com.br/noticias/mundo/2026/12/30/presidente-cubano-descarta-se-ajoelhar-diante-do-imperio-dos-eua.html",
+        "foto": {
+          "arquivo": "fotos/cuba-rompe-relacoes-eua.jpg",
+          "alt": "Ilustração: bandeiras de Cuba e dos Estados Unidos separadas por uma rachadura",
+          "autor": "Marco Zero News",
+          "veiculo": "Marco Zero News",
+          "rotulo": "Ilustração",
+          "autorizacao": "ilustração própria"
+        }
+      },
+      {
+        "selo": "Planalto",
+        "titulo": "Lula liga para o presidente de Cuba e presta solidariedade",
+        "texto": "No telefonema de terça (29), Lula cobrou o Conselho de Segurança da ONU por se omitir. Díaz-Canel agradeceu a carta enviada pelo brasileiro.",
+        "fonte_nome": "A Tribuna",
+        "fonte_url": "https://www.atribuna.com.br/noticias/brasil-e-economia/lula-telefona-para-presidente-de-cuba-e-presta-solidariedade-1.541902",
+        "foto": {
+          "arquivo": "fotos/lula-liga-diaz-canel.jpg",
+          "alt": "Ilustração: dois celulares em ligação, um com a bandeira do Brasil e outro com a de Cuba",
+          "autor": "Marco Zero News",
+          "veiculo": "Marco Zero News",
+          "rotulo": "Ilustração",
+          "autorizacao": "ilustração própria"
+        }
+      },
+      {
+        "selo": "Amapá",
+        "titulo": "Santana vai ganhar 300 moradias do Minha Casa, Minha Vida",
+        "texto": "Os residenciais Vila Porto II e III custarão R$ 64,19 milhões, com dinheiro federal e parte do estado. A assinatura da ordem de serviço estava marcada para esta quarta (30).",
+        "fonte_nome": "Diário do Amapá",
+        "fonte_url": "https://www.diariodoamapa.com.br/cadernos/politica/santana-vai-ganhar-300-novas-moradias-com-investimento-de-r-6419-milhoes/",
+        "foto": {
+          "arquivo": "fotos/santana-300-moradias.jpg",
+          "alt": "Ilustração: três casas de um conjunto habitacional",
+          "autor": "Marco Zero News",
+          "veiculo": "Marco Zero News",
+          "rotulo": "Ilustração",
+          "autorizacao": "ilustração própria"
+        }
+      }
+    ],
+    "carrossel": 5
+  },
+  {
     "data": "2026-12-29",
     "papo": "Urgente: na ONU, o Brasil chamou de \"ficção\" o motivo dos EUA para atacar Cuba.",
     "pilulas": [
