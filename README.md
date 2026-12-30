@@ -134,6 +134,10 @@ nos posts. Ela tem a prévia com imagem, que aparece no WhatsApp quando o
 4. A cada Merge, o robô posta os três destaques do dia com o link da página do
    dia e o cartão com a imagem. Sem os segredos, ele simplesmente não posta.
 
+## Páginas institucionais
+
+Sobre, Linha editorial, Correções, Privacidade e Contato são páginas próprias. Os textos ficam em `automacao/institucional.py`. Para registrar uma correção, acrescente um item no começo de `data/correcoes.json` (campos `data`, `titulo`, `texto` e, se houver, `link`). As páginas saem com `python3 fechamento.py paginas`.
+
 ## Contador de visitas (GoatCounter)
 
 1. Crie uma conta em goatcounter.com e escolha um código, ex.: `marcozero`.

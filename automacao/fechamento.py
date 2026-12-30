@@ -834,7 +834,7 @@ footer{{background:#0f4a38;color:#fff;padding:20px max(5vw,16px);font-size:14px}
 {corpo}
 <nav>{nav}</nav></main>
 <script>document.addEventListener('click',function(e){{var r=document.documentElement;if(e.target.closest('[data-tema]')){{var d=r.dataset.theme?r.dataset.theme==='dark':matchMedia('(prefers-color-scheme: dark)').matches;r.dataset.theme=d?'light':'dark';try{{localStorage.setItem('mz-theme',r.dataset.theme)}}catch(x){{}}}}if(e.target.closest('[data-leitura]')){{var on=r.classList.toggle('leitura');try{{localStorage.setItem('mz-leitura',on?'1':'0')}}catch(x){{}}}}}})</script>
-<footer>Seu site de notícias para compartilhar no WhatsApp · <a href="../index.html#apoie">Apoie</a> · <a href="../index.html#sobre-privacidade">Privacidade</a></footer>
+<footer>Seu site de notícias para compartilhar no WhatsApp · <a href="../index.html#apoie">Apoie</a> · <a href="../sobre/">Sobre</a> · <a href="../linha-editorial/">Linha editorial</a> · <a href="../correcoes/">Correções</a> · <a href="../privacidade/">Privacidade</a> · <a href="../contato/">Contato</a></footer>
 </body></html>"""
 
 
@@ -904,6 +904,8 @@ def cmd_paginas(_a=None) -> None:
     por_data = {f["data"]: f for f in todos}
     imagens_do_link(todos, cfg)
     url_videos = paginas_video(cfg)
+    import institucional
+    url_inst = institucional.gerar(cfg, SITE_DATA.parent, base_url(cfg), moldura, data_longa, V_OG)
     pp = SITE_DATA.parent / "pilula"
     pp.mkdir(exist_ok=True)
     atuais = set()
@@ -929,7 +931,7 @@ def cmd_paginas(_a=None) -> None:
             (pc / f"{ed['data']}-{slug(ed['titulo'])}.html").write_text(pagina_coluna(col, ed, cfg), encoding="utf-8")
     base = base_url(cfg)
     if base:
-        urls = [f"{base}"] + url_videos + [f"{base}coluna/{x['data']}-{slug(x['titulo'])}.html" for x in (col or {}).get("edicoes", [])]
+        urls = [f"{base}"] + url_inst + url_videos + [f"{base}coluna/{x['data']}-{slug(x['titulo'])}.html" for x in (col or {}).get("edicoes", [])]
         for d in reversed(datas):
             urls += [f"{base}dia/{d}.html"] + [f"{base}pilula/{id_pilula(por_data[d], p)}.html" for p in por_data[d]["pilulas"]]
         xml = "".join(f"<url><loc>{html.escape(u)}</loc></url>" for u in urls)
