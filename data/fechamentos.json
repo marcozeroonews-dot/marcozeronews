@@ -1,5 +1,29 @@
 [
   {
+    "data": "2026-12-31",
+    "de_manha": true,
+    "edicao": {
+      "rotulo": "Edição de Ano Novo",
+      "titulo": "Feliz Ano Novo",
+      "papo": "Hoje tem recado de Ano Novo pra você.",
+      "recado": {
+        "titulo": "Feliz Ano Novo, do Marco Zero News",
+        "botao": "Enviar a mensagem de Ano Novo",
+        "pilula": 0
+      }
+    },
+    "pilulas": [
+      {
+        "selo": "Cultura",
+        "titulo": "Feliz Ano Novo, do Marco Zero News",
+        "texto": "Hoje não tem notícia de Brasília nem do Amapá, só um recado. Obrigado por ler, compartilhar e mandar o Marco Zero News nos seus grupos. Começamos há poucos dias, e vocês já fazem parte dessa história. Que 2027 traga saúde, trabalho, comida na mesa e boas notícias. Feliz Ano Novo, pessoal!",
+        "fonte_nome": "Marco Zero News",
+        "fonte_url": "https://marcozeronews.com.br/"
+      }
+    ],
+    "carrossel": 3
+  },
+  {
     "data": "2026-12-30",
     "papo": "Urgente: Lula completou a equipe do novo governo, com 41 ministros.",
     "pilulas": [
