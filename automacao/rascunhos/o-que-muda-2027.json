@@ -1,0 +1,44 @@
+{
+  "data": "2026-12-29",
+  "edicao": {
+    "rotulo": "Especial",
+    "titulo": "O que muda em 2027"
+  },
+  "pilulas": [
+    {
+      "selo": "Economia",
+      "titulo": "Salário mínimo vai a R$ 1.743",
+      "texto": "O novo valor vale a partir de 1º de janeiro, R$ 122 a mais que hoje (alta de 7,52%), e foi confirmado pelo Ministério do Planejamento. Aposentadorias de um salário mínimo sobem junto. O primeiro pagamento sai em fevereiro.",
+      "fonte_nome": "Brasil de Fato",
+      "fonte_url": "https://www.brasildefato.com.br/2026/12/18/salario-minimo-sera-de-r-1743-em-2027-com-ganho-real-de-25/"
+    },
+    {
+      "selo": "Trabalho",
+      "titulo": "Licença-paternidade passa a 10 dias",
+      "texto": "A partir de 1º de janeiro, a licença dobra, de 5 para 10 dias, e o pai passa a ter o salário-paternidade. Em 2028 serão 15 dias, e em 2029, 20.",
+      "fonte_nome": "Agência Senado",
+      "fonte_url": "https://www12.senado.leg.br/noticias/materias/2026/04/01/sancionado-o-aumento-gradual-da-licenca-paternidade"
+    },
+    {
+      "selo": "Economia",
+      "titulo": "Reforma tributária: começa a cobrança da CBS",
+      "texto": "Em 1º de janeiro, a CBS, novo imposto federal sobre o consumo, substitui o PIS e a Cofins. O IPI vai a zero, menos na Zona Franca de Manaus, e estreia o Imposto Seletivo. O IBS dos estados e municípios fica para 2029.",
+      "fonte_nome": "O Povo",
+      "fonte_url": "https://mais.opovo.com.br/jornal/economia/2026/07/23/reforma-tributaria-governo-adia-obrigatoriedade-de-cnpj-na-cbs-para-2027.html"
+    },
+    {
+      "selo": "Economia",
+      "titulo": "Declaração do IR de 2027 já tem a isenção",
+      "texto": "A declaração entregue em 2027 é sobre a renda de 2026, o primeiro ano com isenção total para quem ganha até R$ 5 mil por mês. É nela que a mudança aparece no acerto de contas com a Receita.",
+      "fonte_nome": "Agência Gov",
+      "fonte_url": "https://agenciagov.ebc.com.br/noticias/202601/isencao-total-do-ir-passa-a-valer-oficialmente-para-10-milhoes-de-brasileiros-que-ganham-ate-r-5-mil"
+    },
+    {
+      "selo": "Trabalho",
+      "titulo": "Jornada de 40 horas chega em dezembro de 2027",
+      "texto": "Desde 16/12 vale a escala 5x2, com até 42 horas por semana. A redução final, para 40 horas, sem corte de salário, está marcada para 16 de dezembro de 2027.",
+      "fonte_nome": "Agência Senado",
+      "fonte_url": "https://www12.senado.leg.br/noticias/materias/2026/10/14/senado-aprova-fim-da-escala-6x1-1"
+    }
+  ]
+}
