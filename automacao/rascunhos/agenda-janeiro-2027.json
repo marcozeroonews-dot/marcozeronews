@@ -1,0 +1,37 @@
+{
+  "data": "2026-12-30",
+  "edicao": {
+    "rotulo": "Especial",
+    "titulo": "A agenda de janeiro"
+  },
+  "pilulas": [
+    {
+      "selo": "Planalto",
+      "titulo": "5 de janeiro: posse de Lula",
+      "texto": "Pela primeira vez, a posse presidencial não é no dia 1º. A Emenda Constitucional 111, de 2021, mudou a data para 5 de janeiro. Lula começa o quarto mandato, com Geraldo Alckmin de vice.",
+      "fonte_nome": "Rádio Senado",
+      "fonte_url": "https://www12.senado.leg.br/radio/1/noticia/2026/01/05/posse-presidencial-em-2027-sera-em-5-de-janeiro-e-governadores-tomam-posse-no-dia-6"
+    },
+    {
+      "selo": "Amapá",
+      "titulo": "6 de janeiro: posse dos governadores",
+      "texto": "Governadores e vices tomam posse no dia 6, também pela nova regra. No Amapá, é a posse do governo eleito em outubro.",
+      "fonte_nome": "Rádio Senado",
+      "fonte_url": "https://www12.senado.leg.br/radio/1/noticia/2026/01/05/posse-presidencial-em-2027-sera-em-5-de-janeiro-e-governadores-tomam-posse-no-dia-6"
+    },
+    {
+      "selo": "Planalto",
+      "titulo": "Ministério da Segurança Pública, com Alckmin",
+      "texto": "Lula anunciou em 30/11 que o vice Geraldo Alckmin vai comandar o novo Ministério da Segurança Pública. A pasta nasce da PEC da Segurança, promulgada em 3/12, e deve coordenar com estados e municípios o combate a facções e milícias.",
+      "fonte_nome": "Congresso em Foco",
+      "fonte_url": "https://www.congressoemfoco.com.br/noticia/132025/lula-confirma-escolha-de-alckmin-ao-ministerio-da-seguranca-publica"
+    },
+    {
+      "selo": "Câmara",
+      "titulo": "1º de fevereiro: posse do novo Congresso",
+      "texto": "Deputados federais e senadores eleitos em outubro tomam posse em 1º de fevereiro. É o começo da nova legislatura, com a bancada do Amapá renovada.",
+      "fonte_nome": "Diário do Grande ABC",
+      "fonte_url": "https://www.dgabc.com.br/Noticia/4354471/presidente-toma-posse-em-5-de-janeiro-de-2027-governadores-no-dia-6"
+    }
+  ]
+}
