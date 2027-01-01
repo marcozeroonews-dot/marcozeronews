@@ -1,5 +1,29 @@
 [
   {
+    "data": "2027-01-01",
+    "de_manha": true,
+    "pilulas": [
+      {
+        "selo": "Planalto",
+        "titulo": "O que pode levar para a posse",
+        "texto": "Pode água em garrafa de plástico transparente, lanche leve em saco transparente e capa de chuva. Não pode garrafa de vidro, metal ou térmica, cooler, bastão nem protetor solar em spray.",
+        "fonte_nome": "Secretaria de Segurança do DF (Jornal de Brasília)",
+        "fonte_url": "https://jornaldebrasilia.com.br/brasilia/inteligencia-tecnologia-e-integracao-reforcam-a-seguranca-da-posse-presidencial-em-brasilia/",
+        "slug": "o-que-pode-levar-para-a-posse",
+        "foto": {
+          "arquivo": "fotos/posse-congresso.jpg",
+          "alt": "Ilustração: Congresso Nacional",
+          "autor": "Marco Zero News",
+          "veiculo": "Marco Zero News",
+          "rotulo": "Ilustração",
+          "autorizacao": "ilustração própria"
+        }
+      }
+    ],
+    "papo": "A posse é na terça, dia 5. Veja o que você precisa saber.",
+    "carrossel": 3
+  },
+  {
     "data": "2026-12-31",
     "de_manha": true,
     "edicao": {
