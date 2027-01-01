@@ -4,6 +4,70 @@
     "de_manha": true,
     "pilulas": [
       {
+        "selo": "Trabalho",
+        "titulo": "Salário mínimo sobe para R$ 1.743 hoje",
+        "texto": "O novo valor é R$ 122 maior que o de 2026. O BPC, pago a idosos e pessoas com deficiência de baixa renda, também vai a R$ 1.743. Quem tem carteira assinada costuma ver a diferença só em fevereiro, no pagamento de janeiro.",
+        "fonte_nome": "CNN Brasil",
+        "fonte_url": "https://www.cnnbrasil.com.br/economia/seu-bolso/meu-dinheiro/salario-minimo-aposentadoria-mei-e-investimentos-o-que-muda-a-partir-de-1o-de-janeiro-de-2027/",
+        "slug": "salario-minimo-sobe-para-r-1743-hoje",
+        "foto": {
+          "arquivo": "fotos/salario-minimo-2027.jpg",
+          "alt": "Ilustração: pilhas de moedas e o valor R$ 1.743",
+          "autor": "Marco Zero News",
+          "veiculo": "Marco Zero News",
+          "rotulo": "Ilustração",
+          "autorizacao": "ilustração própria"
+        }
+      },
+      {
+        "selo": "Trabalho",
+        "titulo": "Licença-paternidade de 10 dias já está valendo",
+        "texto": "Até ontem, eram 5 dias. A lei prevê 15 dias em 2028 e 20 em 2029. Essa última etapa depende da meta fiscal do governo.",
+        "fonte_nome": "CNN Brasil",
+        "fonte_url": "https://www.cnnbrasil.com.br/economia/seu-bolso/meu-dinheiro/salario-minimo-aposentadoria-mei-e-investimentos-o-que-muda-a-partir-de-1o-de-janeiro-de-2027/",
+        "slug": "licenca-paternidade-de-10-dias-ja-esta-valendo",
+        "foto": {
+          "arquivo": "fotos/licenca-paternidade-10-dias.jpg",
+          "alt": "Ilustração: pai com bebê no colo",
+          "autor": "Marco Zero News",
+          "veiculo": "Marco Zero News",
+          "rotulo": "Ilustração",
+          "autorizacao": "ilustração própria"
+        }
+      },
+      {
+        "selo": "Mundo",
+        "titulo": "Cuba aceita conversar, mas cobra respeito dos Estados Unidos",
+        "texto": "O vice-chanceler Carlos Fernández de Cossío disse à agência AP que há espaço para um diálogo sério. Trump afirma que todas as opções estão em aberto.",
+        "fonte_nome": "CNN Portugal",
+        "fonte_url": "https://cnnportugal.iol.pt/aominuto/6b3214ce0cf2c0fc744bb2eb",
+        "slug": "cuba-aceita-conversar-mas-cobra-respeito",
+        "foto": {
+          "arquivo": "fotos/cuba-eua-dialogo.jpg",
+          "alt": "Ilustração: balões de conversa com as bandeiras de Cuba e dos Estados Unidos",
+          "autor": "Marco Zero News",
+          "veiculo": "Marco Zero News",
+          "rotulo": "Ilustração",
+          "autorizacao": "ilustração própria"
+        }
+      },
+      {
+        "selo": "Amapá",
+        "titulo": "Macapá tem alerta de chuva forte até o fim do dia",
+        "texto": "O aviso amarelo do Inmet vale para a capital e o sul do Amapá até as 23h59 de hoje, com risco de ventos de até 60 km/h. Emergência: 199, Defesa Civil, ou 193, Bombeiros.",
+        "fonte_nome": "O Tempo",
+        "fonte_url": "https://www.otempo.com.br/tempo/2026/12/31/chuvas-intensas-e-ventos-de-60-km-h-podem-derrubar-galhos-em-macapa-alerta-amarelo-do-inmet",
+        "slug": "macapa-tem-alerta-de-chuva-forte",
+        "foto": {
+          "arquivo": "fotos/alerta-chuva-macapa.jpg",
+          "alt": "Ilustração: nuvem, chuva e guarda-chuva",
+          "autor": "Marco Zero News",
+          "veiculo": "Marco Zero News",
+          "rotulo": "Ilustração",
+          "autorizacao": "ilustração própria"
+        }
+      },
+      {
         "selo": "Planalto",
         "titulo": "O que pode levar para a posse",
         "texto": "Pode água em garrafa de plástico transparente, lanche leve em saco transparente e capa de chuva. Não pode garrafa de vidro, metal ou térmica, cooler, bastão nem protetor solar em spray.",
@@ -20,8 +84,8 @@
         }
       }
     ],
-    "papo": "A posse é na terça, dia 5. Veja o que você precisa saber.",
-    "carrossel": 3
+    "papo": "Ano novo, salário mínimo novo. E a posse é na terça.",
+    "carrossel": 7
   },
   {
     "data": "2026-12-31",
