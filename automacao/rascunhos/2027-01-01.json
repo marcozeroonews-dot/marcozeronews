@@ -1,0 +1,20 @@
+{
+  "data": "2027-01-01",
+  "status": "rascunho",
+  "pilulas": [
+    {
+      "selo": "Planalto",
+      "titulo": "Multas de trânsito passam a ser notificadas por meio digital em todo o país",
+      "texto": "Desde 1º de janeiro, motoristas e donos de veículos são vinculados automaticamente ao Sistema de Notificação Eletrônica. Ele fica no app CNH do Brasil e no Portal da Senatran. O Ministério dos Transportes diz que a medida dá mais agilidade e reduz custos.",
+      "fonte_nome": "Agência Brasil",
+      "fonte_url": "https://agenciabrasil.ebc.com.br/geral/noticia/2026-12/notificacoes-de-multas-passam-ser-digitais-partir-desta-sexta"
+    },
+    {
+      "selo": "Economia",
+      "titulo": "Banco Central endurece o acompanhamento do rotativo do cartão",
+      "texto": "Desde 1º de janeiro, bancos e instituições de pagamento devem considerar dados consolidados de crédito dos clientes, inclusive o uso do rotativo em outras instituições. A regra faz parte de um pacote do BC contra o superendividamento das famílias.",
+      "fonte_nome": "Agência Brasil",
+      "fonte_url": "https://agenciabrasil.ebc.com.br/economia/noticia/2026-12/cartoes-de-credito-terao-novas-regras-partir-de-janeiro"
+    }
+  ]
+}
