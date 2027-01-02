@@ -5,12 +5,12 @@
     "pilulas": [
       {
         "selo": "Mundo",
-        "titulo": "Estados Unidos e Israel voltam a atacar o Irã",
-        "texto": "Trump confirmou nesta sexta (1º) um ataque com mísseis, aviões e drones. Houve explosões em Teerã, Mashhad, Qom, Isfahan e Karaj, segundo a imprensa estatal iraniana. O Irã diz que respondeu com mísseis. Ainda não há número confirmado de vítimas.",
-        "fonte_nome": "Diário do Grande ABC",
-        "fonte_url": "https://www.dgabc.com.br/Noticia/4377398/eua-e-israel-lancam-nova-ofensiva-aerea-contra-o-ira-e-teera-promete-revide",
+        "titulo": "Ataque ao Irã mira o líder supremo; morte não foi confirmada",
+        "texto": "Estados Unidos e Israel voltaram a atacar o Irã nesta sexta (1º). Um abrigo onde estariam o líder supremo, Mojtaba Khamenei, e o comandante da Guarda Revolucionária, Ahmad Vahidi, foi atingido em Mashhad, segundo o New York Times. Não se sabe se eles estão vivos. A imprensa iraniana fala em dois mortos e 20 feridos na cidade.",
+        "fonte_nome": "TMC, com informações do New York Times",
+        "fonte_url": "https://tmc.com.br/mundo/lider-supremo-ira-bunker-ataques/",
         "slug": "estados-unidos-e-israel-voltam-a-atacar-o-ira",
-        "urgente": "2027-01-01T21:19:00-03:00",
+        "urgente": "2027-01-01T22:16:00-03:00",
         "foto": {
           "arquivo": "fotos/eua-israel-atacam-ira.jpg",
           "alt": "Ilustração: cidade à noite com clarões e a palavra Irã",
@@ -21,16 +21,24 @@
         },
         "perguntas": [
           [
+            "O líder do Irã morreu?",
+            "Não há confirmação. Até as 22h16, nem o Irã, nem os Estados Unidos, nem Israel tinham anunciado a morte de Mojtaba Khamenei ou de Ahmad Vahidi nas reportagens que consultamos. Desconfie de mensagens que dão a morte como certa."
+          ],
+          [
+            "Por que há confusão com esses nomes?",
+            "Porque o pai dele, Ali Khamenei, também era líder supremo e morreu em um ataque em fevereiro de 2026. O comandante da Guarda Revolucionária na época, Mohammad Pakpour, também morreu naquela guerra. Mojtaba e Vahidi assumiram no lugar deles."
+          ],
+          [
             "Como Trump justifica o ataque?",
             "Ele acusa o Irã de voltar a buscar armas nucleares e de atacar navios no Estreito de Ormuz. São acusações do governo americano."
           ],
           [
-            "A guerra começou agora?",
-            "Não. Ela começou em fevereiro de 2026, quando Estados Unidos e Israel atacaram o Irã e mataram o líder supremo do país, Ali Khamenei. Os combates tinham diminuído nos últimos meses."
+            "Como o Irã respondeu?",
+            "O país lançou mísseis contra Israel, cerca de 30, segundo o site IntelliNews. Ainda não há detalhes sobre danos."
           ],
           [
-            "Como o Irã respondeu?",
-            "O país diz ter lançado mísseis. Sirenes tocaram em Jerusalém. Ainda não há detalhes sobre danos em Israel."
+            "A guerra começou agora?",
+            "Não. Ela começou em fevereiro de 2026, com ataques dos Estados Unidos e de Israel. Os combates tinham diminuído nos últimos meses."
           ],
           [
             "Isso pode afetar o Brasil?",
@@ -38,12 +46,12 @@
           ],
           [
             "O que diz o governo brasileiro?",
-            "Até a publicação, não encontramos uma nota sobre o novo ataque. Em fevereiro de 2026, o Itamaraty condenou a ofensiva dos Estados Unidos e de Israel."
+            "Até esta atualização, não encontramos uma nota sobre o novo ataque. Em fevereiro de 2026, o Itamaraty condenou a ofensiva dos Estados Unidos e de Israel."
           ]
         ],
         "perguntas_fonte": [
-          "Associated Press, na WSLS (em inglês)",
-          "https://www.wsls.com/news/politics/2027/01/01/iranian-state-media-reports-explosions-in-tehran-and-mashhad-as-us-iran-tensions-ratchet-up/"
+          "IntelliNews, Associated Press e Nacionale (em inglês)",
+          "https://www.intellinews.com/iran-opens-fire-at-targets-after-blasts-hit-tehran-mashhad/"
         ]
       },
       {
