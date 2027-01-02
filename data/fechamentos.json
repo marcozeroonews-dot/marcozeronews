@@ -47,6 +47,98 @@
         ]
       },
       {
+        "selo": "Amapá",
+        "titulo": "Furlan diz que vai receber o Amapá com mais de R$ 12 bilhões em dívidas",
+        "texto": "O governador eleito apresentou nesta sexta (1º) o levantamento da sua equipe de transição: R$ 12,57 bilhões em dívidas e obrigações. Ele prometeu cortar gastos e renegociar os débitos. As reportagens consultadas não trazem a resposta do governo Clécio Luís.",
+        "fonte_nome": "Metrópoles",
+        "fonte_url": "https://www.metropoles.com/brasil/furlan-diz-que-amapa-esta-na-uti-e-aponta-divida-de-r-126-bilhoes",
+        "slug": "furlan-diz-que-vai-receber-o-amapa-com-mais-de-r-12-bilhoes-em-dividas",
+        "foto": {
+          "arquivo": "fotos/furlan-divida-amapa.jpg",
+          "alt": "Ilustração: calculadora e o texto R$ 12 bi em dívidas, diz Furlan",
+          "autor": "Marco Zero News",
+          "veiculo": "Marco Zero News",
+          "rotulo": "Ilustração",
+          "autorizacao": "ilustração própria"
+        },
+        "perguntas": [
+          [
+            "De onde vem esse valor?",
+            "Segundo a equipe de Furlan: R$ 4,77 bilhões em previdência e impostos, R$ 4,54 bilhões em dívidas de 2026 e de anos anteriores, R$ 1,97 bilhão em empréstimos, R$ 724,4 milhões em precatórios, que são dívidas que a Justiça mandou pagar, e R$ 551,3 milhões em um programa de reestruturação de dívidas."
+          ],
+          [
+            "Quanto sobra para investir?",
+            "A equipe diz que 92,2% do orçamento líquido de 2027 já está comprometido. Dos R$ 12,08 bilhões previstos, sobrariam R$ 942,3 milhões para investimentos e outros gastos."
+          ],
+          [
+            "A dívida toda é do governo Clécio?",
+            "Não. O próprio Furlan diz que Clécio Luís recebeu o estado, em 2023, com pouco mais de R$ 4 bilhões em dívidas."
+          ],
+          [
+            "Esse número é oficial?",
+            "Ele é da equipe de transição de Furlan. Ela diz que usou dados oficiais, mas que não recebeu as senhas dos sistemas do estado, e que o valor pode ser maior."
+          ],
+          [
+            "O que Furlan vai fazer?",
+            "Ele fala em reduzir o custo da máquina pública e renegociar as dívidas. Uma reunião com os futuros secretários, no domingo (3), deve definir os primeiros cortes. A posse é na quarta (6)."
+          ]
+        ],
+        "perguntas_fonte": [
+          "Diário do Poder e Metrópoles",
+          "https://diariodopoder.com.br/destaque-2/prestes-a-assumir-furlan-afirma-que-o-amapa-esta-na-uti-com-divida-de-r1257-bilhoes"
+        ]
+      },
+      {
+        "selo": "Planalto",
+        "titulo": "Lula sanciona a LDO de 2027: veja os pontos principais",
+        "texto": "A lei define as regras para o governo gastar neste ano. A meta é arrecadar R$ 73,2 bilhões a mais do que gastar, sem contar os juros da dívida. O Novo PAC é prioridade. Lula vetou trechos sobre emendas, e agora o Congresso e a Justiça também podem ter gastos bloqueados.",
+        "fonte_nome": "Congresso em Foco",
+        "fonte_url": "https://www.congressoemfoco.com.br/noticia/132906/lula-sanciona-ldo-2027-com-vetos-sobre-emendas-e-despesas-do-congresso",
+        "slug": "lula-sanciona-a-ldo-de-2027-veja-os-pontos-principais",
+        "foto": {
+          "arquivo": "fotos/lula-sanciona-ldo-2027.jpg",
+          "alt": "Ilustração: documento da LDO 2027 sendo assinado",
+          "autor": "Marco Zero News",
+          "veiculo": "Marco Zero News",
+          "rotulo": "Ilustração",
+          "autorizacao": "ilustração própria"
+        },
+        "perguntas": [
+          [
+            "O que é a LDO?",
+            "É a Lei de Diretrizes Orçamentárias. Ela diz quais são as metas e as prioridades do governo no ano e orienta o Orçamento."
+          ],
+          [
+            "Quanto o governo precisa economizar?",
+            "A meta é uma sobra de R$ 73,2 bilhões, cerca de 0,5% do PIB, a soma do que o país produz. O mínimo aceito é R$ 36,6 bilhões."
+          ],
+          [
+            "Quem pode ter gastos bloqueados?",
+            "O Congresso queria que os bloqueios extras atingissem só o governo federal. Lula vetou. Para o governo, o esforço deve ser dividido entre os Poderes."
+          ],
+          [
+            "O que mudou nas emendas?",
+            "Lula vetou a regra que deixava ex-deputados e ex-senadores escolherem o destino de emendas depois do fim do mandato. O governo cita uma decisão do STF contra essa prática. Também caiu o prazo de 31 de janeiro para as bancadas indicarem quem recebe, porque os novos eleitos só assumem em 1º de fevereiro."
+          ],
+          [
+            "E as universidades?",
+            "Elas perderam a proteção contra bloqueios, mas não houve corte. Veja a explicação completa na notícia de hoje sobre o veto."
+          ],
+          [
+            "O que continua protegido?",
+            "O fundo partidário, que é o dinheiro público dado aos partidos. Ele segue fora dos bloqueios."
+          ],
+          [
+            "Os vetos são definitivos?",
+            "Não. O Congresso vai analisar. Para derrubar um veto, são necessários os votos de 257 deputados e 41 senadores."
+          ]
+        ],
+        "perguntas_fonte": [
+          "Congresso em Foco e Canal Rural",
+          "https://www.canalrural.com.br/politica/lula-veta-trecho-da-ldo-de-2027-sobre-emendas-estatais-e-bloqueio-de-despesas/"
+        ]
+      },
+      {
         "selo": "Planalto",
         "titulo": "Não é corte: por que Lula vetou a trava na verba das universidades",
         "texto": "Lula vetou a regra que impedia bloqueios na verba das universidades e dos institutos federais. Nenhum dinheiro foi cortado. O governo considerou o veto necessário para cumprir a meta das contas públicas de 2027 e evitar cortes maiores em outras áreas. Se a arrecadação ficar abaixo do esperado, parte da verba pode ser bloqueada. O Congresso ainda pode derrubar o veto.",
@@ -198,7 +290,7 @@
       }
     ],
     "papo": "Ano novo, salário mínimo novo. E a posse é na terça.",
-    "carrossel": 10
+    "carrossel": 12
   },
   {
     "data": "2026-12-31",
