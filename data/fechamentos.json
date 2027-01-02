@@ -4,6 +4,49 @@
     "de_manha": true,
     "pilulas": [
       {
+        "selo": "Mundo",
+        "titulo": "Estados Unidos e Israel voltam a atacar o Irã",
+        "texto": "Trump confirmou nesta sexta (1º) um ataque com mísseis, aviões e drones. Houve explosões em Teerã, Mashhad, Qom, Isfahan e Karaj, segundo a imprensa estatal iraniana. O Irã diz que respondeu com mísseis. Ainda não há número confirmado de vítimas.",
+        "fonte_nome": "Diário do Grande ABC",
+        "fonte_url": "https://www.dgabc.com.br/Noticia/4377398/eua-e-israel-lancam-nova-ofensiva-aerea-contra-o-ira-e-teera-promete-revide",
+        "slug": "estados-unidos-e-israel-voltam-a-atacar-o-ira",
+        "urgente": "2027-01-01T21:19:00-03:00",
+        "foto": {
+          "arquivo": "fotos/eua-israel-atacam-ira.jpg",
+          "alt": "Ilustração: cidade à noite com clarões e a palavra Irã",
+          "autor": "Marco Zero News",
+          "veiculo": "Marco Zero News",
+          "rotulo": "Ilustração",
+          "autorizacao": "ilustração própria"
+        },
+        "perguntas": [
+          [
+            "Como Trump justifica o ataque?",
+            "Ele acusa o Irã de voltar a buscar armas nucleares e de atacar navios no Estreito de Ormuz. São acusações do governo americano."
+          ],
+          [
+            "A guerra começou agora?",
+            "Não. Ela começou em fevereiro de 2026, quando Estados Unidos e Israel atacaram o Irã e mataram o líder supremo do país, Ali Khamenei. Os combates tinham diminuído nos últimos meses."
+          ],
+          [
+            "Como o Irã respondeu?",
+            "O país diz ter lançado mísseis. Sirenes tocaram em Jerusalém. Ainda não há detalhes sobre danos em Israel."
+          ],
+          [
+            "Isso pode afetar o Brasil?",
+            "Pode. Antes da guerra, cerca de um quinto do petróleo e do gás vendidos no mundo passava pelo Estreito de Ormuz. Se a passagem piorar, o petróleo pode subir e pressionar o preço dos combustíveis."
+          ],
+          [
+            "O que diz o governo brasileiro?",
+            "Até a publicação, não encontramos uma nota sobre o novo ataque. Em fevereiro de 2026, o Itamaraty condenou a ofensiva dos Estados Unidos e de Israel."
+          ]
+        ],
+        "perguntas_fonte": [
+          "Associated Press, na WSLS (em inglês)",
+          "https://www.wsls.com/news/politics/2027/01/01/iranian-state-media-reports-explosions-in-tehran-and-mashhad-as-us-iran-tensions-ratchet-up/"
+        ]
+      },
+      {
         "selo": "Planalto",
         "titulo": "Não é corte: por que Lula vetou a trava na verba das universidades",
         "texto": "Lula vetou a regra que impedia bloqueios na verba das universidades e dos institutos federais. Nenhum dinheiro foi cortado. O governo considerou o veto necessário para cumprir a meta das contas públicas de 2027 e evitar cortes maiores em outras áreas. Se a arrecadação ficar abaixo do esperado, parte da verba pode ser bloqueada. O Congresso ainda pode derrubar o veto.",
@@ -155,7 +198,7 @@
       }
     ],
     "papo": "Ano novo, salário mínimo novo. E a posse é na terça.",
-    "carrossel": 9
+    "carrossel": 10
   },
   {
     "data": "2026-12-31",
