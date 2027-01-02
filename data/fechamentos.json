@@ -1,5 +1,29 @@
 [
   {
+    "data": "2027-01-02",
+    "de_manha": true,
+    "pilulas": [
+      {
+        "selo": "Planalto",
+        "titulo": "A posse, hora a hora",
+        "texto": "6h: Esplanada abre, e a revista pode começar às 5h. 9h: Lula chega à Catedral e segue em desfile. 9h30: posse no Congresso. 11h30: subida da rampa, seguida do discurso no Parlatório. Os horários podem mudar no dia.",
+        "fonte_nome": "Senado Notícias",
+        "fonte_url": "https://www12.senado.leg.br/noticias/materias/2026/12/27/em-ensaio-geral-senado-ajusta-detalhes-para-a-posse-presidencial-de-lula",
+        "slug": "a-posse-hora-a-hora",
+        "foto": {
+          "arquivo": "fotos/posse-congresso.jpg",
+          "alt": "Ilustração: Congresso Nacional",
+          "autor": "Marco Zero News",
+          "veiculo": "Marco Zero News",
+          "rotulo": "Ilustração",
+          "autorizacao": "ilustração própria"
+        }
+      }
+    ],
+    "papo": "A posse é na terça, dia 5. Veja o que você precisa saber.",
+    "carrossel": 3
+  },
+  {
     "data": "2027-01-01",
     "de_manha": true,
     "pilulas": [
