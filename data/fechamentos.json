@@ -4,6 +4,76 @@
     "de_manha": true,
     "pilulas": [
       {
+        "selo": "Planalto",
+        "titulo": "Não é corte: por que Lula vetou a trava na verba das universidades",
+        "texto": "Lula vetou a regra que impedia bloqueios na verba das universidades e dos institutos federais. Nenhum dinheiro foi cortado. O governo considerou o veto necessário para cumprir a meta das contas públicas de 2027 e evitar cortes maiores em outras áreas. Se a arrecadação ficar abaixo do esperado, parte da verba pode ser bloqueada. O Congresso ainda pode derrubar o veto.",
+        "fonte_nome": "A Gazeta",
+        "fonte_url": "https://www.agazeta.com.br/brasil/lula-veta-protecao-contra-bloqueio-de-verbas-em-universidades-e-institutos-federais-0127",
+        "slug": "nao-e-corte-por-que-lula-vetou-a-trava-na-verba-das-universidades",
+        "foto": {
+          "arquivo": "fotos/veto-ldo-universidades.jpg",
+          "alt": "Ilustração: prédio de universidade e um cadeado aberto",
+          "autor": "Marco Zero News",
+          "veiculo": "Marco Zero News",
+          "rotulo": "Ilustração",
+          "autorizacao": "ilustração própria"
+        },
+        "perguntas": [
+          [
+            "O que o Congresso tinha aprovado?",
+            "Uma trava na Lei de Diretrizes Orçamentárias (LDO), que define as regras do Orçamento de 2027. Ela proibia o governo de bloquear duas verbas das universidades e dos institutos federais: a de manutenção, que paga água, luz, limpeza e segurança, e a de investimento, que paga obras e equipamentos."
+          ],
+          [
+            "Por que Lula vetou?",
+            "Na mensagem ao Congresso, o governo diz que a trava contraria o interesse público e dá três motivos. Primeiro: se for preciso bloquear gastos, as áreas sem proteção teriam cortes maiores. Segundo: os órgãos perderiam liberdade para administrar o próprio orçamento. Terceiro: ficaria mais difícil cumprir a meta das contas públicas."
+          ],
+          [
+            "Que meta é essa?",
+            "Em 2027, o governo precisa arrecadar mais do que gasta. A meta é uma sobra de R$ 73,2 bilhões, sem contar os juros da dívida, e o mínimo aceito é R$ 36,6 bilhões. Se a arrecadação ficar abaixo do esperado, parte dos gastos é bloqueada."
+          ],
+          [
+            "As universidades já perderam dinheiro?",
+            "Não com este veto. Ele só tira a proteção. Um bloqueio depende de como as contas do governo vão andar durante o ano."
+          ],
+          [
+            "O veto é só para as universidades?",
+            "Não. Também caiu a proteção de verbas de ciência e tecnologia, defesa civil, seguro rural, agências reguladoras e Embrapa. Lula vetou ainda a regra que deixava o Congresso e a Justiça fora desses bloqueios."
+          ],
+          [
+            "Isso atinge o Amapá?",
+            "Pode atingir. A Unifap e o Ifap são instituições federais e estão no grupo que perdeu a proteção."
+          ],
+          [
+            "Já houve aperto antes?",
+            "Sim. Em 2025, universidades reduziram gastos com viagens e combustível por causa de limites no orçamento. Depois das críticas, o governo devolveu R$ 400 milhões."
+          ],
+          [
+            "O que acontece agora?",
+            "Deputados e senadores vão analisar o veto e podem derrubá-lo. Se isso acontecer, a proteção volta. Ainda não há data marcada."
+          ]
+        ],
+        "perguntas_fonte": [
+          "Portal QF Notícias, A Gazeta e Tribuna do Sertão",
+          "https://portalqfnoticias.com.br/2027/01/ldo-2027-lula-veta-blindagem-universidades/"
+        ]
+      },
+      {
+        "selo": "Planalto",
+        "titulo": "Como chegar à posse",
+        "texto": "Metrô e ônibus do DF serão de graça em 5 de janeiro. O metrô roda das 5h30 do dia 5 até as 4h do dia 6. Desça na Rodoviária do Plano Piloto e siga a pé pela alça leste. As linhas do Entorno continuam pagas. A Esplanada está fechada para carros.",
+        "fonte_nome": "Governo do DF (Jornal de Brasília)",
+        "fonte_url": "https://jornaldebrasilia.com.br/brasilia/governadora-do-df-decreta-transporte-publico-gratuito-na-posse-de-lula/",
+        "slug": "como-chegar-a-posse",
+        "foto": {
+          "arquivo": "fotos/posse-congresso.jpg",
+          "alt": "Ilustração: Congresso Nacional",
+          "autor": "Marco Zero News",
+          "veiculo": "Marco Zero News",
+          "rotulo": "Ilustração",
+          "autorizacao": "ilustração própria"
+        }
+      },
+      {
         "selo": "Trabalho",
         "titulo": "Salário mínimo sobe para R$ 1.743 hoje",
         "texto": "O novo valor é R$ 122 maior que o de 2026. O BPC, pago a idosos e pessoas com deficiência de baixa renda, também vai a R$ 1.743. Quem tem carteira assinada costuma ver a diferença só em fevereiro, no pagamento de janeiro.",
@@ -85,7 +155,7 @@
       }
     ],
     "papo": "Ano novo, salário mínimo novo. E a posse é na terça.",
-    "carrossel": 7
+    "carrossel": 9
   },
   {
     "data": "2026-12-31",
